@@ -258,6 +258,24 @@ footer {
 <footer>
   © 2026 DUK FILMS. All Rights Reserved.
 </footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
+const firebaseConfig = {
+  apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
+  authDomain: "duk-films.firebaseapp.com",
+  projectId: "duk-films",
+  storageBucket: "duk-films.firebasestorage.app",
+  messagingSenderId: "58140222801",
+  appId: "1:58140222801:web:7ead741045a81d9760df70",
+  measurementId: "G-S874H48M5M"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+</script>
 </body>
 </html>
