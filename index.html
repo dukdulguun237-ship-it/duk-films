@@ -11,44 +11,54 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252525;flex-wrap:wrap;gap:18px}
-.logo{color:#d4af37;font-size:25px;font-weight:bold;letter-spacing:3px}
-nav{display:flex;flex-wrap:wrap;gap:16px}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #292929}
+.logo{font-size:25px;color:#d4af37;font-weight:bold;letter-spacing:3px}
+nav{display:flex;flex-wrap:wrap;gap:14px}
 nav a{color:#ddd;text-decoration:none;font-size:13px}
 nav a:hover{color:#d4af37}
-.hero{min-height:480px;padding:110px 8%;background:linear-gradient(90deg,#080808,#171717)}
+.hero{padding:100px 8%;min-height:440px;background:linear-gradient(90deg,#080808,#202020)}
 .hero small{color:#d4af37;letter-spacing:4px}
-.hero h1{font-size:55px;margin:22px 0;line-height:1.1}
+.hero h1{font-size:52px;margin:22px 0;line-height:1.1}
 .hero p{color:#aaa;max-width:550px;line-height:1.8}
-.btn{display:inline-block;margin-top:28px;padding:14px 28px;background:#d4af37;color:#080808;text-decoration:none;font-weight:bold}
-section{padding:65px 7%}
-.section-title{font-size:27px;margin-bottom:30px;color:#d4af37}
-.film-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
-.film-card{background:#151515;border:1px solid #292929}
+.btn{display:inline-block;margin-top:25px;padding:14px 28px;background:#d4af37;color:#080808;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+section{padding:60px 7%}
+.section-title{font-size:27px;color:#d4af37;margin-bottom:28px}
+.film-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.film-card{background:#151515;border:1px solid #292929;overflow:hidden}
 .poster{height:320px;overflow:hidden;background:#151515}
 .poster img{width:100%;height:100%;object-fit:cover;display:block}
 .film-info{padding:20px}
-.film-info p{color:#999;margin-top:10px;font-size:14px;line-height:1.6}
-.tag{display:inline-block;color:#d4af37;border:1px solid #d4af37;padding:5px 9px;margin-top:15px;font-size:11px}
-.about,.contact{background:#111}
+.film-info p{color:#aaa;margin-top:10px;line-height:1.7;font-size:14px}
+.tag{display:inline-block;color:#d4af37;border:1px solid #d4af37;padding:5px 9px;margin-top:14px;font-size:11px}
+.action-button{padding:13px 20px;background:#d4af37;color:#080808;border:0;font-weight:bold;cursor:pointer;border-radius:4px;margin-top:15px}
+.action-button:disabled{opacity:.5;cursor:not-allowed}
+.about,.contact,.account-section{background:#111}
 .about p,.contact p{color:#aaa;max-width:700px;line-height:1.9}
 .gallery-image{width:100%;max-width:650px;height:auto;display:block;margin:auto;border:1px solid #333}
-.account-section{background:#101010}
+.detail-box{max-width:850px;margin:auto;text-align:center}
+.detail-poster{width:100%;max-width:350px;border-radius:8px;margin-bottom:22px}
+.video-box{background:#000;padding:14px;border:1px solid #333;border-radius:8px;margin-top:25px}
+.video-box video{width:100%;display:block;max-height:500px;background:#000}
+.video-message{color:#d4af37;margin-top:15px;line-height:1.6}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:800px;margin:auto}
+.price-card{padding:25px;border:1px solid #d4af37;border-radius:10px;text-align:center;background:#141414}
+.price{font-size:28px;color:#d4af37;margin:18px 0}
+.price-card p{color:#aaa;line-height:1.7}
 .auth-box{max-width:430px;margin:auto;padding:28px;background:#181818;border:1px solid #333;border-radius:8px}
-.auth-box h2{color:#d4af37;margin-bottom:22px}
+.auth-box h2{color:#d4af37;margin-bottom:20px}
 .auth-box input{width:100%;padding:14px;margin-bottom:14px;background:#080808;border:1px solid #444;color:white;border-radius:4px;font-size:15px}
-.auth-box button,.action-button{width:100%;padding:14px;background:#d4af37;color:#080808;border:0;font-weight:bold;cursor:pointer;border-radius:4px}
-.auth-box button:disabled{opacity:.5}
+.auth-box button{width:100%;padding:14px;background:#d4af37;color:#080808;border:0;font-weight:bold;cursor:pointer;border-radius:4px}
 .auth-message{margin-top:15px;color:#d4af37;font-size:14px;line-height:1.6}
 #accountPanel{display:none;max-width:430px;margin:auto;padding:25px;background:#181818;border:1px solid #d4af37;text-align:center}
 #accountPanel p{color:#ccc;margin:12px 0;overflow-wrap:anywhere}
-#logoutButton{padding:12px 25px;background:#d4af37;border:0;font-weight:bold;cursor:pointer}
-.price-card,.my-movie-card{max-width:350px;margin:15px auto;padding:25px;border:1px solid #d4af37;border-radius:12px;text-align:center}
-.price{font-size:28px;color:#d4af37;margin:15px}
-.price-card p,.my-movie-card p{color:#aaa;line-height:1.6}
-.my-movie-card img{width:100%;border-radius:8px}
 footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;font-size:13px}
-@media(max-width:650px){header{flex-direction:column}nav{justify-content:center}.hero h1{font-size:38px}.auth-box{padding:20px}}
+.notice{color:#999;font-size:13px;text-align:center;line-height:1.7;margin-top:20px}
+@media(max-width:650px){
+ header{flex-direction:column}
+ nav{justify-content:center}
+ .hero h1{font-size:38px}
+ .auth-box{padding:20px}
+}
 </style>
 </head>
 
@@ -65,12 +75,12 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <a href="#my-movies">МИНИЙ КИНО</a>
 <a href="#about">БИДНИЙ ТУХАЙ</a>
 <a href="#login">НЭВТРЭХ</a>
-<a href="#register">БҮРТГҮҮЛЭХ</a>
 </nav>
 </header>
 
 <main>
 
+<!-- НҮҮР ХУУДАС -->
 <div class="hero" id="home">
 <small>WELCOME TO DUK FILMS</small>
 <h1>YOUR STORY.<br>YOUR WORLD.</h1>
@@ -78,8 +88,10 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <a class="btn" href="#films">КИНО ҮЗЭХ</a>
 </div>
 
+<!-- КИНОНЫ КАТАЛОГ -->
 <section id="films">
 <h2 class="section-title">ОНЦЛОХ КИНО</h2>
+
 <div class="film-grid">
 
 <div class="film-card">
@@ -90,6 +102,8 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <h3>СҮҮЛЧИЙН ДОХИО</h3>
 <p>2049 он. Говийн судалгааны станцаас ирсэн нууцлаг дохио.</p>
 <span class="tag">SCI-FI / MYSTERY</span>
+<br>
+<a class="btn" href="#movie-detail">ДЭЛГЭРЭНГҮЙ</a>
 </div>
 </div>
 
@@ -107,94 +121,180 @@ COMING SOON
 </div>
 </section>
 
+<!-- КИНОНЫ ДЭЛГЭРЭНГҮЙ -->
+<section id="movie-detail">
+<h2 class="section-title">КИНОНЫ ДЭЛГЭРЭНГҮЙ</h2>
+
+<div class="detail-box">
+<img class="detail-poster"
+src="./B67C9819-FCAC-423E-B075-13165067F6D6.png"
+alt="Сүүлчийн дохио">
+
+<h2>СҮҮЛЧИЙН ДОХИО</h2>
+<p style="color:#d4af37;margin:12px">SCI-FI / MYSTERY</p>
+
+<p style="color:#aaa;line-height:1.8">
+2049 он. Говийн судалгааны станцаас ирсэн нууцлаг дохио.
+Монголын шинжлэх ухааны уран зөгнөлт бүтээл.
+</p>
+
+<div class="video-box">
+<video id="moviePlayer" controls playsinline preload="none">
+Таны төхөөрөмж видео тоглуулагчийг дэмжихгүй байна.
+</video>
+<p class="video-message" id="videoMessage">
+Киноны видео одоогоор холбогдоогүй байна.
+</p>
+</div>
+
+<button class="action-button" id="watchButton" type="button">
+КИНО ҮЗЭХ
+</button>
+</div>
+</section>
+
+<!-- ПОСТЕР -->
 <section id="gallery">
 <h2 class="section-title">DUK FILMS ПОСТЕРЫН ЦУГЛУУЛГА</h2>
-<img class="gallery-image" src="./B67C9819-FCAC-423E-B075-13165067F6D6.png" alt="Сүүлчийн дохио киноны постер">
+<img class="gallery-image"
+src="./B67C9819-FCAC-423E-B075-13165067F6D6.png"
+alt="Сүүлчийн дохио киноны постер">
 </section>
 
+<!-- ЦУВРАЛ -->
 <section id="series">
 <h2 class="section-title">DUK SERIES</h2>
-<p>Шинэ цуврал бүтээлүүд тун удахгүй.</p>
+<p style="color:#aaa">Шинэ цуврал бүтээлүүд тун удахгүй.</p>
 </section>
 
+<!-- ҮНЭ ТАРИФ -->
+<section id="pricing">
+<h2 class="section-title" style="text-align:center">ҮНЭ ТАРИФ</h2>
+
+<div class="price-grid">
+
+<div class="price-card">
+<h3>🎬 НЭГ КИНО</h3>
+<p class="price">3,500₮</p>
+<p>Сонгосон киногоо нэг удаа худалдаж аваад үзэх загвар.</p>
+<button class="action-button" type="button" data-plan="single">
+КИНО АВАХ
+</button>
+</div>
+
+<div class="price-card">
+<h3>⭐ САРЫН ЭРХ</h3>
+<p class="price">10,000₮ / сар</p>
+<p>Сарын хугацаанд киноны каталог үзэх загвар.</p>
+<button class="action-button" type="button" data-plan="monthly">
+САРЫН ЭРХ АВАХ
+</button>
+</div>
+
+</div>
+
+<p class="notice">
+DEMO VERSION — Бодит төлбөр одоогоор идэвхгүй.
+Төлбөрийн үйлчилгээ холбогдоогүй байна.
+</p>
+</section>
+
+<!-- МИНИЙ КИНО -->
+<section id="my-movies">
+<h2 class="section-title" style="text-align:center">МИНИЙ КИНО</h2>
+<p style="color:#aaa;text-align:center;margin-bottom:25px">
+Таны үзэх эрхтэй кинонууд
+</p>
+
+<div class="detail-box">
+<img class="detail-poster"
+src="./B67C9819-FCAC-423E-B075-13165067F6D6.png"
+alt="Сүүлчийн дохио">
+
+<h3>СҮҮЛЧИЙН ДОХИО</h3>
+<p class="video-message" id="myMoviesMessage">
+Одоогоор худалдан авалтын эрх холбогдоогүй байна.
+</p>
+</div>
+</section>
+
+<!-- БИДНИЙ ТУХАЙ -->
 <section class="about" id="about">
 <h2 class="section-title">БИДНИЙ ТУХАЙ</h2>
-<p>DUK FILMS бол Монголын кино урлагт шинэ өнгө төрх, шинэ санаа, шинэ ертөнцийг бүтээх зорилготой кино студи юм.</p>
+<p>
+DUK FILMS бол Монголын кино урлагт шинэ өнгө төрх,
+шинэ санаа, шинэ ертөнцийг бүтээх зорилготой кино студи юм.
+</p>
 </section>
 
+<!-- ХОЛБОО БАРИХ -->
 <section class="contact" id="contact">
 <h2 class="section-title">ХОЛБОО БАРИХ</h2>
 <p>DUK FILMS — YOUR STORY. YOUR WORLD.</p>
 </section>
 
-<section id="pricing">
-<h2 class="section-title" style="text-align:center">ҮНЭ ТАРИФ</h2>
-<div class="price-card">
-<h3>🎬 НЭГ КИНО</h3>
-<p class="price">3,500₮</p>
-<p>Сонгосон киногоо нэг удаа худалдаж аваад үзэх загвар.</p>
-<button class="action-button" type="button" onclick="alert('DEMO VERSION — Бодит төлбөр хийгдэхгүй.')">КИНО АВАХ</button>
-</div>
-<div class="price-card">
-<h3>⭐ САРЫН ЭРХ</h3>
-<p class="price">10,000₮ / сар</p>
-<p>Сарын хугацаанд киноны каталог үзэх загвар.</p>
-<button class="action-button" type="button" onclick="alert('DEMO VERSION — Бодит төлбөр хийгдэхгүй.')">ЭРХ АВАХ</button>
-</div>
-<p style="color:#999;font-size:12px;text-align:center;margin-top:20px">DEMO VERSION — Бодит төлбөр идэвхгүй.</p>
-</section>
-
-<section id="my-movies">
-<h2 class="section-title" style="text-align:center">МИНИЙ КИНО</h2>
-<p style="color:#aaa;text-align:center;margin-bottom:30px">Таны үзэх эрхтэй кинонууд</p>
-<div class="my-movie-card">
-<img src="./B67C9819-FCAC-423E-B075-13165067F6D6.png" alt="Сүүлчийн дохио">
-<h3 style="margin-top:15px">СҮҮЛЧИЙН ДОХИО</h3>
-<p style="color:#d4af37;margin:10px">ТУРШИЛТЫН КИНО</p>
-<button class="action-button" type="button" onclick="alert('Энэ киноны видео одоогоор холбогдоогүй байна.')">ҮЗЭХ</button>
-</div>
-<p style="color:#888;font-size:12px;text-align:center;margin-top:20px">DEMO VERSION</p>
-</section>
-
+<!-- НЭВТРЭХ -->
 <section class="account-section" id="login">
 <div class="auth-box">
 <h2>НЭВТРЭХ</h2>
+
 <form id="loginForm">
-<input type="email" id="loginEmail" placeholder="И-мэйл хаяг" autocomplete="email" required>
-<input type="password" id="loginPassword" placeholder="Нууц үг" autocomplete="current-password" required>
+<input type="email" id="loginEmail"
+placeholder="И-мэйл хаяг" autocomplete="email" required>
+
+<input type="password" id="loginPassword"
+placeholder="Нууц үг" autocomplete="current-password" required>
+
 <button type="submit" id="loginButton">НЭВТРЭХ</button>
 </form>
+
 <p class="auth-message" id="loginMessage"></p>
 </div>
 </section>
 
+<!-- БҮРТГҮҮЛЭХ -->
 <section class="account-section" id="register">
 <div class="auth-box">
 <h2>БҮРТГҮҮЛЭХ</h2>
+
 <form id="registerForm">
-<input type="email" id="registerEmail" placeholder="И-мэйл хаяг" autocomplete="email" required>
-<input type="password" id="registerPassword" placeholder="Нууц үг (дор хаяж 6 тэмдэгт)" minlength="6" autocomplete="new-password" required>
+<input type="email" id="registerEmail"
+placeholder="И-мэйл хаяг" autocomplete="email" required>
+
+<input type="password" id="registerPassword"
+placeholder="Нууц үг (дор хаяж 6 тэмдэгт)"
+minlength="6" autocomplete="new-password" required>
+
 <button type="submit" id="registerButton">БҮРТГҮҮЛЭХ</button>
 </form>
+
 <p class="auth-message" id="registerMessage"></p>
 </div>
 </section>
 
+<!-- ХЭРЭГЛЭГЧИЙН БУЛАН -->
 <section class="account-section">
 <div id="accountPanel">
 <h2 class="section-title">DUK FILMS ГИШҮҮН</h2>
 <p id="userEmail"></p>
 <p>Та системд амжилттай нэвтэрлээ.</p>
-<button id="logoutButton" type="button">ГАРАХ</button>
+<p id="membershipStatus">Үзэх эрх: Одоогоор идэвхгүй</p>
+<button class="action-button" id="logoutButton" type="button">
+ГАРАХ
+</button>
 </div>
 </section>
 
 </main>
 
-<footer>© 2026 DUK FILMS. All Rights Reserved.</footer>
+<footer>
+© 2026 DUK FILMS. All Rights Reserved.
+</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
 import {
 getAuth,
@@ -202,7 +302,10 @@ createUserWithEmailAndPassword,
 signInWithEmailAndPassword,
 signOut,
 onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+} from
+"https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+/* FIREBASE ТОХИРГОО */
 
 const firebaseConfig = {
 apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g6760",
@@ -217,33 +320,69 @@ measurementId: "G-S874H48M5M"
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+/* ЭЛЕМЕНТҮҮД */
+
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
+
 const loginMessage = document.getElementById("loginMessage");
 const registerMessage = document.getElementById("registerMessage");
+
 const accountPanel = document.getElementById("accountPanel");
 const userEmail = document.getElementById("userEmail");
 
+const moviePlayer = document.getElementById("moviePlayer");
+const videoMessage = document.getElementById("videoMessage");
+
+/*
+КИНОНЫ ВИДЕОГ ДАРАА НЬ ХОЛБОНО.
+Жишээ: const MOVIE_VIDEO_URL = "video.mp4";
+Одоогоор хоосон байлгана.
+*/
+
+const MOVIE_VIDEO_URL = "";
+
+/* АЛДААНЫ МЭДЭЭ */
+
 function showError(error) {
 const messages = {
-"auth/email-already-in-use": "Энэ и-мэйл бүртгэлтэй байна.",
-"auth/invalid-email": "И-мэйл хаягаа шалгана уу.",
-"auth/weak-password": "Нууц үг хэт богино байна.",
-"auth/invalid-credential": "И-мэйл эсвэл нууц үг буруу байна.",
-"auth/network-request-failed": "Интернет холболтоо шалгана уу.",
-"auth/too-many-requests": "Олон удаа оролдсон байна. Түр хүлээнэ үү.",
-"auth/operation-not-allowed": "Firebase дээр Email/Password нэвтрэлтийг идэвхжүүлнэ үү."
+"auth/email-already-in-use":
+"Энэ и-мэйл бүртгэлтэй байна.",
+
+"auth/invalid-email":
+"И-мэйл хаягаа шалгана уу.",
+
+"auth/weak-password":
+"Нууц үг хэт богино байна.",
+
+"auth/invalid-credential":
+"И-мэйл эсвэл нууц үг буруу байна.",
+
+"auth/network-request-failed":
+"Интернет холболтоо шалгана уу.",
+
+"auth/too-many-requests":
+"Олон удаа оролдсон байна. Түр хүлээнэ үү.",
+
+"auth/operation-not-allowed":
+"Firebase дээр Email/Password нэвтрэлтийг идэвхжүүлнэ үү."
 };
+
 return messages[error.code] || "Алдаа гарлаа: " + error.message;
 }
 
+/* БҮРТГҮҮЛЭХ */
+
 registerForm.addEventListener("submit", async (event) => {
 event.preventDefault();
+
 const email = document.getElementById("registerEmail").value.trim();
 const password = document.getElementById("registerPassword").value;
 const button = document.getElementById("registerButton");
+
 button.disabled = true;
 registerMessage.textContent = "Бүртгэж байна...";
+
 try {
 await createUserWithEmailAndPassword(auth, email, password);
 registerMessage.textContent = "Бүртгэл амжилттай үүслээ!";
@@ -255,13 +394,18 @@ button.disabled = false;
 }
 });
 
+/* НЭВТРЭХ */
+
 loginForm.addEventListener("submit", async (event) => {
 event.preventDefault();
+
 const email = document.getElementById("loginEmail").value.trim();
 const password = document.getElementById("loginPassword").value;
 const button = document.getElementById("loginButton");
+
 button.disabled = true;
 loginMessage.textContent = "Нэвтэрч байна...";
+
 try {
 await signInWithEmailAndPassword(auth, email, password);
 loginMessage.textContent = "Амжилттай нэвтэрлээ!";
@@ -273,6 +417,8 @@ button.disabled = false;
 }
 });
 
+/* НЭВТРЭЛТИЙН ТӨЛӨВ */
+
 onAuthStateChanged(auth, (user) => {
 if (user) {
 accountPanel.style.display = "block";
@@ -283,6 +429,50 @@ userEmail.textContent = "";
 }
 });
 
+/* КИНО ҮЗЭХ */
+
+document.getElementById("watchButton").addEventListener("click", () => {
+
+if (!auth.currentUser) {
+alert("Кино үзэхийн тулд эхлээд нэвтэрнэ үү.");
+document.getElementById("login").scrollIntoView();
+return;
+}
+
+if (!MOVIE_VIDEO_URL) {
+videoMessage.textContent =
+"Киноны видео файл одоогоор холбогдоогүй байна.";
+alert("Киноны видео одоогоор бэлэн биш байна.");
+return;
+}
+
+moviePlayer.src = MOVIE_VIDEO_URL;
+moviePlayer.play().catch(() => {
+videoMessage.textContent = "Видеог тоглуулах боломжгүй байна.";
+});
+
+});
+
+/* ТӨЛБӨРИЙН ЗАГВАР */
+
+document.querySelectorAll("[data-plan]").forEach((button) => {
+button.addEventListener("click", () => {
+
+if (!auth.currentUser) {
+alert("Эхлээд бүртгүүлж эсвэл нэвтэрнэ үү.");
+document.getElementById("login").scrollIntoView();
+return;
+}
+
+alert(
+"Энэ бол туршилтын хувилбар. Бодит төлбөрийн систем хараахан холбогдоогүй байна."
+);
+
+});
+});
+
+/* ГАРАХ */
+
 document.getElementById("logoutButton").addEventListener("click", async () => {
 try {
 await signOut(auth);
@@ -291,6 +481,7 @@ alert("Та системээс гарлаа.");
 alert(showError(error));
 }
 });
+
 </script>
 
 </body>
