@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUK FILMS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.logo{font-size:27px;font-weight:bold;letter-spacing:3px;color:#d9ad62}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{min-height:490px;padding:100px 8%;background:linear-gradient(90deg,#080808 15%,#080808bb),linear-gradient(135deg,#392c20,#111 65%)}
+.hero h1{font-size:52px;margin:0 0 15px}
+.hero p{color:#ccc;max-width:480px;line-height:1.7}
+.btn{display:inline-block;background:#c49a55;color:#080808;padding:14px 24px;text-decoration:none;font-weight:bold;margin-top:15px}
+section{padding:35px 7%}
+h2{color:#d9ad62}
+.card{background:#171717;padding:25px;margin:10px 0;border:1px solid #333}
+footer{text-align:center;padding:35px;color:#888;border-top:1px solid #292929}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DUK FILMS</div>
+<nav><a href="#home">Нүүр</a><a href="#films">Кино</a><a href="#about">Бидний тухай</a></nav>
+</header>
+<div class="hero" id="home">
+<h1>YOUR STORY.<br>YOUR WORLD.</h1>
+<p>DUK FILMS — Монгол кино, цуврал бүтээлүүдийг нэг дороос.</p>
+<a class="btn" href="#films">КИНО ҮЗЭХ</a>
+</div>
+<section id="films">
+<h2>ОНЦЛОХ БҮТЭЭЛ</h2>
+<div class="card">
+<h3>СҮҮЛЧИЙН ДОХИО</h3>
+<p>Шинжлэх ухааны уран зөгнөлт • Нууцлаг • Драма</p>
+<p>Удахгүй...</p>
+</div>
+</section>
+<section id="about">
+<h2>DUK FILMS</h2>
+<p>YOUR STORY. YOUR WORLD.</p>
+<p>Монголын шинэ үеийн кино бүтээлийн студи.</p>
+</section>
+<footer>© 2026 DUK FILMS. All rights reserved.</footer>
+</body>
+</html>
