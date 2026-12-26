@@ -48,7 +48,7 @@ section{padding:60px 7%}
 .auth-box h2{color:#d4af37;margin-bottom:20px}
 .auth-box input{width:100%;padding:14px;margin-bottom:14px;background:#080808;border:1px solid #444;color:white;border-radius:4px;font-size:15px}
 .auth-box button{width:100%;padding:14px;background:#d4af37;color:#080808;border:0;font-weight:bold;cursor:pointer;border-radius:4px}
-.auth-message{margin-top:15px;color:#d4af37;font-size:14px;line-height:1.6}
+.auth-message{margin-top:15px;color:#d4af37;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
 #accountPanel{display:none;max-width:430px;margin:auto;padding:25px;background:#181818;border:1px solid #d4af37;text-align:center}
 #accountPanel p{color:#ccc;margin:12px 0;overflow-wrap:anywhere}
 footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;font-size:13px}
@@ -120,8 +120,8 @@ COMING SOON
 <div class="detail-box" id="movieDetailBox" style="display:none">
 <img class="detail-poster" id="detailPoster" src="./B67C9819-FCAC-423E-B075-13165067F6D6.png" alt="Киноны постер">
 <h2 id="detailTitle">СҮҮЛЧИЙН ДОХИО</h2>
-<p id="detailGenre" style="color:#d4af37;margin:12px">SCI-FI / MYSTERY</p>
-<p id="detailDescription" style="color:#aaa;line-height:1.8">Киноны тайлбар.</p>
+<p id="detailGenre" style="color:#d4af37;margin:12px"></p>
+<p id="detailDescription" style="color:#aaa;line-height:1.8"></p>
 <p id="detailPrice" style="color:#d4af37;margin-top:15px"></p>
 <p id="detailAccess" style="color:#aaa;margin-top:8px"></p>
 <div class="video-box">
@@ -224,210 +224,225 @@ COMING SOON
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
 import {
-getAuth,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-signOut,
-onAuthStateChanged
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 import {
-getFirestore,
-doc,
-getDoc
+  getFirestore,
+  doc,
+  getDoc
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-/* FIREBASE ТОХИРГОО — FIREBASE CONSOLE-ООС ХУУЛСАН */
+/* FIREBASE CONFIG — CONSOLE-ООС АВСАН */
 const firebaseConfig = {
-apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CR5i7eS2g6760",
-authDomain: "duk-films.firebaseapp.com",
-projectId: "duk-films",
-storageBucket: "duk-films.firebasestorage.app",
-messagingSenderId: "58140222801",
-appId: "1:58140222801:web:7ead741045a81d9760df70",
-measurementId: "G-S874H48M5M"
+  apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
+  authDomain: "duk-films.firebaseapp.com",
+  projectId: "duk-films",
+  storageBucket: "duk-films.firebasestorage.app",
+  messagingSenderId: "58140222801",
+  appId: "1:58140222801:web:7ead741045a81d9760df70",
+  measurementId: "G-S874H48M5M"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const loginForm = document.getElementById("loginForm");
-const registerForm = document.getElementById("registerForm");
-const loginMessage = document.getElementById("loginMessage");
-const registerMessage = document.getElementById("registerMessage");
-const accountPanel = document.getElementById("accountPanel");
-const userEmail = document.getElementById("userEmail");
-const moviePlayer = document.getElementById("moviePlayer");
-const videoMessage = document.getElementById("videoMessage");
+const $ = (id) => document.getElementById(id);
+
+const loginForm = $("loginForm");
+const registerForm = $("registerForm");
+const loginMessage = $("loginMessage");
+const registerMessage = $("registerMessage");
+const accountPanel = $("accountPanel");
+const userEmail = $("userEmail");
+const loadingMessage = $("loadingMessage");
+const moviePlayer = $("moviePlayer");
+const videoMessage = $("videoMessage");
 
 let currentMovie = null;
 
-/* КИНОНЫ МЭДЭЭЛЭЛ */
-async function loadMovie() {
-const loadingMessage = document.getElementById("loadingMessage");
-
-try {
-const movieRef = doc(db, "movies", "last_signal");
-const movieSnap = await getDoc(movieRef);
-
-if (!movieSnap.exists()) {
-loadingMessage.textContent = "Киноны мэдээлэл олдсонгүй.";
-return;
-}
-
-const movie = movieSnap.data();
-
-if (movie.active !== true) {
-loadingMessage.textContent = "Одоогоор идэвхтэй кино алга.";
-return;
-}
-
-currentMovie = movie;
-
-const title = movie.title || "СҮҮЛЧИЙН ДОХИО";
-const description = movie.description || "";
-const genre = movie.genre || "";
-const price = Number(movie.price || 3500);
-const accessDays = Number(movie.accessDays || 7);
-const poster = movie.poster ? "./" + movie.poster : "./B67C9819-FCAC-423E-B075-13165067F6D6.png";
-
-document.getElementById("catalogTitle").textContent = title;
-document.getElementById("catalogDescription").textContent = description;
-document.getElementById("catalogGenre").textContent = genre;
-document.getElementById("catalogPoster").src = poster;
-
-document.getElementById("detailTitle").textContent = title;
-document.getElementById("detailDescription").textContent = description;
-document.getElementById("detailGenre").textContent = genre;
-document.getElementById("detailPoster").src = poster;
-document.getElementById("detailPrice").textContent = price.toLocaleString("en-US") + "₮";
-document.getElementById("detailAccess").textContent = "Худалдан авсны дараа " + accessDays + " хоног үзэх эрхтэй.";
-
-document.getElementById("singlePrice").textContent = price.toLocaleString("en-US") + "₮";
-
-document.getElementById("galleryPoster").src = poster;
-document.getElementById("myMoviesPoster").src = poster;
-document.getElementById("myMoviesTitle").textContent = title;
-
-document.getElementById("mainFilmCard").style.display = "block";
-document.getElementById("movieDetailBox").style.display = "block";
-loadingMessage.style.display = "none";
-
-} catch (error) {
-console.error("Firestore error:", error);
-loadingMessage.textContent = "Киноны мэдээлэл ачаалж чадсангүй. Интернет болон Firestore тохиргоог шалгана уу.";
-}
-}
-
-loadMovie();
-
 /* АЛДААНЫ МЭДЭЭ */
 function showError(error) {
-const messages = {
-"auth/email-already-in-use": "Энэ и-мэйл бүртгэлтэй байна.",
-"auth/invalid-email": "И-мэйл хаягаа шалгана уу.",
-"auth/weak-password": "Нууц үг хэт богино байна.",
-"auth/invalid-credential": "И-мэйл эсвэл нууц үг буруу байна.",
-"auth/network-request-failed": "Интернет холболтоо шалгана уу.",
-"auth/too-many-requests": "Олон удаа оролдсон байна. Түр хүлээнэ үү.",
-"auth/operation-not-allowed": "Firebase дээр Email/Password нэвтрэлтийг идэвхжүүлнэ үү.",
-"auth/api-key-not-valid": "Firebase API key буруу байна. Firebase Console тохиргоогоо шалгана уу."
-};
+  console.error("Firebase error:", error);
 
-return messages[error.code] || "Алдаа гарлаа: " + error.message;
+  const messages = {
+    "auth/email-already-in-use": "Энэ и-мэйл аль хэдийн бүртгэлтэй байна.",
+    "auth/invalid-email": "И-мэйл хаягаа шалгана уу.",
+    "auth/weak-password": "Нууц үг дор хаяж 6 тэмдэгт байх ёстой.",
+    "auth/invalid-credential": "И-мэйл эсвэл нууц үг буруу байна.",
+    "auth/user-not-found": "Ийм бүртгэл олдсонгүй.",
+    "auth/wrong-password": "Нууц үг буруу байна.",
+    "auth/network-request-failed": "Интернет холболтоо шалгана уу.",
+    "auth/too-many-requests": "Олон удаа оролдсон байна. Түр хүлээнэ үү.",
+    "auth/operation-not-allowed": "Email/Password тохиргоог Firebase дээр идэвхжүүлнэ үү.",
+    "auth/api-key-not-valid": "Firebase API key хүчингүй байна. Console болон Google Cloud API key тохиргоог шалгана уу.",
+    "permission-denied": "Firestore Rules унших эрхийг зөвшөөрөхгүй байна.",
+    "unavailable": "Firebase үйлчилгээ түр холбогдохгүй байна."
+  };
+
+  return messages[error.code] || "Алдаа: " + (error.message || error.code || "Тодорхойгүй алдаа");
 }
+
+/* КИНОНЫ МЭДЭЭЛЭЛ */
+async function loadMovie() {
+  loadingMessage.style.display = "block";
+  loadingMessage.textContent = "Киноны мэдээлэл ачаалж байна...";
+
+  try {
+    const movieRef = doc(db, "movies", "last_signal");
+    const movieSnap = await getDoc(movieRef);
+
+    if (!movieSnap.exists()) {
+      loadingMessage.textContent = "movies/last_signal баримт Firestore-д олдсонгүй.";
+      return;
+    }
+
+    const movie = movieSnap.data();
+
+    if (movie.active !== true) {
+      loadingMessage.textContent = "Кино идэвхгүй байна. active талбарыг true болгоно уу.";
+      return;
+    }
+
+    currentMovie = movie;
+
+    const title = movie.title || "СҮҮЛЧИЙН ДОХИО";
+    const description = movie.description || "Киноны тайлбар удахгүй.";
+    const genre = movie.genre || "КИНО";
+    const price = Number(movie.price ?? 3500);
+    const accessDays = Number(movie.accessDays ?? 7);
+
+    const poster = movie.poster
+      ? "./" + String(movie.poster).replace(/^\.?\//, "")
+      : "./B67C9819-FCAC-423E-B075-13165067F6D6.png";
+
+    $("catalogTitle").textContent = title;
+    $("catalogDescription").textContent = description;
+    $("catalogGenre").textContent = genre;
+    $("catalogPoster").src = poster;
+
+    $("detailTitle").textContent = title;
+    $("detailDescription").textContent = description;
+    $("detailGenre").textContent = genre;
+    $("detailPoster").src = poster;
+    $("detailPrice").textContent = price.toLocaleString("en-US") + "₮";
+    $("detailAccess").textContent = "Худалдан авсны дараа " + accessDays + " хоног үзэх эрхтэй.";
+
+    $("singlePrice").textContent = price.toLocaleString("en-US") + "₮";
+
+    $("galleryPoster").src = poster;
+    $("myMoviesPoster").src = poster;
+    $("myMoviesTitle").textContent = title;
+
+    $("mainFilmCard").style.display = "block";
+    $("movieDetailBox").style.display = "block";
+    loadingMessage.style.display = "none";
+
+    $("catalogPoster").onerror = () => {
+      console.error("Каталогийн постер олдсонгүй:", poster);
+    };
+
+  } catch (error) {
+    loadingMessage.textContent = "Киноны мэдээлэл ачаалж чадсангүй: " + showError(error);
+  }
+}
+
+/* FIREBASE ХОЛБОЛТ */
+loadMovie();
 
 /* БҮРТГҮҮЛЭХ */
 registerForm.addEventListener("submit", async (event) => {
-event.preventDefault();
+  event.preventDefault();
 
-const email = document.getElementById("registerEmail").value.trim();
-const password = document.getElementById("registerPassword").value;
-const button = document.getElementById("registerButton");
+  const email = $("registerEmail").value.trim();
+  const password = $("registerPassword").value;
+  const button = $("registerButton");
 
-button.disabled = true;
-registerMessage.textContent = "Бүртгэж байна...";
+  button.disabled = true;
+  registerMessage.textContent = "Бүртгэж байна...";
 
-try {
-await createUserWithEmailAndPassword(auth, email, password);
-registerMessage.textContent = "Бүртгэл амжилттай үүслээ!";
-registerForm.reset();
-} catch (error) {
-console.error("Register error:", error);
-registerMessage.textContent = showError(error);
-} finally {
-button.disabled = false;
-}
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    registerMessage.textContent = "Бүртгэл амжилттай үүслээ!";
+    registerForm.reset();
+  } catch (error) {
+    registerMessage.textContent = showError(error);
+  } finally {
+    button.disabled = false;
+  }
 });
 
 /* НЭВТРЭХ */
 loginForm.addEventListener("submit", async (event) => {
-event.preventDefault();
+  event.preventDefault();
 
-const email = document.getElementById("loginEmail").value.trim();
-const password = document.getElementById("loginPassword").value;
-const button = document.getElementById("loginButton");
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
+  const button = $("loginButton");
 
-button.disabled = true;
-loginMessage.textContent = "Нэвтэрч байна...";
+  button.disabled = true;
+  loginMessage.textContent = "Нэвтэрч байна...";
 
-try {
-await signInWithEmailAndPassword(auth, email, password);
-loginMessage.textContent = "Амжилттай нэвтэрлээ!";
-loginForm.reset();
-} catch (error) {
-console.error("Login error:", error);
-loginMessage.textContent = showError(error);
-} finally {
-button.disabled = false;
-}
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    loginMessage.textContent = "Амжилттай нэвтэрлээ!";
+    loginForm.reset();
+  } catch (error) {
+    loginMessage.textContent = showError(error);
+  } finally {
+    button.disabled = false;
+  }
 });
 
 /* НЭВТРЭЛТИЙН ТӨЛӨВ */
 onAuthStateChanged(auth, (user) => {
-if (user) {
-accountPanel.style.display = "block";
-userEmail.textContent = user.email;
-} else {
-accountPanel.style.display = "none";
-userEmail.textContent = "";
-}
+  if (user) {
+    accountPanel.style.display = "block";
+    userEmail.textContent = user.email || "";
+  } else {
+    accountPanel.style.display = "none";
+    userEmail.textContent = "";
+  }
 });
 
 /* КИНО ҮЗЭХ */
-document.getElementById("watchButton").addEventListener("click", () => {
-if (!auth.currentUser) {
-alert("Кино үзэхийн тулд эхлээд нэвтэрнэ үү.");
-document.getElementById("login").scrollIntoView();
-return;
-}
+$("watchButton").addEventListener("click", () => {
+  if (!auth.currentUser) {
+    alert("Кино үзэхийн тулд эхлээд нэвтэрнэ үү.");
+    $("login").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
 
-videoMessage.textContent = "Киноны видео файл одоогоор холбогдоогүй байна.";
-alert("Киноны видео одоогоор бэлэн биш байна.");
+  videoMessage.textContent = "Киноны видео файл одоогоор холбогдоогүй байна.";
+  alert("Киноны видео одоогоор бэлэн биш байна.");
 });
 
-/* ТӨЛБӨРИЙН ЗАГВАР */
+/* ТӨЛБӨРИЙН DEMO */
 document.querySelectorAll("[data-plan]").forEach((button) => {
-button.addEventListener("click", () => {
-if (!auth.currentUser) {
-alert("Эхлээд бүртгүүлж эсвэл нэвтэрнэ үү.");
-document.getElementById("login").scrollIntoView();
-return;
-}
+  button.addEventListener("click", () => {
+    if (!auth.currentUser) {
+      alert("Эхлээд бүртгүүлж эсвэл нэвтэрнэ үү.");
+      $("login").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
 
-alert("Энэ бол туршилтын хувилбар. Бодит төлбөрийн систем хараахан холбогдоогүй байна.");
-});
+    alert("Энэ бол туршилтын хувилбар. Бодит төлбөрийн систем холбогдоогүй байна.");
+  });
 });
 
 /* ГАРАХ */
-document.getElementById("logoutButton").addEventListener("click", async () => {
-try {
-await signOut(auth);
-alert("Та системээс гарлаа.");
-} catch (error) {
-alert(showError(error));
-}
+$("logoutButton").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    alert("Та системээс гарлаа.");
+  } catch (error) {
+    alert(showError(error));
+  }
 });
 </script>
 </body>
