@@ -108,20 +108,16 @@ section { padding: 65px 7%; }
 }
 
 .poster {
-  height: 280px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #252525, #080808);
-  color: #d4af37;
-  font-size: 25px;
-  font-weight: bold;
+  height: 320px;
+  overflow: hidden;
+  background: #151515;
 }
 
 .poster img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .film-info { padding: 20px; }
@@ -130,6 +126,7 @@ section { padding: 65px 7%; }
   color: #999;
   margin-top: 10px;
   font-size: 14px;
+  line-height: 1.6;
 }
 
 .tag {
@@ -151,14 +148,14 @@ section { padding: 65px 7%; }
 
 .gallery-image {
   width: 100%;
+  max-width: 650px;
   height: auto;
   display: block;
+  margin: auto;
   border: 1px solid #333;
 }
 
-.account-section {
-  background: #101010;
-}
+.account-section { background: #101010; }
 
 .auth-box {
   max-width: 430px;
@@ -185,7 +182,7 @@ section { padding: 65px 7%; }
   font-size: 15px;
 }
 
-.auth-box button {
+.auth-box button, .action-button {
   width: 100%;
   padding: 14px;
   background: #d4af37;
@@ -196,9 +193,7 @@ section { padding: 65px 7%; }
   border-radius: 4px;
 }
 
-.auth-box button:disabled {
-  opacity: 0.5;
-}
+.auth-box button:disabled { opacity: 0.5; }
 
 .auth-message {
   margin-top: 15px;
@@ -231,6 +226,31 @@ section { padding: 65px 7%; }
   cursor: pointer;
 }
 
+.price-card, .my-movie-card {
+  max-width: 350px;
+  margin: 15px auto;
+  padding: 25px;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.price {
+  font-size: 28px;
+  color: #d4af37;
+  margin: 15px;
+}
+
+.price-card p, .my-movie-card p {
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.my-movie-card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
 footer {
   text-align: center;
   padding: 30px;
@@ -240,16 +260,9 @@ footer {
 }
 
 @media (max-width: 650px) {
-  header {
-    flex-direction: column;
-  }
-
-  nav {
-    justify-content: center;
-  }
-
+  header { flex-direction: column; }
+  nav { justify-content: center; }
   .hero h1 { font-size: 38px; }
-
   .auth-box { padding: 20px; }
 }
 </style>
@@ -262,7 +275,10 @@ footer {
   <nav>
     <a href="#home">НҮҮР</a>
     <a href="#films">КИНО</a>
+    <a href="#gallery">ПОСТЕР</a>
     <a href="#series">ЦУВРАЛ</a>
+    <a href="#pricing">ҮНЭ ТАРИФ</a>
+    <a href="#my-movies">МИНИЙ КИНО</a>
     <a href="#about">БИДНИЙ ТУХАЙ</a>
     <a href="#login">НЭВТРЭХ</a>
     <a href="#register">БҮРТГҮҮЛЭХ</a>
@@ -286,9 +302,11 @@ footer {
   <h2 class="section-title">ОНЦЛОХ КИНО</h2>
 
   <div class="film-grid">
-
     <div class="film-card">
-      <div class="poster">DUK FILMS</div>
+      <div class="poster">
+        <img src="suulchiin-dohio.png"
+             alt="Сүүлчийн дохио постер">
+      </div>
       <div class="film-info">
         <h3>СҮҮЛЧИЙН ДОХИО</h3>
         <p>2049 он. Говийн судалгааны станцаас ирсэн нууцлаг дохио.</p>
@@ -297,23 +315,25 @@ footer {
     </div>
 
     <div class="film-card">
-      <div class="poster">COMING SOON</div>
+      <div class="poster">
+        <div style="height:100%;display:flex;align-items:center;justify-content:center;color:#d4af37;font-weight:bold;">
+          COMING SOON
+        </div>
+      </div>
       <div class="film-info">
         <h3>ТУН УДАХГҮЙ</h3>
         <p>DUK FILMS-ийн дараагийн бүтээл.</p>
         <span class="tag">COMING SOON</span>
       </div>
     </div>
-
   </div>
 </section>
 
 <section id="gallery">
   <h2 class="section-title">DUK FILMS ПОСТЕРЫН ЦУГЛУУЛГА</h2>
-  <img
-    class="gallery-image"
-    src=suulchiin-dohio.png
-    alt="DUK FILMS постерын цуглуулга">
+  <img class="gallery-image"
+       src="suulchiin-dohio.png"
+       alt="Сүүлчийн дохио киноны постер">
 </section>
 
 <section id="series">
@@ -329,35 +349,69 @@ footer {
   </p>
 </section>
 
-<section class="contact">
+<section class="contact" id="contact">
   <h2 class="section-title">ХОЛБОО БАРИХ</h2>
   <p>DUK FILMS — YOUR STORY. YOUR WORLD.</p>
+</section>
+
+<section id="pricing">
+  <h2 class="section-title" style="text-align:center;">ҮНЭ ТАРИФ</h2>
+
+  <div class="price-card">
+    <h3>🎬 НЭГ КИНО</h3>
+    <p class="price">3,500₮</p>
+    <p>Сонгосон киногоо нэг удаа худалдаж аваад үзэх загвар.</p>
+    <button class="action-button" type="button"
+      onclick="alert('DEMO VERSION — Бодит төлбөр хийгдэхгүй.')">
+      КИНО АВАХ
+    </button>
+  </div>
+
+  <div class="price-card">
+    <h3>⭐ САРЫН ЭРХ</h3>
+    <p class="price">10,000₮ / сар</p>
+    <p>Сарын хугацаанд киноны каталог үзэх загвар.</p>
+    <button class="action-button" type="button"
+      onclick="alert('DEMO VERSION — Бодит төлбөр хийгдэхгүй.')">
+      ЭРХ АВАХ
+    </button>
+  </div>
+
+  <p style="color:#999;font-size:12px;text-align:center;margin-top:20px;">
+    DEMO VERSION — Бодит төлбөр идэвхгүй.
+  </p>
+</section>
+
+<section id="my-movies">
+  <h2 class="section-title" style="text-align:center;">МИНИЙ КИНО</h2>
+  <p style="color:#aaa;text-align:center;margin-bottom:30px;">
+    Таны үзэх эрхтэй кинонууд
+  </p>
+
+  <div class="my-movie-card">
+    <img src="suulchiin-dohio.png" alt="Сүүлчийн дохио">
+    <h3 style="margin-top:15px;">СҮҮЛЧИЙН ДОХИО</h3>
+    <p style="color:#d4af37;margin:10px;">ТУРШИЛТЫН КИНО</p>
+    <button class="action-button" type="button"
+      onclick="alert('Энэ киноны видео одоогоор холбогдоогүй байна.')">
+      ҮЗЭХ
+    </button>
+  </div>
+  <p style="color:#888;font-size:12px;text-align:center;margin-top:20px;">
+    DEMO VERSION
+  </p>
 </section>
 
 <section class="account-section" id="login">
   <div class="auth-box">
     <h2>НЭВТРЭХ</h2>
-
     <form id="loginForm">
-      <input
-        type="email"
-        id="loginEmail"
-        placeholder="И-мэйл хаяг"
-        autocomplete="email"
-        required>
-
-      <input
-        type="password"
-        id="loginPassword"
-        placeholder="Нууц үг"
-        autocomplete="current-password"
-        required>
-
-      <button type="submit" id="loginButton">
-        НЭВТРЭХ
-      </button>
+      <input type="email" id="loginEmail"
+        placeholder="И-мэйл хаяг" autocomplete="email" required>
+      <input type="password" id="loginPassword"
+        placeholder="Нууц үг" autocomplete="current-password" required>
+      <button type="submit" id="loginButton">НЭВТРЭХ</button>
     </form>
-
     <p class="auth-message" id="loginMessage"></p>
   </div>
 </section>
@@ -365,28 +419,14 @@ footer {
 <section class="account-section" id="register">
   <div class="auth-box">
     <h2>БҮРТГҮҮЛЭХ</h2>
-
     <form id="registerForm">
-      <input
-        type="email"
-        id="registerEmail"
-        placeholder="И-мэйл хаяг"
-        autocomplete="email"
-        required>
-
-      <input
-        type="password"
-        id="registerPassword"
+      <input type="email" id="registerEmail"
+        placeholder="И-мэйл хаяг" autocomplete="email" required>
+      <input type="password" id="registerPassword"
         placeholder="Нууц үг (дор хаяж 6 тэмдэгт)"
-        minlength="6"
-        autocomplete="new-password"
-        required>
-
-      <button type="submit" id="registerButton">
-        БҮРТГҮҮЛЭХ
-      </button>
+        minlength="6" autocomplete="new-password" required>
+      <button type="submit" id="registerButton">БҮРТГҮҮЛЭХ</button>
     </form>
-
     <p class="auth-message" id="registerMessage"></p>
   </div>
 </section>
@@ -396,7 +436,7 @@ footer {
     <h2 class="section-title">DUK FILMS ГИШҮҮН</h2>
     <p id="userEmail"></p>
     <p>Та системд амжилттай нэвтэрлээ.</p>
-    <button id="logoutButton">ГАРАХ</button>
+    <button id="logoutButton" type="button">ГАРАХ</button>
   </div>
 </section>
 
@@ -421,12 +461,12 @@ import {
 from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
+  apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g6760",
   authDomain: "duk-films.firebaseapp.com",
   projectId: "duk-films",
   storageBucket: "duk-films.firebasestorage.app",
   messagingSenderId: "58140222801",
-  appId: "1:40222801:web:7ead741045a81d9760df70",
+  appId: "1:58140222801:web:7ead741045a81d9760df70",
   measurementId: "G-S874H48M5M"
 };
 
@@ -456,14 +496,11 @@ function showError(error) {
   return messages[error.code] || "Алдаа гарлаа: " + error.message;
 }
 
-// БҮРТГҮҮЛЭХ
-
 registerForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const email = document.getElementById("registerEmail").value.trim();
   const password = document.getElementById("registerPassword").value;
-
   const button = document.getElementById("registerButton");
 
   button.disabled = true;
@@ -471,10 +508,8 @@ registerForm.addEventListener("submit", async (event) => {
 
   try {
     await createUserWithEmailAndPassword(auth, email, password);
-
     registerMessage.textContent = "Бүртгэл амжилттай үүслээ!";
     registerForm.reset();
-
   } catch (error) {
     registerMessage.textContent = showError(error);
   } finally {
@@ -482,14 +517,11 @@ registerForm.addEventListener("submit", async (event) => {
   }
 });
 
-// НЭВТРЭХ
-
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
-
   const button = document.getElementById("loginButton");
 
   button.disabled = true;
@@ -497,10 +529,8 @@ loginForm.addEventListener("submit", async (event) => {
 
   try {
     await signInWithEmailAndPassword(auth, email, password);
-
     loginMessage.textContent = "Амжилттай нэвтэрлээ!";
     loginForm.reset();
-
   } catch (error) {
     loginMessage.textContent = showError(error);
   } finally {
@@ -508,78 +538,27 @@ loginForm.addEventListener("submit", async (event) => {
   }
 });
 
-// ХЭРЭГЛЭГЧИЙН ТӨЛӨВ ШАЛГАХ
-
 onAuthStateChanged(auth, (user) => {
-
   if (user) {
     accountPanel.style.display = "block";
     userEmail.textContent = user.email;
-
   } else {
     accountPanel.style.display = "none";
     userEmail.textContent = "";
   }
-
 });
-
-// ГАРАХ
 
 document.getElementById("logoutButton")
 .addEventListener("click", async () => {
-
   try {
     await signOut(auth);
     alert("Та системээс гарлаа.");
-
   } catch (error) {
     alert(showError(error));
   }
-
 });
 
 </script>
-<section id="pricing" style="padding:60px 20px;background:#080808;color:white;text-align:center;">
-  <h2 style="color:#d4af37;font-size:30px;margin-bottom:30px;">ҮНЭ ТАРИФ</h2>
 
-  <div style="max-width:350px;margin:15px auto;padding:25px;border:1px solid #d4af37;border-radius:12px;">
-    <h3>🎬 НЭГ КИНО</h3>
-    <p style="font-size:28px;color:#d4af37;margin:15px;">3,500₮</p>
-    <p>Сонгосон киногоо нэг удаа худалдаж аваад үзнэ.</p>
-    <button onclick="alert('Энэ бол туршилтын товч. Бодит төлбөр хийгдэхгүй.')"
-      style="margin-top:20px;padding:12px 25px;background:#d4af37;border:0;border-radius:6px;">
-      КИНО АВАХ
-    </button>
-  </div>
-
-  <div style="max-width:350px;margin:15px auto;padding:25px;border:1px solid #d4af37;border-radius:12px;">
-    <h3>⭐ САРЫН ЭРХ</h3>
-    <p style="font-size:28px;color:#d4af37;margin:15px;">10,000₮ / сар</p>
-    <p>Сарын хугацаанд киноны каталог үзэх эрх.</p>
-    <button onclick="alert('Энэ бол туршилтын товч. Бодит төлбөр хийгдэхгүй.')"
-      style="margin-top:20px;padding:12px 25px;background:#d4af37;border:0;border-radius:6px;">
-      ЭРХ АВАХ
-    </button>
-  </div>
-
-  <p style="color:#999;font-size:12px;margin-top:20px;">DEMO VERSION — Бодит төлбөр идэвхгүй.</p>
-</section>
-<section id="my-movies" style="padding:60px 20px;background:#080808;color:white;text-align:center;">
-  <h2 style="color:#d4af37;font-size:30px;margin-bottom:15px;">МИНИЙ КИНО</h2>
-  <p style="color:#aaa;margin-bottom:30px;">Таны үзэх эрхтэй кинонууд</p>
-
-  <div style="max-width:350px;margin:auto;padding:20px;border:1px solid #d4af37;border-radius:12px;">
-    <img src="5919F81D-8558-4534-95E1-8124E61C5057.png"
-         alt="Сүүлчийн дохио"
-         style="width:100%;border-radius:8px;">
-    <h3 style="margin-top:15px;">СҮҮЛЧИЙН ДОХИО</h3>
-    <p style="color:#d4af37;margin:10px;">ТУРШИЛТЫН КИНО</p>
-    <button onclick="alert('Энэ киноны үзэх эрх одоогоор идэвхгүй байна.')"
-      style="padding:12px 25px;background:#d4af37;border:0;border-radius:6px;">
-      ҮЗЭХ
-    </button>
-  </div>
-  <p style="color:#888;font-size:12px;margin-top:20px;">DEMO VERSION</p>
-</section>
 </body>
 </html>
