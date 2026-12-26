@@ -53,6 +53,7 @@ section{padding:60px 7%}
 #accountPanel p{color:#ccc;margin:12px 0;overflow-wrap:anywhere}
 footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;font-size:13px}
 .notice{color:#999;font-size:13px;text-align:center;line-height:1.7;margin-top:20px}
+#loadingMessage{color:#d4af37;text-align:center;padding:15px}
 @media(max-width:650px){
  header{flex-direction:column}
  nav{justify-content:center}
@@ -80,7 +81,6 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 
 <main>
 
-<!-- НҮҮР ХУУДАС -->
 <div class="hero" id="home">
 <small>WELCOME TO DUK FILMS</small>
 <h1>YOUR STORY.<br>YOUR WORLD.</h1>
@@ -88,20 +88,20 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <a class="btn" href="#films">КИНО ҮЗЭХ</a>
 </div>
 
-<!-- КИНОНЫ КАТАЛОГ -->
 <section id="films">
 <h2 class="section-title">ОНЦЛОХ КИНО</h2>
+<p id="loadingMessage">Киноны мэдээлэл ачаалж байна...</p>
 
 <div class="film-grid">
 
-<div class="film-card">
+<div class="film-card" id="mainFilmCard" style="display:none">
 <div class="poster">
-<img src="./B67C9819-FCAC-423E-B075-13165067F6D6.png" alt="Сүүлчийн дохио постер">
+<img id="catalogPoster" src="./B67C9819-FCAC-423E-B075-13165067F6D6.png" alt="Киноны постер">
 </div>
 <div class="film-info">
-<h3>СҮҮЛЧИЙН ДОХИО</h3>
-<p>2049 он. Говийн судалгааны станцаас ирсэн нууцлаг дохио.</p>
-<span class="tag">SCI-FI / MYSTERY</span>
+<h3 id="catalogTitle">СҮҮЛЧИЙН ДОХИО</h3>
+<p id="catalogDescription">Киноны тайлбар</p>
+<span class="tag" id="catalogGenre">SCI-FI / MYSTERY</span>
 <br>
 <a class="btn" href="#movie-detail">ДЭЛГЭРЭНГҮЙ</a>
 </div>
@@ -121,22 +121,23 @@ COMING SOON
 </div>
 </section>
 
-<!-- КИНОНЫ ДЭЛГЭРЭНГҮЙ -->
 <section id="movie-detail">
 <h2 class="section-title">КИНОНЫ ДЭЛГЭРЭНГҮЙ</h2>
 
-<div class="detail-box">
-<img class="detail-poster"
+<div class="detail-box" id="movieDetailBox" style="display:none">
+<img class="detail-poster" id="detailPoster"
 src="./B67C9819-FCAC-423E-B075-13165067F6D6.png"
-alt="Сүүлчийн дохио">
+alt="Киноны постер">
 
-<h2>СҮҮЛЧИЙН ДОХИО</h2>
-<p style="color:#d4af37;margin:12px">SCI-FI / MYSTERY</p>
+<h2 id="detailTitle">СҮҮЛЧИЙН ДОХИО</h2>
+<p id="detailGenre" style="color:#d4af37;margin:12px">SCI-FI / MYSTERY</p>
 
-<p style="color:#aaa;line-height:1.8">
-2049 он. Говийн судалгааны станцаас ирсэн нууцлаг дохио.
-Монголын шинжлэх ухааны уран зөгнөлт бүтээл.
+<p id="detailDescription" style="color:#aaa;line-height:1.8">
+Киноны тайлбар.
 </p>
+
+<p id="detailPrice" style="color:#d4af37;margin-top:15px"></p>
+<p id="detailAccess" style="color:#aaa;margin-top:8px"></p>
 
 <div class="video-box">
 <video id="moviePlayer" controls playsinline preload="none">
@@ -153,21 +154,18 @@ alt="Сүүлчийн дохио">
 </div>
 </section>
 
-<!-- ПОСТЕР -->
 <section id="gallery">
 <h2 class="section-title">DUK FILMS ПОСТЕРЫН ЦУГЛУУЛГА</h2>
-<img class="gallery-image"
+<img class="gallery-image" id="galleryPoster"
 src="./B67C9819-FCAC-423E-B075-13165067F6D6.png"
-alt="Сүүлчийн дохио киноны постер">
+alt="Киноны постер">
 </section>
 
-<!-- ЦУВРАЛ -->
 <section id="series">
 <h2 class="section-title">DUK SERIES</h2>
 <p style="color:#aaa">Шинэ цуврал бүтээлүүд тун удахгүй.</p>
 </section>
 
-<!-- ҮНЭ ТАРИФ -->
 <section id="pricing">
 <h2 class="section-title" style="text-align:center">ҮНЭ ТАРИФ</h2>
 
@@ -175,8 +173,8 @@ alt="Сүүлчийн дохио киноны постер">
 
 <div class="price-card">
 <h3>🎬 НЭГ КИНО</h3>
-<p class="price">3,500₮</p>
-<p>Сонгосон киногоо нэг удаа худалдаж аваад үзэх загвар.</p>
+<p class="price" id="singlePrice">3,500₮</p>
+<p>Сонгосон киногоо нэг удаа худалдаж аваад 7 хоног үзэх загвар.</p>
 <button class="action-button" type="button" data-plan="single">
 КИНО АВАХ
 </button>
@@ -199,7 +197,6 @@ DEMO VERSION — Бодит төлбөр одоогоор идэвхгүй.
 </p>
 </section>
 
-<!-- МИНИЙ КИНО -->
 <section id="my-movies">
 <h2 class="section-title" style="text-align:center">МИНИЙ КИНО</h2>
 <p style="color:#aaa;text-align:center;margin-bottom:25px">
@@ -207,18 +204,17 @@ DEMO VERSION — Бодит төлбөр одоогоор идэвхгүй.
 </p>
 
 <div class="detail-box">
-<img class="detail-poster"
+<img class="detail-poster" id="myMoviesPoster"
 src="./B67C9819-FCAC-423E-B075-13165067F6D6.png"
-alt="Сүүлчийн дохио">
+alt="Киноны постер">
 
-<h3>СҮҮЛЧИЙН ДОХИО</h3>
+<h3 id="myMoviesTitle">СҮҮЛЧИЙН ДОХИО</h3>
 <p class="video-message" id="myMoviesMessage">
 Одоогоор худалдан авалтын эрх холбогдоогүй байна.
 </p>
 </div>
 </section>
 
-<!-- БИДНИЙ ТУХАЙ -->
 <section class="about" id="about">
 <h2 class="section-title">БИДНИЙ ТУХАЙ</h2>
 <p>
@@ -227,13 +223,11 @@ DUK FILMS бол Монголын кино урлагт шинэ өнгө төр
 </p>
 </section>
 
-<!-- ХОЛБОО БАРИХ -->
 <section class="contact" id="contact">
 <h2 class="section-title">ХОЛБОО БАРИХ</h2>
 <p>DUK FILMS — YOUR STORY. YOUR WORLD.</p>
 </section>
 
-<!-- НЭВТРЭХ -->
 <section class="account-section" id="login">
 <div class="auth-box">
 <h2>НЭВТРЭХ</h2>
@@ -252,7 +246,6 @@ placeholder="Нууц үг" autocomplete="current-password" required>
 </div>
 </section>
 
-<!-- БҮРТГҮҮЛЭХ -->
 <section class="account-section" id="register">
 <div class="auth-box">
 <h2>БҮРТГҮҮЛЭХ</h2>
@@ -272,7 +265,6 @@ minlength="6" autocomplete="new-password" required>
 </div>
 </section>
 
-<!-- ХЭРЭГЛЭГЧИЙН БУЛАН -->
 <section class="account-section">
 <div id="accountPanel">
 <h2 class="section-title">DUK FILMS ГИШҮҮН</h2>
@@ -305,10 +297,17 @@ onAuthStateChanged
 } from
 "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
+import {
+getFirestore,
+doc,
+getDoc
+} from
+"https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
 /* FIREBASE ТОХИРГОО */
 
 const firebaseConfig = {
-apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g6760",
+apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CR5i7eS2g6760",
 authDomain: "duk-films.firebaseapp.com",
 projectId: "duk-films",
 storageBucket: "duk-films.firebasestorage.app",
@@ -319,6 +318,7 @@ measurementId: "G-S874H48M5M"
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
 /* ЭЛЕМЕНТҮҮД */
 
@@ -334,13 +334,84 @@ const userEmail = document.getElementById("userEmail");
 const moviePlayer = document.getElementById("moviePlayer");
 const videoMessage = document.getElementById("videoMessage");
 
-/*
-КИНОНЫ ВИДЕОГ ДАРАА НЬ ХОЛБОНО.
-Жишээ: const MOVIE_VIDEO_URL = "video.mp4";
-Одоогоор хоосон байлгана.
-*/
+let currentMovie = null;
 
-const MOVIE_VIDEO_URL = "";
+/* FIRESTORE-ООС КИНОНЫ МЭДЭЭЛЭЛ АВАХ */
+
+async function loadMovie() {
+const loadingMessage = document.getElementById("loadingMessage");
+
+try {
+const movieRef = doc(db, "movies", "last_signal");
+const movieSnap = await getDoc(movieRef);
+
+if (!movieSnap.exists()) {
+loadingMessage.textContent = "Киноны мэдээлэл олдсонгүй.";
+return;
+}
+
+const movie = movieSnap.data();
+
+if (movie.active !== true) {
+loadingMessage.textContent = "Одоогоор идэвхтэй кино алга.";
+return;
+}
+
+currentMovie = movie;
+
+const title = movie.title || "СҮҮЛЧИЙН ДОХИО";
+const description = movie.description || "";
+const genre = movie.genre || "";
+const price = Number(movie.price || 3500);
+const accessDays = Number(movie.accessDays || 7);
+
+const poster = movie.poster
+? "./" + movie.poster
+: "./B67C9819-FCAC-423E-B075-13165067F6D6.png";
+
+/* КИНОНЫ КАТАЛОГ */
+
+document.getElementById("catalogTitle").textContent = title;
+document.getElementById("catalogDescription").textContent = description;
+document.getElementById("catalogGenre").textContent = genre;
+document.getElementById("catalogPoster").src = poster;
+
+/* КИНОНЫ ДЭЛГЭРЭНГҮЙ */
+
+document.getElementById("detailTitle").textContent = title;
+document.getElementById("detailDescription").textContent = description;
+document.getElementById("detailGenre").textContent = genre;
+document.getElementById("detailPoster").src = poster;
+document.getElementById("detailPrice").textContent =
+price.toLocaleString("en-US") + "₮";
+document.getElementById("detailAccess").textContent =
+"Худалдан авсны дараа " + accessDays + " хоног үзэх эрхтэй.";
+
+/* ҮНИЙН ХЭСЭГ */
+
+document.getElementById("singlePrice").textContent =
+price.toLocaleString("en-US") + "₮";
+
+/* ПОСТЕР */
+
+document.getElementById("galleryPoster").src = poster;
+document.getElementById("myMoviesPoster").src = poster;
+document.getElementById("myMoviesTitle").textContent = title;
+
+/* ХАРАГДАХ ХЭСГҮҮД */
+
+document.getElementById("mainFilmCard").style.display = "block";
+document.getElementById("movieDetailBox").style.display = "block";
+loadingMessage.style.display = "none";
+
+} catch (error) {
+console.error("Firestore error:", error);
+loadingMessage.textContent =
+"Киноны мэдээлэл ачаалж чадсангүй. Интернет болон Firestore тохиргоог шалгана уу.";
+}
+}
+
+loadMovie();
 
 /* АЛДААНЫ МЭДЭЭ */
 
@@ -439,17 +510,10 @@ document.getElementById("login").scrollIntoView();
 return;
 }
 
-if (!MOVIE_VIDEO_URL) {
 videoMessage.textContent =
 "Киноны видео файл одоогоор холбогдоогүй байна.";
-alert("Киноны видео одоогоор бэлэн биш байна.");
-return;
-}
 
-moviePlayer.src = MOVIE_VIDEO_URL;
-moviePlayer.play().catch(() => {
-videoMessage.textContent = "Видеог тоглуулах боломжгүй байна.";
-});
+alert("Киноны видео одоогоор бэлэн биш байна.");
 
 });
 
