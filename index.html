@@ -279,5 +279,22 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 </script>
+<section id="login" class="about">
+  <h2 class="section-title">НЭВТРЭХ</h2>
+  <form id="loginForm">
+    <input type="email" id="loginEmail" placeholder="И-мэйл хаяг" required>
+    <input type="password" id="loginPassword" placeholder="Нууц үг" required>
+    <button type="submit">НЭВТРЭХ</button>
+  </form>
+</section>
+
+<section id="register" class="about">
+  <h2 class="section-title">БҮРТГҮҮЛЭХ</h2>
+  <form id="registerForm">
+    <input type="email" id="registerEmail" placeholder="И-мэйл хаяг" required>
+    <input type="password" id="registerPassword" placeholder="Нууц үг (дор хаяж 6 тэмдэгт)" minlength="6" required>
+    <button type="submit">БҮРТГҮҮЛЭХ</button>
+  </form>
+</section>
 </body>
 </html>
