@@ -1,15 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>DUK FILMS | Official Movie Website</<div class="poster">
-  <img src="5919F81D-8558-4534-95E1-8124E61C5057.png"
-       alt="DUK FILMS"
-       style="width:100%; height:280px; object-fit:cover;">
-</div>
+<title>DUK FILMS | Official Movie Website</title>
+
+<style>
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -21,118 +19,88 @@ html {
 
 body {
   background: #080808;
-  color: #fff;
+  color: #f5f5f5;
   font-family: Arial, sans-serif;
 }
 
 header {
-  width: 100%;
   padding: 22px 7%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  background: #090909;
-  border-bottom: 1px solid #292929;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  align-items: center;
+  border-bottom: 1px solid #252525;
 }
 
 .logo {
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 4px;
-  color: #d9ad62;
-}
-
-nav {
-  display: flex;
-  gap: 22px;
+  color: #d4af37;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
 }
 
 nav a {
   color: #ddd;
   text-decoration: none;
-  font-size: 14px;
+  margin-left: 20px;
+  font-size: 13px;
 }
 
 nav a:hover {
-  color: #d9ad62;
+  color: #d4af37;
 }
 
 .hero {
-  min-height: 570px;
-  padding: 130px 9%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    linear-gradient(90deg, #080808 5%, #080808dd 55%, #08080855),
-    linear-gradient(135deg, #392c20, #111 65%);
+  min-height: 480px;
+  padding: 110px 8%;
+  background: linear-gradient(90deg, #080808, #171717);
 }
 
 .hero small {
-  color: #d9ad62;
-  letter-spacing: 5px;
-  margin-bottom: 20px;
+  color: #d4af37;
+  letter-spacing: 4px;
 }
 
 .hero h1 {
-  font-size: clamp(42px, 8vw, 76px);
+  font-size: 55px;
+  margin: 22px 0;
   line-height: 1.1;
-  margin-bottom: 20px;
 }
 
 .hero p {
-  color: #ccc;
-  max-width: 520px;
+  color: #aaa;
+  max-width: 550px;
   line-height: 1.8;
-  font-size: 16px;
 }
 
 .btn {
   display: inline-block;
-  width: fit-content;
-  margin-top: 30px;
-  padding: 15px 30px;
-  background: #d9ad62;
+  margin-top: 28px;
+  padding: 14px 28px;
+  background: #d4af37;
   color: #080808;
-  font-weight: bold;
   text-decoration: none;
-  border: none;
-  cursor: pointer;
-}
-
-.btn:hover {
-  background: #f0ca85;
+  font-weight: bold;
 }
 
 section {
-  padding: 65px 8%;
+  padding: 65px 7%;
 }
 
 .section-title {
-  color: #d9ad62;
   font-size: 27px;
   margin-bottom: 30px;
+  color: #d4af37;
 }
 
 .film-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
+  gap: 25px;
 }
 
 .film-card {
   background: #151515;
-  border: 1px solid #303030;
-  transition: 0.3s;
-  overflow: hidden;
-}
-
-.film-card:hover {
-  transform: translateY(-5px);
-  border-color: #d9ad62;
+  border: 1px solid #292929;
 }
 
 .poster {
@@ -140,83 +108,77 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, #30261b, #101010);
-  color: #d9ad62;
-  font-size: 22px;
+  background: linear-gradient(135deg, #252525, #080808);
+  color: #d4af37;
+  font-size: 25px;
   font-weight: bold;
-  letter-spacing: 3px;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .film-info {
-  padding: 22px;
-}
-
-.film-info h3 {
-  margin-bottom: 12px;
-  color: #fff;
+  padding: 20px;
 }
 
 .film-info p {
   color: #999;
+  margin-top: 10px;
   font-size: 14px;
-  line-height: 1.7;
 }
 
 .tag {
-  color: #d9ad62;
-  font-size: 12px;
-  margin-top: 10px;
+  display: inline-block;
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  padding: 5px 9px;
+  margin-top: 15px;
+  font-size: 11px;
 }
 
-.about {
-  background: #101010;
-}
-
-.about p {
-  color: #aaa;
-  line-height: 1.9;
-  max-width: 700px;
-}
-
+.about,
 .contact {
-  text-align: center;
+  background: #111;
 }
 
+.about p,
 .contact p {
   color: #aaa;
-  margin-top: 15px;
+  max-width: 700px;
+  line-height: 1.9;
+}
+
+.gallery-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #333;
 }
 
 footer {
-  padding: 35px 8%;
   text-align: center;
-  border-top: 1px solid #292929;
+  padding: 30px;
   color: #777;
+  border-top: 1px solid #252525;
   font-size: 13px;
 }
 
-@media(max-width:650px) {
+@media (max-width: 650px) {
   header {
-    padding: 18px 5%;
     flex-direction: column;
     gap: 18px;
   }
 
-  nav {
-    gap: 14px;
-  }
-
   nav a {
-    font-size: 12px;
+    margin: 0 7px;
+    font-size: 11px;
   }
 
-  .hero {
-    min-height: 480px;
-    padding: 90px 7%;
-  }
-
-  section {
-    padding: 45px 6%;
+  .hero h1 {
+    font-size: 38px;
   }
 }
 </style>
@@ -226,7 +188,6 @@ footer {
 
 <header>
   <div class="logo">DUK FILMS</div>
-
   <nav>
     <a href="#home">НҮҮР</a>
     <a href="#films">КИНО</a>
@@ -239,15 +200,8 @@ footer {
 
 <div class="hero" id="home">
   <small>WELCOME TO DUK FILMS</small>
-
   <h1>YOUR STORY.<br>YOUR WORLD.</h1>
-
-  <p>
-    DUK FILMS — Монголын шинэ үеийн кино,
-    цуврал бүтээлүүдийг хүргэх кино студи.
-    Шинэ ертөнц, шинэ түүх, шинэ мэдрэмж.
-  </p>
-
+  <p>DUK FILMS — Монголын шинэ үеийн кино, цуврал бүтээлүүдийг хүргэх кино студи. Шинэ ертөнц, шинэ түүх, шинэ мэдрэмж.</p>
   <a class="btn" href="#films">КИНО ҮЗЭХ</a>
 </div>
 
@@ -258,70 +212,45 @@ footer {
 
     <div class="film-card">
       <div class="poster">DUK FILMS</div>
-
       <div class="film-info">
         <h3>СҮҮЛЧИЙН ДОХИО</h3>
-
-        <p>
-          2049 он. Говийн судалгааны станцад
-          үл мэдэгдэх радио дохио ирнэ.
-          Гэвч тэр дохио хүний нэрийг мэдэж байв.
-        </p>
-
-        <div class="tag">
-          SCI-FI • MYSTERY • DRAMA
-        </div>
-
-        <p style="margin-top:15px;color:#d9ad62">
-          УДАХГҮЙ...
-        </p>
+        <p>2049 он. Говийн судалгааны станцаас ирсэн нууцлаг дохио.</p>
+        <span class="tag">SCI-FI / MYSTERY</span>
       </div>
     </div>
 
     <div class="film-card">
       <div class="poster">COMING SOON</div>
-
       <div class="film-info">
-        <h3>ШИНЭ БҮТЭЭЛ</h3>
-        <p>DUK FILMS-ийн дараагийн кино удахгүй.</p>
-        <div class="tag">COMING SOON</div>
+        <h3>ТУН УДАХГҮЙ</h3>
+        <p>DUK FILMS-ийн дараагийн бүтээл.</p>
+        <span class="tag">COMING SOON</span>
       </div>
     </div>
 
   </div>
 </section>
 
+<section id="gallery">
+  <h2 class="section-title">ДУК FILMS ПОСТЕРЫН ЦУГЛУУЛГА</h2>
+  <img class="gallery-image"
+       src="5919F81D-8558-4534-95E1-8124E61C5057.png"
+       alt="DUK FILMS постерын цуглуулга">
+</section>
+
 <section id="series">
-  <h2 class="section-title">КИНО ЦУВРАЛ</h2>
-
-  <div class="film-grid">
-    <div class="film-card">
-      <div class="poster">DUK SERIES</div>
-
-      <div class="film-info">
-        <h3>ШИНЭ ЦУВРАЛ</h3>
-        <p>Шинэ цуврал бүтээлүүд удахгүй нэмэгдэнэ.</p>
-      </div>
-    </div>
-  </div>
+  <h2 class="section-title">DUK SERIES</h2>
+  <p>Шинэ цуврал бүтээлүүд тун удахгүй.</p>
 </section>
 
 <section class="about" id="about">
   <h2 class="section-title">БИДНИЙ ТУХАЙ</h2>
-
-  <p>
-    DUK FILMS бол кино, цуврал бүтээлээр
-    дамжуулан шинэ түүх, шинэ ертөнцийг
-    бүтээх зорилготой Монголын кино студи юм.
-    Бидний уриа:
-    YOUR STORY. YOUR WORLD.
-  </p>
+  <p>DUK FILMS бол Монголын кино урлагт шинэ өнгө төрх, шинэ санаа, шинэ ертөнцийг бүтээх зорилготой кино студи юм.</p>
 </section>
 
-<section class="contact" id="contact">
-  <h2 class="section-title">DUK FILMS</h2>
-  <p>YOUR STORY. YOUR WORLD.</p>
-  <p>Монгол кино. Шинэ ертөнц.</p>
+<section class="contact">
+  <h2 class="section-title">ХОЛБОО БАРИХ</h2>
+  <p>DUK FILMS — YOUR STORY. YOUR WORLD.</p>
 </section>
 
 </main>
