@@ -229,7 +229,6 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 </div>
 </section>
 
-<!-- ADMIN PANEL -->
 <section id="adminPanel">
 <h2 class="section-title">DUK FILMS ADMIN PANEL</h2>
 <p class="admin-status">Админы эрх баталгаажлаа.</p>
@@ -243,7 +242,6 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <input class="admin-input" id="adminPrice" type="number" min="0" placeholder="Үнэ (₮)" required>
 <input class="admin-input" id="adminDays" type="number" min="1" placeholder="Үзэх хоног" required>
 <input class="admin-input" id="adminPoster" placeholder="Постерын нэр эсвэл URL" required>
-
 <textarea id="adminDescription" placeholder="Киноны тайлбар"></textarea>
 
 <label>
@@ -506,7 +504,7 @@ $("loginForm").addEventListener("submit",async event=>{
  }
 });
 
-/* ADMIN ЭРХ ШАЛГАХ - ШИНЭЧИЛСЭН */
+/* ADMIN ЭРХ ШАЛГАХ */
 
 async function checkAdmin(user){
  const panel=$("adminPanel");
@@ -528,21 +526,36 @@ async function checkAdmin(user){
   const adminRef=doc(db,"admins",user.uid);
   const adminSnap=await getDoc(adminRef);
 
+  console.log("ADMIN UID:",user.uid);
+  console.log("ADMIN DOCUMENT PATH:",adminRef.path);
+  console.log("ADMIN DOCUMENT EXISTS:",adminSnap.exists());
+
   if(!adminSnap.exists()){
-   message.textContent="АДМИН ЭРХ ОЛДСОНГҮЙ. Document ID таарахгүй байна. UID: "+user.uid;
+   message.textContent="DOCUMENT ОЛДСОНГҮЙ: "+adminRef.path;
+   return;
+  }
+
+  const adminData=adminSnap.data();
+  const role=String(adminData.Role||"").trim().toLowerCase();
+
+  console.log("ADMIN ROLE:",role);
+
+  if(role!=="admin"){
+   message.textContent="ROLE БУРУУ. Одоогийн утга: "+role;
    return;
   }
 
   isAdminUser=true;
   panel.style.display="block";
   nav.style.display="inline";
-  message.textContent="АДМИН ЭРХ АМЖИЛТТАЙ БАТАЛГААЖЛАА.";
+
+  message.textContent="АДМИНЫ ЭРХ АМЖИЛТТАЙ БАТАЛГААЖЛАА.";
 
   await loadAdminMovies();
 
  }catch(error){
   console.error("ADMIN CHECK ERROR:",error);
-  message.textContent="АДМИН ШАЛГАХ АЛДАА: "+error.code+" | "+error.message;
+  message.textContent="ADMIN ERROR: "+error.code+" | "+error.message;
  }
 }
 
@@ -574,8 +587,7 @@ async function loadAdminMovies(){
    name.textContent=title;
 
    const status=document.createElement("p");
-   status.textContent=
-    "ID: "+item.id+" | "+(active?"Идэвхтэй":"Идэвхгүй");
+   status.textContent="ID: "+item.id+" | "+(active?"Идэвхтэй":"Идэвхгүй");
 
    const edit=document.createElement("button");
    edit.className="action-button";
