@@ -273,8 +273,9 @@ import {
  addDoc,setDoc,deleteDoc
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
+/* FIREBASE CONFIG */
 const firebaseConfig={
- apiKey:"AIzaSyDYHxtgs8ODVw0mgmc1CR5i7f5eS2g676g0",
+ apiKey:"AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
  authDomain:"duk-films.firebaseapp.com",
  projectId:"duk-films",
  storageBucket:"duk-films.firebasestorage.app",
@@ -297,6 +298,7 @@ function showError(error){
  console.error("Firebase error:",error);
 
  const messages={
+ "auth/api-key-not-valid":"Firebase API KEY буруу эсвэл Google Cloud дээр хязгаарлагдсан байна. Firebase Console-ийн Web App Config-ийг шалгана уу.",
  "auth/email-already-in-use":"Энэ и-мэйл аль хэдийн бүртгэлтэй байна.",
  "auth/invalid-email":"И-мэйл хаягаа шалгана уу.",
  "auth/weak-password":"Нууц үг дор хаяж 6 тэмдэгт байх ёстой.",
@@ -306,7 +308,7 @@ function showError(error){
  "auth/network-request-failed":"Интернет холболтоо шалгана уу.",
  "auth/too-many-requests":"Олон удаа оролдсон байна. Түр хүлээнэ үү.",
  "auth/operation-not-allowed":"Firebase Authentication дээр Email/Password идэвхжүүлнэ үү.",
- "permission-denied":"Firestore эрхийн алдаа.",
+ "permission-denied":"Firestore эрхийн алдаа. Firestore Rules-ээ шалгана уу.",
  "unavailable":"Firebase үйлчилгээтэй холбогдож чадсангүй."
  };
 
@@ -451,7 +453,6 @@ async function loadMovie(){
 loadMovie();
 
 /* БҮРТГҮҮЛЭХ */
-
 $("registerForm").addEventListener("submit",async event=>{
  event.preventDefault();
 
@@ -475,7 +476,6 @@ $("registerForm").addEventListener("submit",async event=>{
 });
 
 /* НЭВТРЭХ */
-
 $("loginForm").addEventListener("submit",async event=>{
  event.preventDefault();
 
@@ -499,7 +499,6 @@ $("loginForm").addEventListener("submit",async event=>{
 });
 
 /* ADMIN ЭРХ ШАЛГАХ */
-
 async function checkAdmin(user){
  const panel=$("adminPanel");
  const nav=$("adminNav");
@@ -602,7 +601,6 @@ async function checkAdmin(user){
 }
 
 /* ADMIN КИНОНЫ ЖАГСААЛТ */
-
 async function loadAdminMovies(){
  const list=$("adminMovieList");
  list.textContent="Кино ачаалж байна...";
@@ -652,7 +650,6 @@ async function loadAdminMovies(){
 }
 
 /* КИНО ЗАСАХ */
-
 function editMovie(id,data){
  editingMovieId=id;
 
@@ -671,7 +668,6 @@ function editMovie(id,data){
 }
 
 /* ФОРМ ЦЭВЭРЛЭХ */
-
 $("adminCancelButton").addEventListener("click",()=>{
  editingMovieId=null;
  $("movieAdminForm").reset();
@@ -681,7 +677,6 @@ $("adminCancelButton").addEventListener("click",()=>{
 });
 
 /* КИНО НЭМЭХ / ШИНЭЧЛЭХ */
-
 $("movieAdminForm").addEventListener("submit",async event=>{
  event.preventDefault();
 
@@ -739,7 +734,6 @@ $("movieAdminForm").addEventListener("submit",async event=>{
 });
 
 /* КИНО УСТГАХ */
-
 async function removeMovie(id){
  if(!auth.currentUser||!isAdminUser){
   alert("Админы эрх шаардлагатай.");
@@ -764,7 +758,6 @@ async function removeMovie(id){
 }
 
 /* НЭВТРЭЛТИЙН ТӨЛӨВ */
-
 onAuthStateChanged(auth,async user=>{
  if(user){
   $("accountPanel").style.display="block";
@@ -778,7 +771,6 @@ onAuthStateChanged(auth,async user=>{
 });
 
 /* КИНО ҮЗЭХ DEMO */
-
 $("watchButton").addEventListener("click",()=>{
  if(!auth.currentUser){
   alert("Эхлээд нэвтэрнэ үү.");
@@ -791,7 +783,6 @@ $("watchButton").addEventListener("click",()=>{
 });
 
 /* ТӨЛБӨРИЙН DEMO */
-
 document.querySelectorAll("[data-plan]").forEach(button=>{
  button.addEventListener("click",()=>{
   if(!auth.currentUser){
@@ -805,7 +796,6 @@ document.querySelectorAll("[data-plan]").forEach(button=>{
 });
 
 /* ГАРАХ */
-
 $("logoutButton").addEventListener("click",async()=>{
  try{
   await signOut(auth);
