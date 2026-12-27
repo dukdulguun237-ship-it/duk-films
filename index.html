@@ -53,7 +53,7 @@ section{padding:60px 7%}
 #accountPanel p{color:#ccc;margin:12px 0;overflow-wrap:anywhere}
 footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;font-size:13px}
 .notice{color:#999;font-size:13px;text-align:center;line-height:1.7;margin-top:20px}
-#loadingMessage{color:#d4af37;text-align:center;padding:15px}
+#loadingMessage{color:#d4af37;text-align:center;padding:15px;line-height:1.8;overflow-wrap:anywhere}
 @media(max-width:650px){
  header{flex-direction:column}
  nav{justify-content:center}
@@ -102,6 +102,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <a class="btn" href="#movie-detail">ДЭЛГЭРЭНГҮЙ</a>
 </div>
 </div>
+
 <div class="film-card">
 <div class="poster" style="display:flex;align-items:center;justify-content:center;color:#d4af37;font-weight:bold">
 COMING SOON
@@ -237,7 +238,7 @@ import {
   getDoc
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-/* FIREBASE CONFIG — CONSOLE-ООС АВСАН */
+/* FIREBASE CONFIG */
 const firebaseConfig = {
   apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
   authDomain: "duk-films.firebaseapp.com",
@@ -280,12 +281,13 @@ function showError(error) {
     "auth/network-request-failed": "Интернет холболтоо шалгана уу.",
     "auth/too-many-requests": "Олон удаа оролдсон байна. Түр хүлээнэ үү.",
     "auth/operation-not-allowed": "Email/Password тохиргоог Firebase дээр идэвхжүүлнэ үү.",
-    "auth/api-key-not-valid": "Firebase API key хүчингүй байна. Console болон Google Cloud API key тохиргоог шалгана уу.",
+    "auth/api-key-not-valid": "Firebase API key тохиргоог шалгана уу.",
     "permission-denied": "Firestore Rules унших эрхийг зөвшөөрөхгүй байна.",
     "unavailable": "Firebase үйлчилгээ түр холбогдохгүй байна."
   };
 
-  return messages[error.code] || "Алдаа: " + (error.message || error.code || "Тодорхойгүй алдаа");
+  return messages[error.code] ||
+    "Алдаа: " + (error.message || error.code || "Тодорхойгүй алдаа");
 }
 
 /* КИНОНЫ МЭДЭЭЛЭЛ */
@@ -297,15 +299,21 @@ async function loadMovie() {
     const movieRef = doc(db, "movies", "last_signal");
     const movieSnap = await getDoc(movieRef);
 
+    /* БАРИМТ ОЛДООГҮЙ ҮЕД ОНОШИЛГОО ХАРУУЛНА */
     if (!movieSnap.exists()) {
-      loadingMessage.textContent = "movies/last_signal баримт Firestore-д олдсонгүй.";
+      loadingMessage.textContent =
+        "КИНО ОЛДСОНГҮЙ. ШАЛГАЛТ: Project ID = " +
+        firebaseConfig.projectId +
+        " | Database = (default) | Collection = movies | Document = last_signal. " +
+        "Firebase Console дээр баримт (default) database дотор байгаа эсэхийг шалгана уу.";
       return;
     }
 
     const movie = movieSnap.data();
 
     if (movie.active !== true) {
-      loadingMessage.textContent = "Кино идэвхгүй байна. active талбарыг true болгоно уу.";
+      loadingMessage.textContent =
+        "Кино идэвхгүй байна. Firestore дээр active талбарыг true болгоно уу.";
       return;
     }
 
@@ -331,7 +339,8 @@ async function loadMovie() {
     $("detailGenre").textContent = genre;
     $("detailPoster").src = poster;
     $("detailPrice").textContent = price.toLocaleString("en-US") + "₮";
-    $("detailAccess").textContent = "Худалдан авсны дараа " + accessDays + " хоног үзэх эрхтэй.";
+    $("detailAccess").textContent =
+      "Худалдан авсны дараа " + accessDays + " хоног үзэх эрхтэй.";
 
     $("singlePrice").textContent = price.toLocaleString("en-US") + "₮";
 
@@ -348,7 +357,13 @@ async function loadMovie() {
     };
 
   } catch (error) {
-    loadingMessage.textContent = "Киноны мэдээлэл ачаалж чадсангүй: " + showError(error);
+    const errorCode = error.code || "unknown";
+
+    loadingMessage.style.display = "block";
+    loadingMessage.textContent =
+      "FIREBASE АЛДАА: " + errorCode +
+      " | " + showError(error) +
+      " | Project ID: " + firebaseConfig.projectId;
   }
 }
 
@@ -418,7 +433,8 @@ $("watchButton").addEventListener("click", () => {
     return;
   }
 
-  videoMessage.textContent = "Киноны видео файл одоогоор холбогдоогүй байна.";
+  videoMessage.textContent =
+    "Киноны видео файл одоогоор холбогдоогүй байна.";
   alert("Киноны видео одоогоор бэлэн биш байна.");
 });
 
@@ -431,7 +447,9 @@ document.querySelectorAll("[data-plan]").forEach((button) => {
       return;
     }
 
-    alert("Энэ бол туршилтын хувилбар. Бодит төлбөрийн систем холбогдоогүй байна.");
+    alert(
+      "Энэ бол туршилтын хувилбар. Бодит төлбөрийн систем холбогдоогүй байна."
+    );
   });
 });
 
