@@ -309,6 +309,18 @@ function getField(data, ...names) {
   return null;
 }
 
+/* ACTIVE УТГЫГ ШАЛГАХ */
+function isMovieActive(value) {
+  if (value === true || value === 1) return true;
+
+  if (typeof value === "string") {
+    const normalized = value.trim().toLowerCase();
+    return normalized === "true" || normalized === "1";
+  }
+
+  return false;
+}
+
 /* ПОСТЕРЫН URL */
 function getPosterUrl(value) {
   const fallback =
@@ -350,13 +362,19 @@ function displayMovie(movie) {
   const accessDays = Number(
     getField(movie, "Accessday", "accessDays", "accessday") ?? 7
   );
+
   const active = getField(movie, "Active", "active");
   const posterValue = getField(movie, "Poster", "poster");
   const poster = getPosterUrl(posterValue);
 
-  if (active !== true) {
+  console.log("FIREBASE MOVIE DATA:", movie);
+  console.log("FIREBASE ACTIVE VALUE:", active);
+  console.log("FIREBASE ACTIVE TYPE:", typeof active);
+
+  if (!isMovieActive(active)) {
+    $("loadingMessage").style.display = "block";
     $("loadingMessage").textContent =
-      "Кино идэвхгүй байна. Firebase дээр Active = true эсэхийг шалгана уу.";
+      "Кино идэвхгүй байна. Firebase Active утга: " + String(active);
     return;
   }
 
@@ -399,6 +417,8 @@ async function loadMovie() {
   loading.textContent = "Киноны мэдээлэл ачаалж байна...";
 
   try {
+    console.log("Firebase project:", db.app.options.projectId);
+
     /* ЭХЛЭЭД DOCUMENT ID-ГААР ШУУД ХАЙНА */
     const movieRef = doc(db, "Movies", "Last_signal");
     const movieSnap = await getDoc(movieRef);
