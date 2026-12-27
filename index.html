@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -307,7 +306,7 @@ import {
 
 /* FIREBASE CONFIG */
 const firebaseConfig={
- apiKey:"AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g",
+ apiKey:"AIzaSyDy6Wi94EzPkOt7AT7AmF9T5G30fOh4Qj4",
  authDomain:"duk-films.firebaseapp.com",
  projectId:"duk-films",
  storageBucket:"duk-films.firebasestorage.app",
@@ -464,10 +463,6 @@ function displayMovie(movie){
   getField(movie,"VideoURL","videoUrl","youtubeURL")||""
  ).trim();
 
- /*
-  Хуучин Last_signal баримтад VideoURL байхгүй бол
-  таны өгсөн YouTube холбоосыг ашиглана.
- */
  if(!currentVideoUrl&&title.trim().toLowerCase()==="сүүлчийн дохио"){
   currentVideoUrl=DEFAULT_YOUTUBE_URL;
  }
