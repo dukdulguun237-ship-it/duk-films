@@ -75,6 +75,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <a href="#my-movies">МИНИЙ КИНО</a>
 <a href="#about">БИДНИЙ ТУХАЙ</a>
 <a href="#login">НЭВТРЭХ</a>
+<a href="#register">БҮРТГҮҮЛЭХ</a>
 </nav>
 </header>
 
@@ -89,15 +90,16 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <section id="films">
 <h2 class="section-title">ОНЦЛОХ КИНО</h2>
 <p id="loadingMessage">Киноны мэдээлэл ачаалж байна...</p>
+
 <div class="film-grid">
 <div class="film-card" id="mainFilmCard" style="display:none">
 <div class="poster">
-<img id="catalogPoster" src="./B67C9819-FCAC-423E-B075-13165067F6D6.png" alt="Киноны постер">
+<img id="catalogPoster" alt="Киноны постер">
 </div>
 <div class="film-info">
-<h3 id="catalogTitle">СҮҮЛЧИЙН ДОХИО</h3>
-<p id="catalogDescription">Киноны тайлбар</p>
-<span class="tag" id="catalogGenre">SCI-FI / MYSTERY</span>
+<h3 id="catalogTitle"></h3>
+<p id="catalogDescription"></p>
+<span class="tag" id="catalogGenre"></span>
 <br>
 <a class="btn" href="#movie-detail">ДЭЛГЭРЭНГҮЙ</a>
 </div>
@@ -119,8 +121,8 @@ COMING SOON
 <section id="movie-detail">
 <h2 class="section-title">КИНОНЫ ДЭЛГЭРЭНГҮЙ</h2>
 <div class="detail-box" id="movieDetailBox" style="display:none">
-<img class="detail-poster" id="detailPoster" src="./B67C9819-FCAC-423E-B075-13165067F6D6.png" alt="Киноны постер">
-<h2 id="detailTitle">СҮҮЛЧИЙН ДОХИО</h2>
+<img class="detail-poster" id="detailPoster" alt="Киноны постер">
+<h2 id="detailTitle"></h2>
 <p id="detailGenre" style="color:#d4af37;margin:12px"></p>
 <p id="detailDescription" style="color:#aaa;line-height:1.8"></p>
 <p id="detailPrice" style="color:#d4af37;margin-top:15px"></p>
@@ -137,7 +139,7 @@ COMING SOON
 
 <section id="gallery">
 <h2 class="section-title">DUK FILMS ПОСТЕРЫН ЦУГЛУУЛГА</h2>
-<img class="gallery-image" id="galleryPoster" src="./B67C9819-FCAC-423E-B075-13165067F6D6.png" alt="Киноны постер">
+<img class="gallery-image" id="galleryPoster" alt="Киноны постер">
 </section>
 
 <section id="series">
@@ -161,14 +163,14 @@ COMING SOON
 <button class="action-button" type="button" data-plan="monthly">САРЫН ЭРХ АВАХ</button>
 </div>
 </div>
-<p class="notice">DEMO VERSION — Бодит төлбөр одоогоор идэвхгүй. Төлбөрийн үйлчилгээ холбогдоогүй байна.</p>
+<p class="notice">DEMO VERSION — Бодит төлбөр одоогоор идэвхгүй.</p>
 </section>
 
 <section id="my-movies">
 <h2 class="section-title" style="text-align:center">МИНИЙ КИНО</h2>
 <p style="color:#aaa;text-align:center;margin-bottom:25px">Таны үзэх эрхтэй кинонууд</p>
 <div class="detail-box">
-<img class="detail-poster" id="myMoviesPoster" src="./B67C9819-FCAC-423E-B075-13165067F6D6.png" alt="Киноны постер">
+<img class="detail-poster" id="myMoviesPoster" alt="Киноны постер">
 <h3 id="myMoviesTitle">СҮҮЛЧИЙН ДОХИО</h3>
 <p class="video-message" id="myMoviesMessage">Одоогоор худалдан авалтын эрх холбогдоогүй байна.</p>
 </div>
@@ -240,7 +242,7 @@ import {
 
 /* FIREBASE CONFIG */
 const firebaseConfig = {
-  apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
+  apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g",
   authDomain: "duk-films.firebaseapp.com",
   projectId: "duk-films",
   storageBucket: "duk-films.firebasestorage.app",
@@ -262,7 +264,6 @@ const registerMessage = $("registerMessage");
 const accountPanel = $("accountPanel");
 const userEmail = $("userEmail");
 const loadingMessage = $("loadingMessage");
-const moviePlayer = $("moviePlayer");
 const videoMessage = $("videoMessage");
 
 let currentMovie = null;
@@ -281,7 +282,6 @@ function showError(error) {
     "auth/network-request-failed": "Интернет холболтоо шалгана уу.",
     "auth/too-many-requests": "Олон удаа оролдсон байна. Түр хүлээнэ үү.",
     "auth/operation-not-allowed": "Email/Password тохиргоог Firebase дээр идэвхжүүлнэ үү.",
-    "auth/api-key-not-valid": "Firebase API key тохиргоог шалгана уу.",
     "permission-denied": "Firestore Rules унших эрхийг зөвшөөрөхгүй байна.",
     "unavailable": "Firebase үйлчилгээ түр холбогдохгүй байна."
   };
@@ -296,23 +296,26 @@ async function loadMovie() {
   loadingMessage.textContent = "Киноны мэдээлэл ачаалж байна...";
 
   try {
-   const movieRef = doc(db, "Movies", "Last_signal");
+    // FIRESTORE ДЭЭРХ ЯГ ЗАМ:
+    // Movies collection → Last_signal document
+    const movieRef = doc(db, "Movies", "Last_signal");
     const movieSnap = await getDoc(movieRef);
 
-    /* БАРИМТ ОЛДООГҮЙ ҮЕД ОНОШИЛГОО ХАРУУЛНА */
     if (!movieSnap.exists()) {
-  loadingMessage.textContent =
-    "КИНО ОЛДСОНГҮЙ. ШАЛГАЛТ: " +
-    "Project ID = " + firebaseConfig.projectId +
-    " | Collection = Movies" +
-    " | Document = Last_signal";
-  return;
-}
+      loadingMessage.textContent =
+        "КИНО ОЛДСОНГҮЙ. ШАЛГАЛТ: " +
+        "Project ID = " + firebaseConfig.projectId +
+        " | Collection = Movies" +
+        " | Document = Last_signal. " +
+        "Firebase Console дээр энэ замыг шалгана уу.";
+      return;
+    }
+
     const movie = movieSnap.data();
 
     if (movie.active !== true) {
       loadingMessage.textContent =
-        "Кино идэвхгүй байна. Firestore дээр active талбарыг true болгоно уу.";
+        "Кино идэвхгүй байна. Firestore дээр active = true болгоно уу.";
       return;
     }
 
@@ -352,17 +355,21 @@ async function loadMovie() {
     loadingMessage.style.display = "none";
 
     $("catalogPoster").onerror = () => {
-      console.error("Каталогийн постер олдсонгүй:", poster);
+      console.error("Постер олдсонгүй:", poster);
     };
 
   } catch (error) {
-    const errorCode = error.code || "unknown";
-
     loadingMessage.style.display = "block";
-    loadingMessage.textContent =
-      "FIREBASE АЛДАА: " + errorCode +
-      " | " + showError(error) +
-      " | Project ID: " + firebaseConfig.projectId;
+
+    if (error.code === "permission-denied") {
+      loadingMessage.textContent =
+        "FIRESTORE ЭРХИЙН АЛДАА: Movies collection унших эрхгүй байна. " +
+        "Firebase Rules дээр Movies замд allow read: if true; байгаа эсэхийг шалгана уу.";
+    } else {
+      loadingMessage.textContent =
+        "FIREBASE АЛДАА: " + (error.code || "unknown") +
+        " | " + showError(error);
+    }
   }
 }
 
