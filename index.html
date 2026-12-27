@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -37,7 +38,7 @@ section{padding:60px 7%}
 .detail-box{max-width:850px;margin:auto;text-align:center}
 .detail-poster{width:100%;max-width:350px;border-radius:8px;margin-bottom:22px}
 .video-box{background:#000;padding:14px;border:1px solid #333;border-radius:8px;margin-top:25px}
-.video-box video{width:100%;display:block;max-height:500px;background:#000}
+.video-box iframe{width:100%;aspect-ratio:16/9;display:block;background:#000;border:0}
 .video-message{color:#d4af37;margin-top:15px;line-height:1.6}
 .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:800px;margin:auto}
 .price-card{padding:25px;border:1px solid #d4af37;border-radius:10px;text-align:center;background:#141414}
@@ -105,6 +106,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <h2 class="section-title">ОНЦЛОХ КИНО</h2>
 <p id="loadingMessage">Киноны мэдээлэл ачаалж байна...</p>
 <div class="film-grid">
+
 <div class="film-card" id="mainFilmCard" style="display:none">
 <div class="poster"><img id="catalogPoster" alt="Киноны постер"></div>
 <div class="film-info">
@@ -123,11 +125,13 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <span class="tag">COMING SOON</span>
 </div>
 </div>
+
 </div>
 </section>
 
 <section id="movie-detail">
 <h2 class="section-title">КИНОНЫ ДЭЛГЭРЭНГҮЙ</h2>
+
 <div class="detail-box" id="movieDetailBox" style="display:none">
 <img class="detail-poster" id="detailPoster" alt="Киноны постер">
 <h2 id="detailTitle"></h2>
@@ -135,10 +139,19 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <p id="detailDescription" style="color:#aaa;line-height:1.8"></p>
 <p id="detailPrice" style="color:#d4af37;margin-top:15px"></p>
 <p id="detailAccess" style="color:#aaa;margin-top:8px"></p>
+
 <div class="video-box">
-<video id="moviePlayer" controls playsinline preload="none">Таны төхөөрөмж видео тоглуулагчийг дэмжихгүй байна.</video>
+<iframe
+ id="moviePlayer"
+ src=""
+ title="DUK FILMS Movie Player"
+ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+ allowfullscreen
+ referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
 <p class="video-message" id="videoMessage">Киноны видео одоогоор холбогдоогүй байна.</p>
 </div>
+
 <button class="action-button" id="watchButton" type="button">КИНО ҮЗЭХ</button>
 </div>
 </section>
@@ -156,18 +169,21 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <section id="pricing">
 <h2 class="section-title" style="text-align:center">ҮНЭ ТАРИФ</h2>
 <div class="price-grid">
+
 <div class="price-card">
 <h3>🎬 НЭГ КИНО</h3>
 <p class="price" id="singlePrice">3,500₮</p>
 <p>Сонгосон киногоо нэг удаа худалдаж аваад 7 хоног үзэх загвар.</p>
 <button class="action-button" type="button" data-plan="single">КИНО АВАХ</button>
 </div>
+
 <div class="price-card">
 <h3>⭐ САРЫН ЭРХ</h3>
 <p class="price">10,000₮ / сар</p>
 <p>Сарын хугацаанд киноны каталог үзэх загвар.</p>
 <button class="action-button" type="button" data-plan="monthly">САРЫН ЭРХ АВАХ</button>
 </div>
+
 </div>
 <p class="notice">DEMO VERSION — Бодит төлбөр одоогоор идэвхгүй.</p>
 </section>
@@ -234,20 +250,27 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 
 <div class="admin-form">
 <h3 style="color:#d4af37;margin-bottom:20px">КИНО НЭМЭХ / ЗАСАХ</h3>
+
 <form id="movieAdminForm">
 <input class="admin-input" id="adminTitle" placeholder="Киноны нэр" required>
 <input class="admin-input" id="adminGenre" placeholder="Киноны төрөл" required>
 <input class="admin-input" id="adminPrice" type="number" min="0" placeholder="Үнэ (₮)" required>
 <input class="admin-input" id="adminDays" type="number" min="1" placeholder="Үзэх хоног" required>
 <input class="admin-input" id="adminPoster" placeholder="Постерын нэр эсвэл URL" required>
+
+<input class="admin-input" id="adminVideoURL" type="url" placeholder="YouTube видео URL (https://youtu.be/...)" autocomplete="url">
+
 <textarea id="adminDescription" placeholder="Киноны тайлбар"></textarea>
+
 <label>
 <input id="adminActive" type="checkbox" checked>
 Кино идэвхтэй
 </label>
+
 <button type="submit" id="adminSaveButton">КИНО ХАДГАЛАХ</button>
 <button type="button" id="adminCancelButton" style="background:#555;color:white">ЦЭВЭРЛЭХ</button>
 </form>
+
 <p class="auth-message" id="adminMessage"></p>
 </div>
 
@@ -264,18 +287,27 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
 import {
- getAuth,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,signOut,onAuthStateChanged
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 import {
- getFirestore,doc,getDoc,collection,getDocs,
- addDoc,setDoc,deleteDoc
+ getFirestore,
+ doc,
+ getDoc,
+ collection,
+ getDocs,
+ addDoc,
+ setDoc,
+ deleteDoc
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 /* FIREBASE CONFIG */
 const firebaseConfig={
- apiKey:"AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
+ apiKey:"AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g",
  authDomain:"duk-films.firebaseapp.com",
  projectId:"duk-films",
  storageBucket:"duk-films.firebasestorage.app",
@@ -283,32 +315,37 @@ const firebaseConfig={
  appId:"1:58140222801:web:7ead741045a81d9760df70",
  measurementId:"G-S874H48M5M"
 };
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app,"(default)");
 
 const $=id=>document.getElementById(id);
 
+/* ТАНЫ ӨГСӨН YOUTUBE ХОЛБООС */
+const DEFAULT_YOUTUBE_URL="https://youtu.be/10Sc-SjtCro";
+
 let currentMovie=null;
 let isAdminUser=false;
 let editingMovieId=null;
+let currentVideoUrl="";
 
 function showError(error){
  console.error("Firebase error:",error);
 
  const messages={
- "auth/api-key-not-valid":"Firebase API KEY буруу эсвэл Google Cloud дээр хязгаарлагдсан байна. Firebase Console-ийн Web App Config-ийг шалгана уу.",
- "auth/email-already-in-use":"Энэ и-мэйл аль хэдийн бүртгэлтэй байна.",
- "auth/invalid-email":"И-мэйл хаягаа шалгана уу.",
- "auth/weak-password":"Нууц үг дор хаяж 6 тэмдэгт байх ёстой.",
- "auth/invalid-credential":"И-мэйл эсвэл нууц үг буруу байна.",
- "auth/user-not-found":"Ийм бүртгэл олдсонгүй.",
- "auth/wrong-password":"Нууц үг буруу байна.",
- "auth/network-request-failed":"Интернет холболтоо шалгана уу.",
- "auth/too-many-requests":"Олон удаа оролдсон байна. Түр хүлээнэ үү.",
- "auth/operation-not-allowed":"Firebase Authentication дээр Email/Password идэвхжүүлнэ үү.",
- "permission-denied":"Firestore эрхийн алдаа. Firestore Rules-ээ шалгана уу.",
- "unavailable":"Firebase үйлчилгээтэй холбогдож чадсангүй."
+  "auth/api-key-not-valid":"Firebase API KEY буруу эсвэл Google Cloud дээр хязгаарлагдсан байна.",
+  "auth/email-already-in-use":"Энэ и-мэйл аль хэдийн бүртгэлтэй байна.",
+  "auth/invalid-email":"И-мэйл хаягаа шалгана уу.",
+  "auth/weak-password":"Нууц үг дор хаяж 6 тэмдэгт байх ёстой.",
+  "auth/invalid-credential":"И-мэйл эсвэл нууц үг буруу байна.",
+  "auth/user-not-found":"Ийм бүртгэл олдсонгүй.",
+  "auth/wrong-password":"Нууц үг буруу байна.",
+  "auth/network-request-failed":"Интернет холболтоо шалгана уу.",
+  "auth/too-many-requests":"Олон удаа оролдсон байна. Түр хүлээнэ үү.",
+  "auth/operation-not-allowed":"Firebase Authentication дээр Email/Password идэвхжүүлнэ үү.",
+  "permission-denied":"Firestore эрхийн алдаа. Firestore Rules-ээ шалгана уу.",
+  "unavailable":"Firebase үйлчилгээтэй холбогдож чадсангүй."
  };
 
  return messages[error.code]||"Алдаа: "+(error.message||error.code||"Тодорхойгүй алдаа");
@@ -346,6 +383,45 @@ function isMovieActive(value){
  return false;
 }
 
+/* YOUTUBE LINK-ИЙГ EMBED LINK БОЛГОХ */
+function getYouTubeEmbedUrl(value){
+ if(!value)return "";
+
+ try{
+  const url=new URL(String(value).trim());
+  const host=url.hostname.replace(/^www\./,"").toLowerCase();
+  let videoId="";
+
+  if(host==="youtu.be"){
+   videoId=url.pathname.split("/").filter(Boolean)[0]||"";
+  }
+  else if(
+   host==="youtube.com"||
+   host==="m.youtube.com"||
+   host==="youtube-nocookie.com"
+  ){
+   if(url.pathname==="/watch"){
+    videoId=url.searchParams.get("v")||"";
+   }else{
+    const parts=url.pathname.split("/").filter(Boolean);
+
+    if(parts[0]==="embed"||parts[0]==="shorts"){
+     videoId=parts[1]||"";
+    }
+   }
+  }
+
+  if(!/^[a-zA-Z0-9_-]{11}$/.test(videoId)){
+   return "";
+  }
+
+  return "https://www.youtube-nocookie.com/embed/"+videoId;
+
+ }catch(error){
+  return "";
+ }
+}
+
 function getPosterUrl(value){
  const fallback="https://dukdulguun237-ship-it.github.io/duk-films/B67C9819-FCAC-423E-B075-13165067F6D6.png";
 
@@ -374,6 +450,7 @@ function setPoster(id,url){
  img.src=url;
 }
 
+/* КИНО ХАРУУЛАХ */
 function displayMovie(movie){
  const title=getField(movie,"Title")||"СҮҮЛЧИЙН ДОХИО";
  const description=getField(movie,"Description")||"Киноны тайлбар удахгүй.";
@@ -382,6 +459,18 @@ function displayMovie(movie){
  const accessDays=Number(getField(movie,"Accessday","accessDays")??7);
  const active=getField(movie,"Active");
  const poster=getPosterUrl(getField(movie,"Poster"));
+
+ currentVideoUrl=String(
+  getField(movie,"VideoURL","videoUrl","youtubeURL")||""
+ ).trim();
+
+ /*
+  Хуучин Last_signal баримтад VideoURL байхгүй бол
+  таны өгсөн YouTube холбоосыг ашиглана.
+ */
+ if(!currentVideoUrl&&title.trim().toLowerCase()==="сүүлчийн дохио"){
+  currentVideoUrl=DEFAULT_YOUTUBE_URL;
+ }
 
  if(!isMovieActive(active)){
   $("loadingMessage").style.display="block";
@@ -409,11 +498,19 @@ function displayMovie(movie){
  setPoster("myMoviesPoster",poster);
  $("myMoviesTitle").textContent=title;
 
+ $("moviePlayer").src="";
+
+ $("videoMessage").textContent=
+  currentVideoUrl
+  ?"Кино үзэх товчийг дарна уу."
+  :"Киноны видео одоогоор холбогдоогүй байна.";
+
  $("mainFilmCard").style.display="block";
  $("movieDetailBox").style.display="block";
  $("loadingMessage").style.display="none";
 }
 
+/* ҮНДСЭН КИНО АЧААЛАХ */
 async function loadMovie(){
  const loading=$("loadingMessage");
 
@@ -434,6 +531,7 @@ async function loadMovie(){
   const movieDoc=moviesSnap.docs.find(item=>{
    const data=item.data();
    const title=getField(data,"Title");
+
    return String(title||"").trim().toLowerCase()==="сүүлчийн дохио";
   });
 
@@ -527,23 +625,8 @@ async function checkAdmin(user){
   "\nХайж буй баримтын зам: "+expectedPath;
 
  try{
-  console.log("PROJECT:", firebaseConfig.projectId);
-console.log("DATABASE:", "(default)");
-console.log("UID:", uid);
-
-const adminRef = doc(db, "admins", uid);
-console.log("DOCUMENT PATH:", adminRef.path);
-
-const adminSnap = await getDoc(adminRef);
-
-console.log("DOCUMENT EXISTS:", adminSnap.exists());
-console.log("DOCUMENT DATA:", adminSnap.exists() ? adminSnap.data() : "NOT FOUND");
-
-  console.log("FIREBASE PROJECT:",app.options.projectId);
-  console.log("FIRESTORE DATABASE: (default)");
-  console.log("SIGNED IN UID:",uid);
-  console.log("ADMIN DOCUMENT PATH:",adminRef.path);
-  console.log("ADMIN DOCUMENT EXISTS:",adminSnap.exists());
+  const adminRef=doc(db,"admins",uid);
+  const adminSnap=await getDoc(adminRef);
 
   if(!adminSnap.exists()){
    message.textContent="АДМИН БАРИМТ ОЛДСОНГҮЙ.";
@@ -553,28 +636,26 @@ console.log("DOCUMENT DATA:", adminSnap.exists() ? adminSnap.data() : "NOT FOUND
     "\nDatabase: (default)"+
     "\nНэвтэрсэн UID: "+uid+
     "\nХайсан зам: "+adminRef.path+
-    "\nҮр дүн: DOCUMENT EXISTS = FALSE"+
-    "\n\nFirestore Console дээрх төсөл, database, collection болон Document ID-г шалгана уу.";
+    "\nҮр дүн: DOCUMENT EXISTS = FALSE";
 
    return;
   }
 
   const adminData=adminSnap.data();
 
-  const role=String(getField(adminData,"role","Role")||"")
-    .trim()
-    .toLowerCase();
-
-  console.log("ADMIN DOCUMENT DATA:",adminData);
-  console.log("ADMIN ROLE:",role);
+  const role=String(
+   getField(adminData,"role","Role")||""
+  ).trim().toLowerCase();
 
   if(role!=="admin"){
    message.textContent="ROLE БУРУУ. Утга: "+(role||"хоосон");
+
    diagnostic.textContent=
     "Баримт олдсон: ТИЙМ"+
     "\nDocument зам: "+adminRef.path+
     "\nRole утга: "+(role||"хоосон")+
     "\nШаардлагатай утга: admin";
+
    return;
   }
 
@@ -583,6 +664,7 @@ console.log("DOCUMENT DATA:", adminSnap.exists() ? adminSnap.data() : "NOT FOUND
   nav.style.display="inline";
 
   message.textContent="АДМИНЫ ЭРХ АМЖИЛТТАЙ БАТАЛГААЖЛАА.";
+
   diagnostic.textContent=
    "АДМИН ЭРХ БАТАЛГААЖЛАА"+
    "\nFirebase төсөл: "+app.options.projectId+
@@ -666,6 +748,11 @@ function editMovie(id,data){
  $("adminPrice").value=getField(data,"Price")??3500;
  $("adminDays").value=getField(data,"Accessday","accessDays")??7;
  $("adminPoster").value=getField(data,"Poster")||"";
+
+ $("adminVideoURL").value=
+  getField(data,"VideoURL","videoUrl","youtubeURL")||
+  (id==="Last_signal"?DEFAULT_YOUTUBE_URL:"");
+
  $("adminDescription").value=getField(data,"Description")||"";
  $("adminActive").checked=isMovieActive(getField(data,"Active"));
 
@@ -698,9 +785,23 @@ $("movieAdminForm").addEventListener("submit",async event=>{
  const price=Number($("adminPrice").value);
  const days=Number($("adminDays").value);
  const poster=$("adminPoster").value.trim();
+ const videoURL=$("adminVideoURL").value.trim();
 
- if(!title||!genre||!poster||!Number.isFinite(price)||price<0||!Number.isInteger(days)||days<1){
+ if(
+  !title||
+  !genre||
+  !poster||
+  !Number.isFinite(price)||
+  price<0||
+  !Number.isInteger(days)||
+  days<1
+ ){
   $("adminMessage").textContent="Мэдээллээ зөв бөглөнө үү.";
+  return;
+ }
+
+ if(videoURL&&!getYouTubeEmbedUrl(videoURL)){
+  $("adminMessage").textContent="YouTube холбоос буруу байна. Зөв холбоос оруулна уу.";
   return;
  }
 
@@ -713,16 +814,23 @@ $("movieAdminForm").addEventListener("submit",async event=>{
   Price:price,
   Accessday:days,
   Poster:poster,
+  VideoURL:videoURL,
   Description:$("adminDescription").value.trim(),
   Active:$("adminActive").checked
  };
 
  try{
   if(editingMovieId){
-   await setDoc(doc(db,"Movies",editingMovieId),movie);
+   await setDoc(
+    doc(db,"Movies",editingMovieId),
+    movie,
+    {merge:true}
+   );
+
    $("adminMessage").textContent="Киноны мэдээлэл шинэчлэгдлээ.";
   }else{
    await addDoc(collection(db,"Movies"),movie);
+
    $("adminMessage").textContent="Шинэ кино амжилттай нэмэгдлээ.";
   }
 
@@ -778,7 +886,7 @@ onAuthStateChanged(auth,async user=>{
  await checkAdmin(user);
 });
 
-/* КИНО ҮЗЭХ DEMO */
+/* YOUTUBE КИНО ТОГЛУУЛАХ */
 $("watchButton").addEventListener("click",()=>{
  if(!auth.currentUser){
   alert("Эхлээд нэвтэрнэ үү.");
@@ -786,8 +894,20 @@ $("watchButton").addEventListener("click",()=>{
   return;
  }
 
- $("videoMessage").textContent="Киноны видео файл одоогоор холбогдоогүй байна.";
- alert("Киноны видео дараагийн шатанд холбогдоно.");
+ const embedUrl=getYouTubeEmbedUrl(currentVideoUrl);
+
+ if(!embedUrl){
+  $("videoMessage").textContent="YouTube видео холбоос олдсонгүй.";
+  return;
+ }
+
+ $("moviePlayer").src=embedUrl+"?autoplay=1";
+ $("videoMessage").textContent="YouTube видео тоглуулагч ачаалж байна.";
+
+ $("moviePlayer").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
 });
 
 /* ТӨЛБӨРИЙН DEMO */
