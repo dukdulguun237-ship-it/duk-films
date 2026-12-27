@@ -1,77 +1,77 @@
+
 <!DOCTYPE html>
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#100C17">
 <title>DUK FILMS | Official Movie Website</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #292929}
-.logo{font-size:25px;color:#d4af37;font-weight:bold;letter-spacing:3px}
+body{background:#100C17;color:#F3E8FF;font-family:Arial,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #382348;background:#100C17}
+.logo{font-size:25px;color:#C084FC;font-weight:bold;letter-spacing:3px}
 nav{display:flex;flex-wrap:wrap;gap:14px}
 nav a{color:#ddd;text-decoration:none;font-size:13px}
-nav a:hover{color:#d4af37}
-.hero{padding:100px 8%;min-height:440px;background:linear-gradient(90deg,#080808,#202020)}
-.hero small{color:#d4af37;letter-spacing:4px}
+nav a:hover{color:#C084FC}
+.hero{padding:100px 8%;min-height:440px;background:linear-gradient(110deg,#100C17,#29143B,#160E20)}
+.hero small{color:#C084FC;letter-spacing:4px}
 .hero h1{font-size:52px;margin:22px 0;line-height:1.1}
-.hero p{color:#aaa;max-width:550px;line-height:1.8}
-.btn{display:inline-block;margin-top:25px;padding:14px 28px;background:#d4af37;color:#080808;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.hero p{color:#C4B5D0;max-width:550px;line-height:1.8}
+.btn{display:inline-block;margin-top:25px;padding:14px 28px;background:#9333EA;color:white;text-decoration:none;font-weight:bold;border:0;cursor:pointer;border-radius:5px}
+.btn:hover,.action-button:hover{background:#A855F7}
 section{padding:60px 7%}
-.section-title{font-size:27px;color:#d4af37;margin-bottom:28px}
+.section-title{font-size:27px;color:#C084FC;margin-bottom:28px}
 .film-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.film-card{background:#151515;border:1px solid #292929;overflow:hidden}
-.poster{height:320px;overflow:hidden;background:#151515}
+.film-card{background:#1B1423;border:1px solid #49305E;overflow:hidden;border-radius:8px}
+.poster{height:320px;overflow:hidden;background:#21152D}
 .poster img{width:100%;height:100%;object-fit:cover;display:block}
 .film-info{padding:20px}
-.film-info p{color:#aaa;margin-top:10px;line-height:1.7;font-size:14px}
-.tag{display:inline-block;color:#d4af37;border:1px solid #d4af37;padding:5px 9px;margin-top:14px;font-size:11px}
-.action-button{padding:13px 20px;background:#d4af37;color:#080808;border:0;font-weight:bold;cursor:pointer;border-radius:4px;margin-top:15px}
+.film-info p{color:#C4B5D0;margin-top:10px;line-height:1.7;font-size:14px}
+.tag{display:inline-block;color:#D8B4FE;border:1px solid #9333EA;padding:5px 9px;margin-top:14px;font-size:11px}
+.action-button{padding:13px 20px;background:#9333EA;color:white;border:0;font-weight:bold;cursor:pointer;border-radius:5px;margin-top:15px}
 .action-button:disabled{opacity:.5;cursor:not-allowed}
-.about,.contact,.account-section{background:#111}
-.about p,.contact p{color:#aaa;max-width:700px;line-height:1.9}
-.gallery-image{width:100%;max-width:650px;height:auto;display:block;margin:auto;border:1px solid #333}
+.about,.contact,.account-section{background:#17111F}
+.gallery-image{width:100%;max-width:650px;height:auto;display:block;margin:auto;border:1px solid #49305E}
 .detail-box{max-width:850px;margin:auto;text-align:center}
 .detail-poster{width:100%;max-width:350px;border-radius:8px;margin-bottom:22px}
-.video-box{background:#000;padding:14px;border:1px solid #333;border-radius:8px;margin-top:25px}
+.video-box{background:#08060B;padding:14px;border:1px solid #49305E;border-radius:8px;margin-top:25px}
 .video-box iframe{width:100%;aspect-ratio:16/9;display:block;background:#000;border:0}
-.video-message{color:#d4af37;margin-top:15px;line-height:1.6}
+.video-message{color:#C084FC;margin-top:15px;line-height:1.6}
 .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:800px;margin:auto}
-.price-card{padding:25px;border:1px solid #d4af37;border-radius:10px;text-align:center;background:#141414}
-.price{font-size:28px;color:#d4af37;margin:18px 0}
-.price-card p{color:#aaa;line-height:1.7}
-.auth-box{max-width:430px;margin:auto;padding:28px;background:#181818;border:1px solid #333;border-radius:8px}
-.auth-box h2{color:#d4af37;margin-bottom:20px}
-.auth-box input,.admin-input{width:100%;padding:14px;margin-bottom:14px;background:#080808;border:1px solid #444;color:white;border-radius:4px;font-size:15px}
-.auth-box button{width:100%;padding:14px;background:#d4af37;color:#080808;border:0;font-weight:bold;cursor:pointer;border-radius:4px}
-.auth-message{margin-top:15px;color:#d4af37;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-#accountPanel{display:none;max-width:500px;margin:auto;padding:25px;background:#181818;border:1px solid #d4af37;text-align:center}
-#accountPanel p{color:#ccc;margin:12px 0;overflow-wrap:anywhere}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;font-size:13px}
-.notice{color:#999;font-size:13px;text-align:center;line-height:1.7;margin-top:20px}
-#loadingMessage{color:#d4af37;text-align:center;padding:15px;line-height:1.8;overflow-wrap:anywhere}
-.admin-card{padding:17px;margin:12px 0;background:#181818;border:1px solid #444;border-radius:7px}
-.admin-card h3{color:#d4af37;margin-bottom:8px}
-.admin-card p{color:#aaa;font-size:13px;overflow-wrap:anywhere}
+.price-card{padding:25px;border:1px solid #9333EA;border-radius:10px;text-align:center;background:#1B1423}
+.price{font-size:28px;color:#C084FC;margin:18px 0}
+.price-card p{color:#C4B5D0;line-height:1.7}
+.auth-box{max-width:430px;margin:auto;padding:28px;background:#1B1423;border:1px solid #49305E;border-radius:8px}
+.auth-box h2{color:#C084FC;margin-bottom:20px}
+.auth-box input,.admin-input{width:100%;padding:14px;margin-bottom:14px;background:#100C17;border:1px solid #49305E;color:white;border-radius:4px;font-size:15px}
+.auth-box button{width:100%;padding:14px;background:#9333EA;color:white;border:0;font-weight:bold;cursor:pointer;border-radius:4px}
+.auth-message{margin-top:15px;color:#C084FC;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#accountPanel{display:none;max-width:550px;margin:auto;padding:25px;background:#1B1423;border:1px solid #9333EA;text-align:center;border-radius:8px}
+#accountPanel p{color:#ddd;margin:12px 0;overflow-wrap:anywhere}
+footer{text-align:center;padding:30px;color:#9B8BA8;border-top:1px solid #382348;font-size:13px}
+.notice{color:#A99BB5;font-size:13px;text-align:center;line-height:1.7;margin-top:20px}
+#loadingMessage{color:#C084FC;text-align:center;padding:15px;line-height:1.8;overflow-wrap:anywhere}
+.admin-card{padding:17px;margin:12px 0;background:#1B1423;border:1px solid #49305E;border-radius:7px}
+.admin-card h3{color:#C084FC;margin-bottom:8px}
+.admin-card p{color:#C4B5D0;font-size:13px;overflow-wrap:anywhere}
 .admin-card button{margin-right:7px}
-.admin-form{max-width:600px;margin:auto;padding:25px;background:#181818;border:1px solid #d4af37;border-radius:8px}
+.admin-form{max-width:650px;margin:auto;padding:25px;background:#1B1423;border:1px solid #9333EA;border-radius:8px}
 .admin-form label{display:block;color:#ddd;margin:12px 0}
-.admin-form textarea{width:100%;height:100px;padding:14px;margin-bottom:14px;background:#080808;color:white;border:1px solid #444;border-radius:4px;font-family:Arial}
-.admin-form button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:4px;background:#d4af37;color:#080808;font-weight:bold;cursor:pointer}
-#adminPanel{display:none;background:#101010}
-.admin-status{color:#d4af37;margin-bottom:20px}
-.diagnostic{background:#202020;padding:14px;border:1px solid #d4af37;border-radius:6px;margin-top:15px;overflow-wrap:anywhere;color:#ddd;font-size:13px;line-height:1.7}
-
-/* КИНО ХАЙЛТЫН ЗАГВАР */
+.admin-form textarea{width:100%;height:100px;padding:14px;margin-bottom:14px;background:#100C17;color:white;border:1px solid #49305E;border-radius:4px;font-family:Arial}
+.admin-form button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:4px;background:#9333EA;color:white;font-weight:bold;cursor:pointer}
+#adminPanel{display:none;background:#100C17}
+.admin-status{color:#C084FC;margin-bottom:20px}
+.diagnostic{background:#21152D;padding:14px;border:1px solid #9333EA;border-radius:6px;margin-top:15px;overflow-wrap:anywhere;color:#ddd;font-size:13px;line-height:1.7}
 .movie-search{max-width:650px;margin:0 0 25px}
-.movie-search input{width:100%;padding:16px;background:#151515;border:1px solid #d4af37;color:white;border-radius:6px;font-size:16px;outline:none}
-.movie-search input:focus{box-shadow:0 0 0 2px #d4af3755}
-.search-count{color:#aaa;font-size:13px;margin:0 0 18px}
-.search-empty{color:#aaa;padding:20px 0;line-height:1.7}
-.search-card-button{width:100%;padding:12px;background:#d4af37;color:#080808;border:0;font-weight:bold;cursor:pointer;border-radius:4px;margin-top:15px}
+.movie-search input{width:100%;padding:16px;background:#1B1423;border:1px solid #9333EA;color:white;border-radius:6px;font-size:16px;outline:none}
+.movie-search input:focus{box-shadow:0 0 0 2px #9333EA55}
+.search-count{color:#A99BB5;font-size:13px;margin:0 0 18px}
+.search-empty{color:#A99BB5;padding:20px 0;line-height:1.7}
+.search-card-button{width:100%;padding:12px;background:#9333EA;color:white;border:0;font-weight:bold;cursor:pointer;border-radius:4px;margin-top:15px}
+.admin-separator{border:0;border-top:1px solid #49305E;margin:30px 0}
 @media(max-width:650px){
  header{flex-direction:column}
  nav{justify-content:center}
@@ -96,7 +96,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <a href="#about">БИДНИЙ ТУХАЙ</a>
 <a href="#login">НЭВТРЭХ</a>
 <a href="#register">БҮРТГҮҮЛЭХ</a>
-<a href="#adminPanel" id="adminNav" style="display:none;color:#d4af37">АДМИН</a>
+<a href="#adminPanel" id="adminNav" style="display:none;color:#C084FC">АДМИН</a>
 </nav>
 </header>
 
@@ -113,7 +113,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <div class="movie-search">
 <input id="movieSearch" type="search" placeholder="🔍 Киноны нэр, төрөл эсвэл тайлбараар хайх..." autocomplete="off">
 </div>
-<p class="search-count" id="searchCount">Киноны жагсаалт ачаалж байна...</p>
+<p class="search-count" id="searchCount">Кино ачаалж байна...</p>
 <div class="film-grid" id="searchResults"></div>
 
 <h2 class="section-title" style="margin-top:55px">ОНЦЛОХ КИНО</h2>
@@ -129,7 +129,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 </div>
 </div>
 <div class="film-card">
-<div class="poster" style="display:flex;align-items:center;justify-content:center;color:#d4af37;font-weight:bold">COMING SOON</div>
+<div class="poster" style="display:flex;align-items:center;justify-content:center;color:#C084FC;font-weight:bold">COMING SOON</div>
 <div class="film-info">
 <h3>ТУН УДАХГҮЙ</h3>
 <p>DUK FILMS-ийн дараагийн бүтээл.</p>
@@ -144,13 +144,13 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <div class="detail-box" id="movieDetailBox" style="display:none">
 <img class="detail-poster" id="detailPoster" alt="Киноны постер">
 <h2 id="detailTitle"></h2>
-<p id="detailGenre" style="color:#d4af37;margin:12px"></p>
-<p id="detailDescription" style="color:#aaa;line-height:1.8"></p>
-<p id="detailPrice" style="color:#d4af37;margin-top:15px"></p>
-<p id="detailAccess" style="color:#aaa;margin-top:8px"></p>
+<p id="detailGenre" style="color:#C084FC;margin:12px"></p>
+<p id="detailDescription" style="color:#C4B5D0;line-height:1.8"></p>
+<p id="detailPrice" style="color:#C084FC;margin-top:15px"></p>
+<p id="detailAccess" style="color:#C4B5D0;margin-top:8px"></p>
 <div class="video-box">
 <iframe id="moviePlayer" src="" title="DUK FILMS Movie Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<p class="video-message" id="videoMessage">Киноны видео одоогоор холбогдоогүй байна.</p>
+<p class="video-message" id="videoMessage">Кино үзэхийн тулд үзэх эрх шаардлагатай.</p>
 </div>
 <button class="action-button" id="watchButton" type="button">КИНО ҮЗЭХ</button>
 </div>
@@ -163,7 +163,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 
 <section id="series">
 <h2 class="section-title">DUK SERIES</h2>
-<p style="color:#aaa">Шинэ цуврал бүтээлүүд тун удахгүй.</p>
+<p style="color:#C4B5D0">Шинэ цуврал бүтээлүүд тун удахгүй.</p>
 </section>
 
 <section id="pricing">
@@ -172,37 +172,29 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <div class="price-card">
 <h3>🎬 НЭГ КИНО</h3>
 <p class="price" id="singlePrice">3,500₮</p>
-<p>Сонгосон киногоо нэг удаа худалдаж аваад 7 хоног үзэх загвар.</p>
-<button class="action-button" type="button" data-plan="single">КИНО АВАХ</button>
-</div>
-<div class="price-card">
-<h3>⭐ САРЫН ЭРХ</h3>
-<p class="price">10,000₮ / сар</p>
-<p>Сарын хугацаанд киноны каталог үзэх загвар.</p>
-<button class="action-button" type="button" data-plan="monthly">САРЫН ЭРХ АВАХ</button>
+<p>Сонгосон киногоо худалдан авч, тогтоосон хоногийн хугацаанд үзээрэй.</p>
+<button class="action-button" type="button" id="requestAccessButton">КИНО ҮЗЭХ ЭРХ ХҮСЭХ</button>
 </div>
 </div>
-<p class="notice">DEMO VERSION — Бодит төлбөр одоогоор идэвхгүй.</p>
+<p class="notice">Төлбөрийн баталгаажуулалтыг админ гараар хийж, үзэх эрх олгоно.</p>
 </section>
 
 <section id="my-movies">
 <h2 class="section-title" style="text-align:center">МИНИЙ КИНО</h2>
-<p style="color:#aaa;text-align:center;margin-bottom:25px">Таны үзэх эрхтэй кинонууд</p>
+<p style="color:#C4B5D0;text-align:center;margin-bottom:25px">Таны үзэх эрхтэй кинонууд</p>
 <div class="detail-box">
-<img class="detail-poster" id="myMoviesPoster" alt="Киноны постер">
-<h3 id="myMoviesTitle">СҮҮЛЧИЙН ДОХИО</h3>
-<p class="video-message" id="myMoviesMessage">Одоогоор худалдан авалтын эрх холбогдоогүй байна.</p>
+<div id="myMoviesList">Нэвтэрсний дараа үзэх эрхтэй кинонууд харагдана.</div>
 </div>
 </section>
 
 <section class="about" id="about">
 <h2 class="section-title">БИДНИЙ ТУХАЙ</h2>
-<p>DUK FILMS бол Монголын кино урлагт шинэ өнгө төрх, шинэ санаа, шинэ ертөнцийг бүтээх зорилготой кино студи юм.</p>
+<p style="color:#C4B5D0;max-width:700px;line-height:1.9">DUK FILMS бол Монголын кино урлагт шинэ өнгө төрх, шинэ санаа, шинэ ертөнцийг бүтээх зорилготой кино студи юм.</p>
 </section>
 
 <section class="contact" id="contact">
 <h2 class="section-title">ХОЛБОО БАРИХ</h2>
-<p>DUK FILMS — YOUR STORY. YOUR WORLD.</p>
+<p style="color:#C4B5D0">DUK FILMS — YOUR STORY. YOUR WORLD.</p>
 </section>
 
 <section class="account-section" id="login">
@@ -233,10 +225,11 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <div id="accountPanel">
 <h2 class="section-title">DUK FILMS ГИШҮҮН</h2>
 <p id="userEmail"></p>
-<p id="adminCheckMessage" style="color:#d4af37;margin:12px"></p>
+<p id="userUID" style="font-size:12px"></p>
+<p id="adminCheckMessage" style="color:#C084FC;margin:12px"></p>
 <div id="adminDiagnostic" class="diagnostic" style="display:none"></div>
 <p>Та системд амжилттай нэвтэрлээ.</p>
-<p id="membershipStatus">Үзэх эрх: Одоогоор идэвхгүй</p>
+<p id="membershipStatus">Үзэх эрхийг шалгаж байна...</p>
 <button class="action-button" id="logoutButton" type="button">ГАРАХ</button>
 </div>
 </section>
@@ -244,23 +237,39 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <section id="adminPanel">
 <h2 class="section-title">DUK FILMS ADMIN PANEL</h2>
 <p class="admin-status">Админы эрх баталгаажлаа.</p>
+
 <div class="admin-form">
-<h3 style="color:#d4af37;margin-bottom:20px">КИНО НЭМЭХ / ЗАСАХ</h3>
+<h3 style="color:#C084FC;margin-bottom:20px">КИНО НЭМЭХ / ЗАСАХ</h3>
 <form id="movieAdminForm">
 <input class="admin-input" id="adminTitle" placeholder="Киноны нэр" required>
 <input class="admin-input" id="adminGenre" placeholder="Киноны төрөл" required>
 <input class="admin-input" id="adminPrice" type="number" min="0" placeholder="Үнэ (₮)" required>
 <input class="admin-input" id="adminDays" type="number" min="1" placeholder="Үзэх хоног" required>
 <input class="admin-input" id="adminPoster" placeholder="Постерын нэр эсвэл URL" required>
-<input class="admin-input" id="adminVideoURL" type="url" placeholder="YouTube видео URL (https://youtu.be/...)" autocomplete="url">
+<input class="admin-input" id="adminVideoURL" type="url" placeholder="YouTube видео URL" autocomplete="url">
 <textarea id="adminDescription" placeholder="Киноны тайлбар"></textarea>
 <label><input id="adminActive" type="checkbox" checked> Кино идэвхтэй</label>
 <button type="submit" id="adminSaveButton">КИНО ХАДГАЛАХ</button>
-<button type="button" id="adminCancelButton" style="background:#555;color:white">ЦЭВЭРЛЭХ</button>
+<button type="button" id="adminCancelButton" style="background:#49305E;color:white">ЦЭВЭРЛЭХ</button>
 </form>
 <p class="auth-message" id="adminMessage"></p>
+
+<hr class="admin-separator">
+
+<h3 style="color:#C084FC;margin-bottom:15px">ХЭРЭГЛЭГЧИД КИНО ҮЗЭХ ЭРХ ОЛГОХ</h3>
+<p style="color:#C4B5D0;font-size:13px;line-height:1.7;margin-bottom:15px">
+Хэрэглэгчийн UID болон киноны ID-г оруулна. Төлбөрийг тусад нь шалгасны дараа эрх олгоно.
+</p>
+<form id="grantForm">
+<input class="admin-input" id="grantUID" placeholder="Хэрэглэгчийн UID" required>
+<input class="admin-input" id="grantMovieID" placeholder="Киноны ID (жишээ: Last_signal)" required>
+<input class="admin-input" id="grantDays" type="number" min="1" value="7" required>
+<button type="submit" id="grantButton">ҮЗЭХ ЭРХ ОЛГОХ</button>
+</form>
+<p class="auth-message" id="grantMessage"></p>
 </div>
-<h3 style="color:#d4af37;margin:35px 0 15px">БҮРТГЭЛТЭЙ КИНОНУУД</h3>
+
+<h3 style="color:#C084FC;margin:35px 0 15px">БҮРТГЭЛТЭЙ КИНОНУУД</h3>
 <div id="adminMovieList">Киноны жагсаалт ачаалж байна...</div>
 </section>
 </main>
@@ -274,10 +283,10 @@ import {
  signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 import {
- getFirestore,doc,getDoc,collection,getDocs,addDoc,setDoc,deleteDoc
+ getFirestore,doc,getDoc,collection,getDocs,setDoc,deleteDoc,
+ serverTimestamp,Timestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-/* FIREBASE CONFIG */
 const firebaseConfig={
  apiKey:"AIzaSyDyPK-6R_o2vlqt54TpfHNUgbxTRsLKJ3g",
  authDomain:"duk-films.firebaseapp.com",
@@ -293,30 +302,27 @@ const auth=getAuth(app);
 const db=getFirestore(app,"(default)");
 const $=id=>document.getElementById(id);
 
-const DEFAULT_YOUTUBE_URL="https://youtu.be/10Sc-SjtCro";
 let currentMovie=null;
+let currentMovieId=null;
 let isAdminUser=false;
 let editingMovieId=null;
-let currentVideoUrl="";
 let searchableMovies=[];
 
 function showError(error){
  console.error("Firebase error:",error);
  const messages={
-  "auth/api-key-not-valid":"Firebase API KEY буруу эсвэл Google Cloud дээр хязгаарлагдсан байна.",
+  "auth/api-key-not-valid":"Firebase API KEY буруу байна.",
   "auth/email-already-in-use":"Энэ и-мэйл аль хэдийн бүртгэлтэй байна.",
   "auth/invalid-email":"И-мэйл хаягаа шалгана уу.",
   "auth/weak-password":"Нууц үг дор хаяж 6 тэмдэгт байх ёстой.",
   "auth/invalid-credential":"И-мэйл эсвэл нууц үг буруу байна.",
-  "auth/user-not-found":"Ийм бүртгэл олдсонгүй.",
-  "auth/wrong-password":"Нууц үг буруу байна.",
   "auth/network-request-failed":"Интернет холболтоо шалгана уу.",
   "auth/too-many-requests":"Олон удаа оролдсон байна. Түр хүлээнэ үү.",
   "auth/operation-not-allowed":"Firebase Authentication дээр Email/Password идэвхжүүлнэ үү.",
-  "permission-denied":"Firestore эрхийн алдаа. Firestore Rules-ээ шалгана уу.",
+  "permission-denied":"Firestore Rules зөвшөөрөөгүй байна.",
   "unavailable":"Firebase үйлчилгээтэй холбогдож чадсангүй."
  };
- return messages[error.code]||"Алдаа: "+(error.message||error.code||"Тодорхойгүй алдаа");
+ return messages[error.code]||"Алдаа: "+(error.message||error.code||"Тодорхойгүй");
 }
 
 function normalizeKey(value){
@@ -334,14 +340,10 @@ function getField(data,...names){
 }
 function isMovieActive(value){
  if(value===true||value===1)return true;
- if(typeof value==="string"){
-  const v=value.trim().toLowerCase();
-  return v==="true"||v==="1";
- }
+ if(typeof value==="string")return ["true","1"].includes(value.trim().toLowerCase());
  return false;
 }
 
-/* YOUTUBE LINK-ИЙГ EMBED LINK БОЛГОХ */
 function getYouTubeEmbedUrl(value){
  if(!value)return "";
  try{
@@ -350,17 +352,16 @@ function getYouTubeEmbedUrl(value){
   let videoId="";
   if(host==="youtu.be"){
    videoId=url.pathname.split("/").filter(Boolean)[0]||"";
-  }else if(host==="youtube.com"||host==="m.youtube.com"||host==="youtube-nocookie.com"){
-   if(url.pathname==="/watch"){
-    videoId=url.searchParams.get("v")||"";
-   }else{
+  }else if(["youtube.com","m.youtube.com","youtube-nocookie.com"].includes(host)){
+   if(url.pathname==="/watch")videoId=url.searchParams.get("v")||"";
+   else{
     const parts=url.pathname.split("/").filter(Boolean);
     if(parts[0]==="embed"||parts[0]==="shorts")videoId=parts[1]||"";
    }
   }
   if(!/^[a-zA-Z0-9_-]{11}$/.test(videoId))return "";
   return "https://www.youtube-nocookie.com/embed/"+videoId;
- }catch(error){return "";}
+ }catch{return "";}
 }
 
 function getPosterUrl(value){
@@ -374,34 +375,45 @@ function setPoster(id,url){
  const img=$(id);
  if(!img)return;
  img.onerror=()=>{
-  console.error("Постер ачаалсангүй:",url);
   img.onerror=null;
   img.src="https://dukdulguun237-ship-it.github.io/duk-films/B67C9819-FCAC-423E-B075-13165067F6D6.png";
  };
  img.src=url;
 }
 
-/* КИНО ХАРУУЛАХ */
-function displayMovie(movie){
- const title=getField(movie,"Title")||"СҮҮЛЧИЙН ДОХИО";
+function clearPlayer(){
+ $("moviePlayer").src="";
+}
+
+async function getEntitlement(movieId,user=auth.currentUser){
+ if(!user||!movieId)return null;
+ try{
+  const ref=doc(db,"users",user.uid,"Entitlements",movieId);
+  const snap=await getDoc(ref);
+  if(!snap.exists())return null;
+  const data=snap.data();
+  const expiresAt=data.expiresAt;
+  const expiry=expiresAt?.toDate?.();
+  if(data.active!==true||!expiry||expiry.getTime()<=Date.now())return null;
+  return data;
+ }catch(error){
+  console.error("Entitlement check:",error);
+  return null;
+ }
+}
+
+function displayMovie(movie,id){
+ const title=getField(movie,"Title")||"Нэргүй кино";
  const description=getField(movie,"Description")||"Киноны тайлбар удахгүй.";
  const genre=getField(movie,"Genre")||"КИНО";
- const price=Number(getField(movie,"Price")??3500);
- const accessDays=Number(getField(movie,"Accessday","accessDays")??7);
- const active=getField(movie,"Active");
+ const price=Number(getField(movie,"Price")??0);
+ const days=Number(getField(movie,"Accessday","accessDays")??7);
  const poster=getPosterUrl(getField(movie,"Poster"));
 
- currentVideoUrl=String(getField(movie,"VideoURL","videoUrl","youtubeURL")||"").trim();
- if(!currentVideoUrl&&title.trim().toLowerCase()==="сүүлчийн дохио"){
-  currentVideoUrl=DEFAULT_YOUTUBE_URL;
- }
- if(!isMovieActive(active)){
-  $("loadingMessage").style.display="block";
-  $("loadingMessage").textContent="КИНО ИДЭВХГҮЙ. Active утга: "+String(active);
-  return;
- }
-
  currentMovie=movie;
+ currentMovieId=id;
+ clearPlayer();
+
  $("catalogTitle").textContent=title;
  $("catalogDescription").textContent=description;
  $("catalogGenre").textContent=genre;
@@ -411,48 +423,39 @@ function displayMovie(movie){
  $("detailGenre").textContent=genre;
  setPoster("detailPoster",poster);
  $("detailPrice").textContent=price.toLocaleString("en-US")+"₮";
- $("detailAccess").textContent="Худалдан авсны дараа "+accessDays+" хоног үзэх эрхтэй.";
+ $("detailAccess").textContent="Үзэх эрхийн хугацаа: "+days+" хоног.";
  $("singlePrice").textContent=price.toLocaleString("en-US")+"₮";
  setPoster("galleryPoster",poster);
- setPoster("myMoviesPoster",poster);
- $("myMoviesTitle").textContent=title;
- $("moviePlayer").src="";
- $("videoMessage").textContent=currentVideoUrl?"Кино үзэх товчийг дарна уу.":"Киноны видео одоогоор холбогдоогүй байна.";
+ $("videoMessage").textContent="Кино үзэх эрхээ шалгахын тулд товчийг дарна уу.";
  $("mainFilmCard").style.display="block";
  $("movieDetailBox").style.display="block";
  $("loadingMessage").style.display="none";
+ $("requestAccessButton").textContent="КИНО ҮЗЭХ ЭРХ ХҮСЭХ";
 }
 
-/* ҮНДСЭН КИНО АЧААЛАХ */
 async function loadMovie(){
  const loading=$("loadingMessage");
  loading.style.display="block";
  loading.textContent="Киноны мэдээлэл ачаалж байна...";
  try{
-  const movieRef=doc(db,"Movies","Last_signal");
-  const movieSnap=await getDoc(movieRef);
-  if(movieSnap.exists()){
-   displayMovie(movieSnap.data());
+  const ref=doc(db,"Movies","Last_signal");
+  const snap=await getDoc(ref);
+  if(snap.exists()&&isMovieActive(getField(snap.data(),"Active"))){
+   displayMovie(snap.data(),"Last_signal");
    return;
   }
-  const moviesSnap=await getDocs(collection(db,"Movies"));
-  const movieDoc=moviesSnap.docs.find(item=>{
-   const data=item.data();
-   return String(getField(data,"Title")||"").trim().toLowerCase()==="сүүлчийн дохио";
-  });
-  if(movieDoc){displayMovie(movieDoc.data());return;}
-  loading.textContent="КИНО ОЛДСОНГҮЙ. Movies collection-оо шалгана уу.";
+  const all=await getDocs(collection(db,"Movies"));
+  const first=all.docs.find(d=>isMovieActive(getField(d.data(),"Active")));
+  if(first){displayMovie(first.data(),first.id);return;}
+  loading.textContent="Одоогоор идэвхтэй кино алга байна.";
  }catch(error){
-  loading.textContent="FIREBASE АЛДАА: "+showError(error);
+  loading.textContent="FIREBASE: "+showError(error);
  }
 }
 
-/* КИНО ХАЙЛТЫН СИСТЕМ */
 function renderSearchResults(query=""){
  const results=$("searchResults");
- const count=$("searchCount");
  results.innerHTML="";
-
  const q=String(query).trim().toLocaleLowerCase("mn");
  const matches=searchableMovies.filter(movie=>{
   const title=String(getField(movie,"Title")||"").toLocaleLowerCase("mn");
@@ -460,61 +463,42 @@ function renderSearchResults(query=""){
   const description=String(getField(movie,"Description")||"").toLocaleLowerCase("mn");
   return title.includes(q)||genre.includes(q)||description.includes(q);
  });
-
- count.textContent="Нийт "+matches.length+" кино олдлоо.";
-
- if(matches.length===0){
+ $("searchCount").textContent="Нийт "+matches.length+" кино олдлоо.";
+ if(!matches.length){
   const empty=document.createElement("p");
   empty.className="search-empty";
-  empty.textContent=q?"Таны хайсан кино олдсонгүй. Нэр эсвэл төрлөө өөрчилж хайна уу.":"Одоогоор идэвхтэй кино алга байна.";
+  empty.textContent="Таны хайсан кино олдсонгүй.";
   results.appendChild(empty);
   return;
  }
-
  matches.forEach(movie=>{
-  const title=String(getField(movie,"Title")||"Нэргүй кино");
-  const genre=String(getField(movie,"Genre")||"КИНО");
-  const description=String(getField(movie,"Description")||"");
-  const poster=getPosterUrl(getField(movie,"Poster"));
-
   const card=document.createElement("article");
   card.className="film-card";
-
   const posterBox=document.createElement("div");
   posterBox.className="poster";
-
   const img=document.createElement("img");
-  img.alt=title+" постер";
+  img.src=getPosterUrl(getField(movie,"Poster"));
+  img.alt=String(getField(movie,"Title")||"Кино");
   img.loading="lazy";
-  img.src=poster;
-  img.onerror=()=>{
-   img.onerror=null;
-   img.src="https://dukdulguun237-ship-it.github.io/duk-films/B67C9819-FCAC-423E-B075-13165067F6D6.png";
-  };
   posterBox.appendChild(img);
 
   const info=document.createElement("div");
   info.className="film-info";
-
   const heading=document.createElement("h3");
-  heading.textContent=title;
-
+  heading.textContent=getField(movie,"Title")||"Нэргүй кино";
   const summary=document.createElement("p");
-  summary.textContent=description.length>115?description.slice(0,112)+"...":description;
-
+  summary.textContent=String(getField(movie,"Description")||"");
   const tag=document.createElement("span");
   tag.className="tag";
-  tag.textContent=genre;
-
+  tag.textContent=getField(movie,"Genre")||"КИНО";
   const button=document.createElement("button");
-  button.type="button";
   button.className="search-card-button";
   button.textContent="ДЭЛГЭРЭНГҮЙ";
+  button.type="button";
   button.addEventListener("click",()=>{
-   displayMovie(movie);
+   displayMovie(movie,movie.id);
    $("movie-detail").scrollIntoView({behavior:"smooth"});
   });
-
   info.append(heading,summary,tag,button);
   card.append(posterBox,info);
   results.appendChild(card);
@@ -522,29 +506,21 @@ function renderSearchResults(query=""){
 }
 
 async function loadSearchMovies(){
- const count=$("searchCount");
- count.textContent="Киноны жагсаалт ачаалж байна...";
  try{
   const snap=await getDocs(collection(db,"Movies"));
-  searchableMovies=snap.docs
-   .map(item=>({id:item.id,...item.data()}))
-   .filter(movie=>isMovieActive(getField(movie,"Active")));
+  searchableMovies=snap.docs.map(d=>({id:d.id,...d.data()}))
+   .filter(m=>isMovieActive(getField(m,"Active")));
   renderSearchResults($("movieSearch").value);
  }catch(error){
-  console.error("Search movies error:",error);
-  count.textContent=showError(error);
+  $("searchCount").textContent=showError(error);
  }
 }
+$("movieSearch").addEventListener("input",e=>renderSearchResults(e.target.value));
 
-$("movieSearch").addEventListener("input",event=>{
- renderSearchResults(event.target.value);
-});
-
-/* ЭХНИЙ АЧААЛАЛТ */
 loadMovie();
 loadSearchMovies();
 
-/* БҮРТГҮҮЛЭХ */
+/* БҮРТГЭЛ */
 $("registerForm").addEventListener("submit",async event=>{
  event.preventDefault();
  const email=$("registerEmail").value.trim();
@@ -554,77 +530,74 @@ $("registerForm").addEventListener("submit",async event=>{
  button.disabled=true;
  message.textContent="Бүртгэж байна...";
  try{
-  await createUserWithEmailAndPassword(auth,email,password);
+  const credential=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",credential.user.uid),{
+   email:credential.user.email,
+   displayName:"",
+   createdAt:serverTimestamp()
+  });
   message.textContent="Бүртгэл амжилттай үүслээ!";
   $("registerForm").reset();
- }catch(error){message.textContent=showError(error);}
+ }catch(error){
+  message.textContent=showError(error);
+ }
  finally{button.disabled=false;}
 });
 
 /* НЭВТРЭХ */
 $("loginForm").addEventListener("submit",async event=>{
  event.preventDefault();
- const email=$("loginEmail").value.trim();
- const password=$("loginPassword").value;
  const button=$("loginButton");
- const message=$("loginMessage");
  button.disabled=true;
- message.textContent="Нэвтэрч байна...";
+ $("loginMessage").textContent="Нэвтэрч байна...";
  try{
-  await signInWithEmailAndPassword(auth,email,password);
-  message.textContent="Амжилттай нэвтэрлээ!";
+  await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
+  $("loginMessage").textContent="Амжилттай нэвтэрлээ!";
   $("loginForm").reset();
- }catch(error){message.textContent=showError(error);}
+ }catch(error){
+  $("loginMessage").textContent=showError(error);
+ }
  finally{button.disabled=false;}
 });
 
-/* ADMIN ЭРХ ШАЛГАХ */
+/* ADMIN ШАЛГАХ */
 async function checkAdmin(user){
- const panel=$("adminPanel");
- const nav=$("adminNav");
- const message=$("adminCheckMessage");
- const diagnostic=$("adminDiagnostic");
+ $("adminPanel").style.display="none";
+ $("adminNav").style.display="none";
+ $("adminDiagnostic").style.display="none";
  isAdminUser=false;
- panel.style.display="none";
- nav.style.display="none";
- diagnostic.style.display="none";
- if(!user){message.textContent="Та нэвтрээгүй байна.";return;}
-
- message.textContent="Админы эрх шалгаж байна...";
+ if(!user){
+  $("adminCheckMessage").textContent="Та нэвтрээгүй байна.";
+  return;
+ }
+ $("adminCheckMessage").textContent="Админы эрх шалгаж байна...";
  const uid=user.uid;
- const expectedPath="admins/"+uid;
- diagnostic.style.display="block";
- diagnostic.textContent="Firebase төсөл: "+app.options.projectId+"\nDatabase: (default)\nНэвтэрсэн UID: "+uid+"\nХайж буй баримтын зам: "+expectedPath;
-
+ $("adminDiagnostic").style.display="block";
+ $("adminDiagnostic").textContent="UID: "+uid+"\nШалгаж буй зам: admins/"+uid;
  try{
-  const adminRef=doc(db,"admins",uid);
-  const adminSnap=await getDoc(adminRef);
-  if(!adminSnap.exists()){
-   message.textContent="АДМИН БАРИМТ ОЛДСОНГҮЙ.";
-   diagnostic.textContent="Firebase төсөл: "+app.options.projectId+"\nDatabase: (default)\nНэвтэрсэн UID: "+uid+"\nХайсан зам: "+adminRef.path+"\nҮр дүн: DOCUMENT EXISTS = FALSE";
+  const snap=await getDoc(doc(db,"admins",uid));
+  if(!snap.exists()){
+   $("adminCheckMessage").textContent="АДМИН БАРИМТ ОЛДСОНГҮЙ.";
    return;
   }
-  const adminData=adminSnap.data();
-  const role=String(getField(adminData,"role","Role")||"").trim().toLowerCase();
+  const role=String(snap.data().role||"").toLowerCase();
   if(role!=="admin"){
-   message.textContent="ROLE БУРУУ. Утга: "+(role||"хоосон");
-   diagnostic.textContent="Баримт олдсон: ТИЙМ\nDocument зам: "+adminRef.path+"\nRole утга: "+(role||"хоосон")+"\nШаардлагатай утга: admin";
+   $("adminCheckMessage").textContent="Админы role буруу байна.";
    return;
   }
   isAdminUser=true;
-  panel.style.display="block";
-  nav.style.display="inline";
-  message.textContent="АДМИНЫ ЭРХ АМЖИЛТТАЙ БАТАЛГААЖЛАА.";
-  diagnostic.textContent="АДМИН ЭРХ БАТАЛГААЖЛАА\nFirebase төсөл: "+app.options.projectId+"\nDatabase: (default)\nUID: "+uid+"\nDocument: "+adminRef.path+"\nRole: "+role;
+  $("adminPanel").style.display="block";
+  $("adminNav").style.display="inline";
+  $("adminCheckMessage").textContent="АДМИНЫ ЭРХ БАТАЛГААЖЛАА.";
+  $("adminDiagnostic").textContent="Firebase: "+app.options.projectId+"\nUID: "+uid+"\nRole: admin";
   await loadAdminMovies();
  }catch(error){
-  console.error("ADMIN CHECK ERROR:",error);
-  message.textContent="ADMIN ERROR: "+error.code;
-  diagnostic.textContent="Firebase төсөл: "+app.options.projectId+"\nDatabase: (default)\nUID: "+uid+"\nХайсан зам: "+expectedPath+"\nАлдааны код: "+error.code+"\nАлдааны мэдээлэл: "+error.message;
+  $("adminCheckMessage").textContent=showError(error);
+  $("adminDiagnostic").textContent=error.message;
  }
 }
 
-/* ADMIN КИНОНЫ ЖАГСААЛТ */
+/* АДМИН КИНОНЫ ЖАГСААЛТ */
 async function loadAdminMovies(){
  const list=$("adminMovieList");
  list.textContent="Кино ачаалж байна...";
@@ -634,22 +607,19 @@ async function loadAdminMovies(){
   if(snap.empty){list.textContent="Кино олдсонгүй.";return;}
   snap.forEach(item=>{
    const data=item.data();
-   const title=getField(data,"Title")||item.id;
-   const active=isMovieActive(getField(data,"Active"));
    const card=document.createElement("div");
    card.className="admin-card";
    const name=document.createElement("h3");
-   name.textContent=title;
+   name.textContent=getField(data,"Title")||item.id;
    const status=document.createElement("p");
-   status.textContent="ID: "+item.id+" | "+(active?"Идэвхтэй":"Идэвхгүй");
+   status.textContent="ID: "+item.id+" | "+(isMovieActive(getField(data,"Active"))?"Идэвхтэй":"Идэвхгүй");
    const edit=document.createElement("button");
    edit.className="action-button";
    edit.textContent="ЗАСАХ";
    edit.onclick=()=>editMovie(item.id,data);
    const remove=document.createElement("button");
    remove.className="action-button";
-   remove.style.background="#a52d2d";
-   remove.style.color="white";
+   remove.style.background="#7F1D1D";
    remove.textContent="УСТГАХ";
    remove.onclick=()=>removeMovie(item.id);
    card.append(name,status,edit,remove);
@@ -659,22 +629,27 @@ async function loadAdminMovies(){
 }
 
 /* КИНО ЗАСАХ */
-function editMovie(id,data){
+async function editMovie(id,data){
  editingMovieId=id;
  $("adminTitle").value=getField(data,"Title")||"";
  $("adminGenre").value=getField(data,"Genre")||"";
- $("adminPrice").value=getField(data,"Price")??3500;
- $("adminDays").value=getField(data,"Accessday","accessDays")??7;
+ $("adminPrice").value=getField(data,"Price")??0;
+ $("adminDays").value=getField(data,"Accessday")??7;
  $("adminPoster").value=getField(data,"Poster")||"";
- $("adminVideoURL").value=getField(data,"VideoURL","videoUrl","youtubeURL")||(id==="Last_signal"?DEFAULT_YOUTUBE_URL:"");
  $("adminDescription").value=getField(data,"Description")||"";
  $("adminActive").checked=isMovieActive(getField(data,"Active"));
- $("adminMessage").textContent="Засаж байна: "+id;
+ $("adminVideoURL").value="";
+ try{
+  const videoSnap=await getDoc(doc(db,"MovieVideos",id));
+  if(videoSnap.exists())$("adminVideoURL").value=videoSnap.data().VideoURL||"";
+  $("adminMessage").textContent="Засаж байна: "+id;
+ }catch(error){
+  $("adminMessage").textContent="Видео мэдээлэл уншиж чадсангүй: "+showError(error);
+ }
  $("adminSaveButton").textContent="ӨӨРЧЛӨЛТ ХАДГАЛАХ";
  $("adminPanel").scrollIntoView({behavior:"smooth"});
 }
 
-/* ФОРМ ЦЭВЭРЛЭХ */
 $("adminCancelButton").addEventListener("click",()=>{
  editingMovieId=null;
  $("movieAdminForm").reset();
@@ -683,7 +658,7 @@ $("adminCancelButton").addEventListener("click",()=>{
  $("adminMessage").textContent="";
 });
 
-/* КИНО НЭМЭХ / ШИНЭЧЛЭХ */
+/* КИНО ХАДГАЛАХ: VIDEO URL ТУСДАА */
 $("movieAdminForm").addEventListener("submit",async event=>{
  event.preventDefault();
  if(!auth.currentUser||!isAdminUser){alert("Админы эрх шаардлагатай.");return;}
@@ -693,29 +668,44 @@ $("movieAdminForm").addEventListener("submit",async event=>{
  const days=Number($("adminDays").value);
  const poster=$("adminPoster").value.trim();
  const videoURL=$("adminVideoURL").value.trim();
+
  if(!title||!genre||!poster||!Number.isFinite(price)||price<0||!Number.isInteger(days)||days<1){
   $("adminMessage").textContent="Мэдээллээ зөв бөглөнө үү.";
   return;
  }
  if(videoURL&&!getYouTubeEmbedUrl(videoURL)){
-  $("adminMessage").textContent="YouTube холбоос буруу байна. Зөв холбоос оруулна уу.";
+  $("adminMessage").textContent="YouTube холбоос буруу байна.";
   return;
  }
+
  const button=$("adminSaveButton");
  button.disabled=true;
  const movie={
-  Title:title,Genre:genre,Price:price,Accessday:days,Poster:poster,
-  VideoURL:videoURL,Description:$("adminDescription").value.trim(),
+  Title:title,
+  Genre:genre,
+  Price:price,
+  Accessday:days,
+  Poster:poster,
+  Description:$("adminDescription").value.trim(),
   Active:$("adminActive").checked
  };
+
  try{
+  let movieId=editingMovieId;
   if(editingMovieId){
    await setDoc(doc(db,"Movies",editingMovieId),movie,{merge:true});
-   $("adminMessage").textContent="Киноны мэдээлэл шинэчлэгдлээ.";
   }else{
-   await addDoc(collection(db,"Movies"),movie);
-   $("adminMessage").textContent="Шинэ кино амжилттай нэмэгдлээ.";
+   movieId=crypto.randomUUID().replaceAll("-","").slice(0,20);
+   await setDoc(doc(db,"Movies",movieId),movie);
   }
+
+  if(videoURL){
+   await setDoc(doc(db,"MovieVideos",movieId),{VideoURL:videoURL});
+  }else if(editingMovieId){
+   await deleteDoc(doc(db,"MovieVideos",movieId));
+  }
+
+  $("adminMessage").textContent="Кино амжилттай хадгалагдлаа.";
   editingMovieId=null;
   $("movieAdminForm").reset();
   $("adminActive").checked=true;
@@ -723,22 +713,105 @@ $("movieAdminForm").addEventListener("submit",async event=>{
   await loadAdminMovies();
   await loadMovie();
   await loadSearchMovies();
- }catch(error){$("adminMessage").textContent=showError(error);}
+ }catch(error){
+  $("adminMessage").textContent=showError(error);
+ }
  finally{button.disabled=false;}
 });
 
 /* КИНО УСТГАХ */
 async function removeMovie(id){
- if(!auth.currentUser||!isAdminUser){alert("Админы эрх шаардлагатай.");return;}
- if(id==="Last_signal"){alert("Үндсэн Last_signal киног энэ самбараас устгах боломжгүй.");return;}
- if(!confirm("Энэ киног бүрмөсөн устгах уу?"))return;
+ if(!auth.currentUser||!isAdminUser)return;
+ if(!confirm("Энэ киног устгах уу?"))return;
  try{
   await deleteDoc(doc(db,"Movies",id));
+  await deleteDoc(doc(db,"MovieVideos",id));
   $("adminMessage").textContent="Кино устгагдлаа.";
   await loadAdminMovies();
   await loadMovie();
   await loadSearchMovies();
- }catch(error){$("adminMessage").textContent=showError(error);}
+ }catch(error){
+  $("adminMessage").textContent=showError(error);
+ }
+}
+
+/* ХЭРЭГЛЭГЧИД ҮЗЭХ ЭРХ ОЛГОХ */
+$("grantForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!auth.currentUser||!isAdminUser){
+  $("grantMessage").textContent="Админы эрх шаардлагатай.";
+  return;
+ }
+ const uid=$("grantUID").value.trim();
+ const movieId=$("grantMovieID").value.trim();
+ const days=Number($("grantDays").value);
+ const button=$("grantButton");
+ if(!uid||!movieId||!Number.isInteger(days)||days<1){
+  $("grantMessage").textContent="Мэдээллээ зөв оруулна уу.";
+  return;
+ }
+ button.disabled=true;
+ $("grantMessage").textContent="Үзэх эрх олгож байна...";
+ try{
+  const movieSnap=await getDoc(doc(db,"Movies",movieId));
+  if(!movieSnap.exists())throw new Error("Ийм ID-тай кино олдсонгүй.");
+  const expiry=new Date(Date.now()+days*24*60*60*1000);
+  await setDoc(doc(db,"users",uid,"Entitlements",movieId),{
+   active:true,
+   movieId:movieId,
+   grantedBy:auth.currentUser.uid,
+   grantedAt:serverTimestamp(),
+   expiresAt:Timestamp.fromDate(expiry)
+  });
+  $("grantMessage").textContent="Үзэх эрх амжилттай олголоо. Дуусах хугацаа: "+expiry.toLocaleString("mn-MN");
+  $("grantForm").reset();
+  $("grantDays").value=days;
+ }catch(error){
+  $("grantMessage").textContent=error.message||showError(error);
+ }
+ finally{button.disabled=false;}
+});
+
+/* ХЭРЭГЛЭГЧИЙН ЭРХТЭЙ КИНО */
+async function loadMyMovies(user){
+ const list=$("myMoviesList");
+ list.textContent="Үзэх эрхийг шалгаж байна...";
+ if(!user){
+  list.textContent="Үзэх эрхээ харахын тулд нэвтэрнэ үү.";
+  return;
+ }
+ try{
+  const snap=await getDocs(collection(db,"users",user.uid,"Entitlements"));
+  list.innerHTML="";
+  let count=0;
+  for(const item of snap.docs){
+   const entitlement=item.data();
+   const expiry=entitlement.expiresAt?.toDate?.();
+   if(entitlement.active!==true||!expiry||expiry.getTime()<=Date.now())continue;
+   const movieSnap=await getDoc(doc(db,"Movies",item.id));
+   if(!movieSnap.exists())continue;
+   const movie=movieSnap.data();
+   const card=document.createElement("div");
+   card.className="admin-card";
+   const title=document.createElement("h3");
+   title.textContent=getField(movie,"Title")||item.id;
+   const date=document.createElement("p");
+   date.textContent="Үзэх эрх дуусах: "+expiry.toLocaleString("mn-MN");
+   const button=document.createElement("button");
+   button.className="action-button";
+   button.textContent="КИНО ҮЗЭХ";
+   button.onclick=()=>{
+    displayMovie(movie,item.id);
+    $("movie-detail").scrollIntoView({behavior:"smooth"});
+   };
+   card.append(title,date,button);
+   list.appendChild(card);
+   count++;
+  }
+  if(!count)list.textContent="Одоогоор идэвхтэй үзэх эрх алга байна.";
+ }catch(error){
+  list.textContent=showError(error);
+ }
 }
 
 /* НЭВТРЭЛТИЙН ТӨЛӨВ */
@@ -746,45 +819,83 @@ onAuthStateChanged(auth,async user=>{
  if(user){
   $("accountPanel").style.display="block";
   $("userEmail").textContent=user.email||"";
+  $("userUID").textContent="Таны UID: "+user.uid;
+  await loadMyMovies(user);
  }else{
   $("accountPanel").style.display="none";
   $("userEmail").textContent="";
+  $("userUID").textContent="";
+  $("myMoviesList").textContent="Нэвтэрсний дараа үзэх эрхтэй кинонууд харагдана.";
  }
  await checkAdmin(user);
 });
 
-/* YOUTUBE КИНО ТОГЛУУЛАХ */
-$("watchButton").addEventListener("click",()=>{
- if(!auth.currentUser){
+/* КИНО ҮЗЭХ */
+$("watchButton").addEventListener("click",async()=>{
+ if(!currentMovieId){
+  $("videoMessage").textContent="Эхлээд кино сонгоно уу.";
+  return;
+ }
+ const user=auth.currentUser;
+ if(!user){
   alert("Эхлээд нэвтэрнэ үү.");
   $("login").scrollIntoView({behavior:"smooth"});
   return;
  }
- const embedUrl=getYouTubeEmbedUrl(currentVideoUrl);
- if(!embedUrl){
-  $("videoMessage").textContent="YouTube видео холбоос олдсонгүй.";
-  return;
- }
- $("moviePlayer").src=embedUrl+"?autoplay=1";
- $("videoMessage").textContent="YouTube видео тоглуулагч ачаалж байна.";
- $("moviePlayer").scrollIntoView({behavior:"smooth",block:"center"});
-});
 
-/* ТӨЛБӨРИЙН DEMO */
-document.querySelectorAll("[data-plan]").forEach(button=>{
- button.addEventListener("click",()=>{
-  if(!auth.currentUser){
-   alert("Эхлээд бүртгүүлж эсвэл нэвтэрнэ үү.");
-   $("login").scrollIntoView({behavior:"smooth"});
+ $("watchButton").disabled=true;
+ $("videoMessage").textContent="Үзэх эрх шалгаж байна...";
+ try{
+  let allowed=isAdminUser;
+  if(!allowed){
+   const entitlement=await getEntitlement(currentMovieId,user);
+   allowed=!!entitlement;
+  }
+  if(!allowed){
+   $("videoMessage").textContent="Танд энэ киног үзэх эрх байхгүй эсвэл хугацаа дууссан байна. Админтай холбогдоно уу.";
+   clearPlayer();
    return;
   }
-  alert("DEMO VERSION: Бодит төлбөрийн систем холбогдоогүй байна.");
- });
+
+  const videoSnap=await getDoc(doc(db,"MovieVideos",currentMovieId));
+  if(!videoSnap.exists()){
+   $("videoMessage").textContent="Энэ киноны видео холбоос хараахан нэмэгдээгүй байна.";
+   return;
+  }
+  const embedUrl=getYouTubeEmbedUrl(videoSnap.data().VideoURL);
+  if(!embedUrl){
+   $("videoMessage").textContent="Видео холбоос буруу байна.";
+   return;
+  }
+  $("moviePlayer").src=embedUrl+"?autoplay=1";
+  $("videoMessage").textContent="Видео тоглуулагч ачаалж байна.";
+  $("moviePlayer").scrollIntoView({behavior:"smooth",block:"center"});
+ }catch(error){
+  $("videoMessage").textContent=showError(error);
+ }
+ finally{$("watchButton").disabled=false;}
+});
+
+/* ЭРХ ХҮСЭХ */
+$("requestAccessButton").addEventListener("click",()=>{
+ if(!auth.currentUser){
+  alert("Эхлээд бүртгүүлж эсвэл нэвтэрнэ үү.");
+  $("login").scrollIntoView({behavior:"smooth"});
+  return;
+ }
+ if(!currentMovieId){
+  alert("Эхлээд кино сонгоно уу.");
+  return;
+ }
+ alert("Таны хэрэглэгчийн UID: "+auth.currentUser.uid+
+ "\nКиноны ID: "+currentMovieId+
+ "\n\nЭдгээр мэдээллийг админд өгч, төлбөрийн баталгаажуулалт хийлгэнэ үү.");
 });
 
 /* ГАРАХ */
 $("logoutButton").addEventListener("click",async()=>{
  try{
+  clearPlayer();
   await signOut(auth);
   alert("Та системээс гарлаа.");
  }catch(error){alert(showError(error));}
