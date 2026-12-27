@@ -91,6 +91,7 @@ nav{justify-content:center}
 <section id="films">
 <h2 class="section-title">ОНЦЛОХ КИНО</h2>
 <p id="loadingMessage">Киноны мэдээлэл ачаалж байна...</p>
+
 <div class="film-grid">
 
 <div class="film-card" id="mainFilmCard" style="display:none">
@@ -122,6 +123,7 @@ COMING SOON
 
 <section id="movie-detail">
 <h2 class="section-title">КИНОНЫ ДЭЛГЭРЭНГҮЙ</h2>
+
 <div class="detail-box" id="movieDetailBox" style="display:none">
 <img class="detail-poster" id="detailPoster" alt="Киноны постер">
 <h2 id="detailTitle"></h2>
@@ -129,12 +131,14 @@ COMING SOON
 <p id="detailDescription" style="color:#aaa;line-height:1.8"></p>
 <p id="detailPrice" style="color:#d4af37;margin-top:15px"></p>
 <p id="detailAccess" style="color:#aaa;margin-top:8px"></p>
+
 <div class="video-box">
 <video id="moviePlayer" controls playsinline preload="none">
 Таны төхөөрөмж видео тоглуулагчийг дэмжихгүй байна.
 </video>
 <p class="video-message" id="videoMessage">Киноны видео одоогоор холбогдоогүй байна.</p>
 </div>
+
 <button class="action-button" id="watchButton" type="button">КИНО ҮЗЭХ</button>
 </div>
 </section>
@@ -151,6 +155,7 @@ COMING SOON
 
 <section id="pricing">
 <h2 class="section-title" style="text-align:center">ҮНЭ ТАРИФ</h2>
+
 <div class="price-grid">
 <div class="price-card">
 <h3>🎬 НЭГ КИНО</h3>
@@ -158,6 +163,7 @@ COMING SOON
 <p>Сонгосон киногоо нэг удаа худалдаж аваад 7 хоног үзэх загвар.</p>
 <button class="action-button" type="button" data-plan="single">КИНО АВАХ</button>
 </div>
+
 <div class="price-card">
 <h3>⭐ САРЫН ЭРХ</h3>
 <p class="price">10,000₮ / сар</p>
@@ -165,12 +171,14 @@ COMING SOON
 <button class="action-button" type="button" data-plan="monthly">САРЫН ЭРХ АВАХ</button>
 </div>
 </div>
+
 <p class="notice">DEMO VERSION — Бодит төлбөр одоогоор идэвхгүй.</p>
 </section>
 
 <section id="my-movies">
 <h2 class="section-title" style="text-align:center">МИНИЙ КИНО</h2>
 <p style="color:#aaa;text-align:center;margin-bottom:25px">Таны үзэх эрхтэй кинонууд</p>
+
 <div class="detail-box">
 <img class="detail-poster" id="myMoviesPoster" alt="Киноны постер">
 <h3 id="myMoviesTitle">СҮҮЛЧИЙН ДОХИО</h3>
@@ -248,7 +256,7 @@ import {
 
 /* FIREBASE CONFIG */
 const firebaseConfig = {
-  apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g",
+  apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
   authDomain: "duk-films.firebaseapp.com",
   projectId: "duk-films",
   storageBucket: "duk-films.firebasestorage.app",
