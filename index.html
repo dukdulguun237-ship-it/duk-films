@@ -301,14 +301,13 @@ async function loadMovie() {
 
     /* БАРИМТ ОЛДООГҮЙ ҮЕД ОНОШИЛГОО ХАРУУЛНА */
     if (!movieSnap.exists()) {
-      loadingMessage.textContent =
-        "КИНО ОЛДСОНГҮЙ. ШАЛГАЛТ: Project ID = " +
-        firebaseConfig.projectId +
-        " | Database = (default) | Collection = movies | Document = last_signal. " +
-        "Firebase Console дээр баримт (default) database дотор байгаа эсэхийг шалгана уу.";
-      return;
-    }
-
+  loadingMessage.textContent =
+    "КИНО ОЛДСОНГҮЙ. ШАЛГАЛТ: " +
+    "Project ID = " + firebaseConfig.projectId +
+    " | Collection = Movies" +
+    " | Document = Last_signal";
+  return;
+}
     const movie = movieSnap.data();
 
     if (movie.active !== true) {
