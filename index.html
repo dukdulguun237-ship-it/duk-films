@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -5,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>DUK FILMS | Official Movie Website</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -61,7 +61,6 @@ nav{justify-content:center}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -80,7 +79,6 @@ nav{justify-content:center}
 </header>
 
 <main>
-
 <div class="hero" id="home">
 <small>WELCOME TO DUK FILMS</small>
 <h1>YOUR STORY.<br>YOUR WORLD.</h1>
@@ -91,39 +89,29 @@ nav{justify-content:center}
 <section id="films">
 <h2 class="section-title">ОНЦЛОХ КИНО</h2>
 <p id="loadingMessage">Киноны мэдээлэл ачаалж байна...</p>
-
 <div class="film-grid">
-
 <div class="film-card" id="mainFilmCard" style="display:none">
-<div class="poster">
-<img id="catalogPoster" alt="Киноны постер">
-</div>
+<div class="poster"><img id="catalogPoster" alt="Киноны постер"></div>
 <div class="film-info">
 <h3 id="catalogTitle"></h3>
 <p id="catalogDescription"></p>
 <span class="tag" id="catalogGenre"></span>
-<br>
-<a class="btn" href="#movie-detail">ДЭЛГЭРЭНГҮЙ</a>
+<br><a class="btn" href="#movie-detail">ДЭЛГЭРЭНГҮЙ</a>
 </div>
 </div>
-
 <div class="film-card">
-<div class="poster" style="display:flex;align-items:center;justify-content:center;color:#d4af37;font-weight:bold">
-COMING SOON
-</div>
+<div class="poster" style="display:flex;align-items:center;justify-content:center;color:#d4af37;font-weight:bold">COMING SOON</div>
 <div class="film-info">
 <h3>ТУН УДАХГҮЙ</h3>
 <p>DUK FILMS-ийн дараагийн бүтээл.</p>
 <span class="tag">COMING SOON</span>
 </div>
 </div>
-
 </div>
 </section>
 
 <section id="movie-detail">
 <h2 class="section-title">КИНОНЫ ДЭЛГЭРЭНГҮЙ</h2>
-
 <div class="detail-box" id="movieDetailBox" style="display:none">
 <img class="detail-poster" id="detailPoster" alt="Киноны постер">
 <h2 id="detailTitle"></h2>
@@ -131,14 +119,10 @@ COMING SOON
 <p id="detailDescription" style="color:#aaa;line-height:1.8"></p>
 <p id="detailPrice" style="color:#d4af37;margin-top:15px"></p>
 <p id="detailAccess" style="color:#aaa;margin-top:8px"></p>
-
 <div class="video-box">
-<video id="moviePlayer" controls playsinline preload="none">
-Таны төхөөрөмж видео тоглуулагчийг дэмжихгүй байна.
-</video>
+<video id="moviePlayer" controls playsinline preload="none">Таны төхөөрөмж видео тоглуулагчийг дэмжихгүй байна.</video>
 <p class="video-message" id="videoMessage">Киноны видео одоогоор холбогдоогүй байна.</p>
 </div>
-
 <button class="action-button" id="watchButton" type="button">КИНО ҮЗЭХ</button>
 </div>
 </section>
@@ -155,7 +139,6 @@ COMING SOON
 
 <section id="pricing">
 <h2 class="section-title" style="text-align:center">ҮНЭ ТАРИФ</h2>
-
 <div class="price-grid">
 <div class="price-card">
 <h3>🎬 НЭГ КИНО</h3>
@@ -163,7 +146,6 @@ COMING SOON
 <p>Сонгосон киногоо нэг удаа худалдаж аваад 7 хоног үзэх загвар.</p>
 <button class="action-button" type="button" data-plan="single">КИНО АВАХ</button>
 </div>
-
 <div class="price-card">
 <h3>⭐ САРЫН ЭРХ</h3>
 <p class="price">10,000₮ / сар</p>
@@ -171,14 +153,12 @@ COMING SOON
 <button class="action-button" type="button" data-plan="monthly">САРЫН ЭРХ АВАХ</button>
 </div>
 </div>
-
 <p class="notice">DEMO VERSION — Бодит төлбөр одоогоор идэвхгүй.</p>
 </section>
 
 <section id="my-movies">
 <h2 class="section-title" style="text-align:center">МИНИЙ КИНО</h2>
 <p style="color:#aaa;text-align:center;margin-bottom:25px">Таны үзэх эрхтэй кинонууд</p>
-
 <div class="detail-box">
 <img class="detail-poster" id="myMoviesPoster" alt="Киноны постер">
 <h3 id="myMoviesTitle">СҮҮЛЧИЙН ДОХИО</h3>
@@ -229,351 +209,299 @@ COMING SOON
 <button class="action-button" id="logoutButton" type="button">ГАРАХ</button>
 </div>
 </section>
-
 </main>
 
 <footer>© 2026 DUK FILMS. All Rights Reserved.</footer>
 
 <script type="module">
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 import {
-  getFirestore,
-  doc,
-  getDoc,
-  collection,
-  getDocs
+ getFirestore,doc,getDoc,collection,getDocs
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-/* FIREBASE CONFIG */
-const firebaseConfig = {
-  apiKey: "AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
-  authDomain: "duk-films.firebaseapp.com",
-  projectId: "duk-films",
-  storageBucket: "duk-films.firebasestorage.app",
-  messagingSenderId: "58140222801",
-  appId: "1:58140222801:web:7ead741045a81d9760df70",
-  measurementId: "G-S874H48M5M"
+const firebaseConfig={
+ apiKey:"AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
+ authDomain:"duk-films.firebaseapp.com",
+ projectId:"duk-films",
+ storageBucket:"duk-films.firebasestorage.app",
+ messagingSenderId:"58140222801",
+ appId:"1:58140222801:web:7ead741045a81d9760df70",
+ measurementId:"G-S874H48M5M"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let currentMovie=null;
 
-const $ = id => document.getElementById(id);
-
-let currentMovie = null;
-
-/* АЛДААНЫ МЭДЭЭ */
-function showError(error) {
-  console.error("Firebase error:", error);
-
-  const messages = {
-    "auth/email-already-in-use": "Энэ и-мэйл аль хэдийн бүртгэлтэй байна.",
-    "auth/invalid-email": "И-мэйл хаягаа шалгана уу.",
-    "auth/weak-password": "Нууц үг дор хаяж 6 тэмдэгт байх ёстой.",
-    "auth/invalid-credential": "И-мэйл эсвэл нууц үг буруу байна.",
-    "auth/user-not-found": "Ийм бүртгэл олдсонгүй.",
-    "auth/wrong-password": "Нууц үг буруу байна.",
-    "auth/network-request-failed": "Интернет холболтоо шалгана уу.",
-    "auth/too-many-requests": "Олон удаа оролдсон байна. Түр хүлээнэ үү.",
-    "auth/operation-not-allowed": "Firebase Authentication дээр Email/Password идэвхжүүлнэ үү.",
-    "permission-denied": "Firestore унших эрхгүй байна.",
-    "unavailable": "Firebase үйлчилгээтэй холбогдож чадсангүй."
-  };
-
-  return messages[error.code] ||
-    "Алдаа: " + (error.message || error.code || "Тодорхойгүй алдаа");
+function showError(error){
+ console.error("Firebase error:",error);
+ const messages={
+ "auth/email-already-in-use":"Энэ и-мэйл аль хэдийн бүртгэлтэй байна.",
+ "auth/invalid-email":"И-мэйл хаягаа шалгана уу.",
+ "auth/weak-password":"Нууц үг дор хаяж 6 тэмдэгт байх ёстой.",
+ "auth/invalid-credential":"И-мэйл эсвэл нууц үг буруу байна.",
+ "auth/user-not-found":"Ийм бүртгэл олдсонгүй.",
+ "auth/wrong-password":"Нууц үг буруу байна.",
+ "auth/network-request-failed":"Интернет холболтоо шалгана уу.",
+ "auth/too-many-requests":"Олон удаа оролдсон байна. Түр хүлээнэ үү.",
+ "auth/operation-not-allowed":"Firebase Authentication дээр Email/Password идэвхжүүлнэ үү.",
+ "permission-denied":"Firestore унших эрхгүй байна.",
+ "unavailable":"Firebase үйлчилгээтэй холбогдож чадсангүй."
+ };
+ return messages[error.code]||"Алдаа: "+(error.message||error.code||"Тодорхойгүй алдаа");
 }
 
-/* ТАЛБАРЫН НЭР ТОМ, ЖИЖИГ ҮСЭГТЭЙ БАЙСАН Ч УНШИНА */
-function getField(data, ...names) {
-  for (const name of names) {
-    if (
-      Object.prototype.hasOwnProperty.call(data, name) &&
-      data[name] !== undefined &&
-      data[name] !== null
-    ) {
-      return data[name];
-    }
+/* ТАЛБАРЫН НЭРИЙГ ЗАЙ, ТОМ ЖИЖИГ ҮСГЭЭР НЬ ЗАСАЖ ХАЙХ */
+function normalizeKey(value){
+ return String(value).trim().toLowerCase().replace(/[\s_-]/g,"");
+}
+
+function getField(data,...names){
+ if(!data||typeof data!=="object")return null;
+
+ const entries=Object.entries(data);
+
+ for(const name of names){
+  const target=normalizeKey(name);
+  const found=entries.find(([key])=>normalizeKey(key)===target);
+
+  if(found&&found[1]!==undefined&&found[1]!==null){
+   return found[1];
   }
-  return null;
+ }
+ return null;
 }
 
-/* ACTIVE УТГЫГ ШАЛГАХ */
-function isMovieActive(value) {
-  if (value === true || value === 1) return true;
+function isMovieActive(value){
+ if(value===true||value===1)return true;
 
-  if (typeof value === "string") {
-    const normalized = value.trim().toLowerCase();
-    return normalized === "true" || normalized === "1";
+ if(typeof value==="string"){
+  const v=value.trim().toLowerCase();
+  return v==="true"||v==="1";
+ }
+ return false;
+}
+
+function getPosterUrl(value){
+ const fallback="https://dukdulguun237-ship-it.github.io/duk-films/B67C9819-FCAC-423E-B075-13165067F6D6.png";
+ if(!value)return fallback;
+
+ const raw=String(value).trim();
+ if(/^https?:\/\//i.test(raw))return raw;
+
+ return new URL(
+  raw.replace(/^\.?\//,""),
+  "https://dukdulguun237-ship-it.github.io/duk-films/"
+ ).href;
+}
+
+function setPoster(id,url){
+ const img=$(id);
+ if(!img)return;
+
+ img.onerror=()=>{
+  console.error("Постер ачаалсангүй:",url);
+  img.onerror=null;
+  img.src="https://dukdulguun237-ship-it.github.io/duk-films/B67C9819-FCAC-423E-B075-13165067F6D6.png";
+ };
+ img.src=url;
+}
+
+function displayMovie(movie){
+ const title=getField(movie,"Title","title")||"СҮҮЛЧИЙН ДОХИО";
+ const description=getField(movie,"Description","description")||"Киноны тайлбар удахгүй.";
+ const genre=getField(movie,"Genre","genre")||"КИНО";
+ const price=Number(getField(movie,"Price","price")??3500);
+ const accessDays=Number(getField(movie,"Accessday","accessDays","accessday")??7);
+ const active=getField(movie,"Active","active");
+ const poster=getPosterUrl(getField(movie,"Poster","poster"));
+
+ console.log("FIREBASE MOVIE DATA:",movie);
+ console.log("FIREBASE FIELD NAMES:",Object.keys(movie));
+ console.log("FIREBASE ACTIVE VALUE:",active);
+ console.log("FIREBASE ACTIVE TYPE:",typeof active);
+
+ if(!isMovieActive(active)){
+  $("loadingMessage").style.display="block";
+  $("loadingMessage").textContent=
+   "КИНО ИДЭВХГҮЙ. Олдсон талбарууд: "+
+   Object.keys(movie).join(", ")+
+   " | Active утга: "+String(active);
+  return;
+ }
+
+ currentMovie=movie;
+
+ $("catalogTitle").textContent=title;
+ $("catalogDescription").textContent=description;
+ $("catalogGenre").textContent=genre;
+ setPoster("catalogPoster",poster);
+
+ $("detailTitle").textContent=title;
+ $("detailDescription").textContent=description;
+ $("detailGenre").textContent=genre;
+ setPoster("detailPoster",poster);
+
+ $("detailPrice").textContent=price.toLocaleString("en-US")+"₮";
+ $("detailAccess").textContent="Худалдан авсны дараа "+accessDays+" хоног үзэх эрхтэй.";
+ $("singlePrice").textContent=price.toLocaleString("en-US")+"₮";
+
+ setPoster("galleryPoster",poster);
+ setPoster("myMoviesPoster",poster);
+ $("myMoviesTitle").textContent=title;
+
+ $("mainFilmCard").style.display="block";
+ $("movieDetailBox").style.display="block";
+ $("loadingMessage").style.display="none";
+}
+
+async function loadMovie(){
+ const loading=$("loadingMessage");
+ loading.style.display="block";
+ loading.textContent="Киноны мэдээлэл ачаалж байна...";
+
+ try{
+  console.log("Firebase project:",db.app.options.projectId);
+
+  const movieRef=doc(db,"Movies","Last_signal");
+  const movieSnap=await getDoc(movieRef);
+
+  if(movieSnap.exists()){
+   console.log("DOCUMENT ID:",movieSnap.id);
+   const movieData=movieSnap.data();
+   console.log("DOCUMENT DATA:",movieData);
+   displayMovie(movieData);
+   return;
   }
 
-  return false;
-}
+  console.log("Last_signal олдсонгүй. Collection шалгаж байна...");
 
-/* ПОСТЕРЫН URL */
-function getPosterUrl(value) {
-  const fallback =
-    "https://dukdulguun237-ship-it.github.io/duk-films/B67C9819-FCAC-423E-B075-13165067F6D6.png";
+  const moviesSnap=await getDocs(collection(db,"Movies"));
+  console.log("Movies collection size:",moviesSnap.size);
 
-  if (!value) return fallback;
+  moviesSnap.forEach(item=>{
+   console.log("DOCUMENT ID:",item.id);
+   console.log("DOCUMENT DATA:",item.data());
+  });
 
-  const raw = String(value).trim();
+  const movieDoc=moviesSnap.docs.find(item=>{
+   const data=item.data();
+   const title=getField(data,"Title","title");
+   return String(title||"").trim().toLowerCase()==="сүүлчийн дохио";
+  });
 
-  if (/^https?:\/\//i.test(raw)) return raw;
-
-  return new URL(
-    raw.replace(/^\.?\//, ""),
-    "https://dukdulguun237-ship-it.github.io/duk-films/"
-  ).href;
-}
-
-/* ПОСТЕР ХАРУУЛАХ */
-function setPoster(id, url) {
-  const img = $(id);
-  if (!img) return;
-
-  img.onerror = () => {
-    console.error("Постер ачаалсангүй:", url);
-    img.onerror = null;
-    img.src =
-      "https://dukdulguun237-ship-it.github.io/duk-films/B67C9819-FCAC-423E-B075-13165067F6D6.png";
-  };
-
-  img.src = url;
-}
-
-/* КИНОНЫ МЭДЭЭЛЭЛ ДЭЛГЭЦЭНД ХАРУУЛАХ */
-function displayMovie(movie) {
-  const title = getField(movie, "Title", "title") || "СҮҮЛЧИЙН ДОХИО";
-  const description = getField(movie, "Description", "description") || "Киноны тайлбар удахгүй.";
-  const genre = getField(movie, "Genre", "genre") || "КИНО";
-  const price = Number(getField(movie, "Price", "price") ?? 3500);
-  const accessDays = Number(
-    getField(movie, "Accessday", "accessDays", "accessday") ?? 7
-  );
-
-  const active = getField(movie, "Active", "active");
-  const posterValue = getField(movie, "Poster", "poster");
-  const poster = getPosterUrl(posterValue);
-
-  console.log("FIREBASE MOVIE DATA:", movie);
-  console.log("FIREBASE ACTIVE VALUE:", active);
-  console.log("FIREBASE ACTIVE TYPE:", typeof active);
-
-  if (!isMovieActive(active)) {
-    $("loadingMessage").style.display = "block";
-    $("loadingMessage").textContent =
-      "Кино идэвхгүй байна. Firebase Active утга: " + String(active);
-    return;
+  if(movieDoc){
+   displayMovie(movieDoc.data());
+   return;
   }
 
-  currentMovie = movie;
+  const ids=moviesSnap.docs.map(item=>item.id).join(", ");
+  loading.textContent="КИНО ОЛДСОНГҮЙ. Movies collection доторх ID: "+(ids||"ХООСОН")+". Firebase project болон document замаа шалгана уу.";
 
-  $("catalogTitle").textContent = title;
-  $("catalogDescription").textContent = description;
-  $("catalogGenre").textContent = genre;
-  setPoster("catalogPoster", poster);
-
-  $("detailTitle").textContent = title;
-  $("detailDescription").textContent = description;
-  $("detailGenre").textContent = genre;
-  setPoster("detailPoster", poster);
-
-  $("detailPrice").textContent =
-    price.toLocaleString("en-US") + "₮";
-
-  $("detailAccess").textContent =
-    "Худалдан авсны дараа " + accessDays + " хоног үзэх эрхтэй.";
-
-  $("singlePrice").textContent =
-    price.toLocaleString("en-US") + "₮";
-
-  setPoster("galleryPoster", poster);
-  setPoster("myMoviesPoster", poster);
-
-  $("myMoviesTitle").textContent = title;
-
-  $("mainFilmCard").style.display = "block";
-  $("movieDetailBox").style.display = "block";
-  $("loadingMessage").style.display = "none";
+ }catch(error){
+  console.error("MOVIE ERROR:",error);
+  loading.style.display="block";
+  loading.textContent="FIREBASE АЛДАА: "+showError(error);
+ }
 }
 
-/* КИНО АЧААЛАХ */
-async function loadMovie() {
-  const loading = $("loadingMessage");
-
-  loading.style.display = "block";
-  loading.textContent = "Киноны мэдээлэл ачаалж байна...";
-
-  try {
-    console.log("Firebase project:", db.app.options.projectId);
-
-    /* ЭХЛЭЭД DOCUMENT ID-ГААР ШУУД ХАЙНА */
-    const movieRef = doc(db, "Movies", "Last_signal");
-    const movieSnap = await getDoc(movieRef);
-
-    if (movieSnap.exists()) {
-      console.log("КИНО ОЛДЛОО:", movieSnap.id, movieSnap.data());
-      displayMovie(movieSnap.data());
-      return;
-    }
-
-    /* ШУУД ХАЙЛТ ОЛДОХГҮЙ БОЛ COLLECTION-ООС ХАЙНА */
-    console.log("Last_signal олдсонгүй. Collection шалгаж байна...");
-
-    const moviesRef = collection(db, "Movies");
-    const moviesSnap = await getDocs(moviesRef);
-
-    console.log("Movies collection size:", moviesSnap.size);
-
-    moviesSnap.forEach(item => {
-      console.log("DOCUMENT ID:", item.id);
-      console.log("DOCUMENT DATA:", item.data());
-    });
-
-    const movieDoc = moviesSnap.docs.find(item => {
-      const data = item.data();
-      const title = getField(data, "Title", "title");
-
-      return String(title || "")
-        .trim()
-        .toLowerCase() === "сүүлчийн дохио";
-    });
-
-    if (movieDoc) {
-      displayMovie(movieDoc.data());
-      return;
-    }
-
-    const ids = moviesSnap.docs.map(item => item.id).join(", ");
-
-    loading.textContent =
-      "КИНО ОЛДСОНГҮЙ. Movies collection доторх ID: " +
-      (ids || "ХООСОН") +
-      ". Document зам болон Firebase төслөө шалгана уу.";
-
-  } catch (error) {
-    console.error("MOVIE ERROR:", error);
-    loading.style.display = "block";
-    loading.textContent = "FIREBASE АЛДАА: " + showError(error);
-  }
-}
-
-/* КИНОНЫ МЭДЭЭЛЭЛ АЧААЛАХ */
 loadMovie();
 
 /* БҮРТГҮҮЛЭХ */
-$("registerForm").addEventListener("submit", async event => {
-  event.preventDefault();
+$("registerForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const email=$("registerEmail").value.trim();
+ const password=$("registerPassword").value;
+ const button=$("registerButton");
+ const message=$("registerMessage");
 
-  const email = $("registerEmail").value.trim();
-  const password = $("registerPassword").value;
-  const button = $("registerButton");
-  const message = $("registerMessage");
+ button.disabled=true;
+ message.textContent="Бүртгэж байна...";
 
-  button.disabled = true;
-  message.textContent = "Бүртгэж байна...";
-
-  try {
-    await createUserWithEmailAndPassword(auth, email, password);
-
-    message.textContent = "Бүртгэл амжилттай үүслээ!";
-    $("registerForm").reset();
-
-  } catch (error) {
-    message.textContent = showError(error);
-
-  } finally {
-    button.disabled = false;
-  }
+ try{
+  await createUserWithEmailAndPassword(auth,email,password);
+  message.textContent="Бүртгэл амжилттай үүслээ!";
+  $("registerForm").reset();
+ }catch(error){
+  message.textContent=showError(error);
+ }finally{
+  button.disabled=false;
+ }
 });
 
 /* НЭВТРЭХ */
-$("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const email=$("loginEmail").value.trim();
+ const password=$("loginPassword").value;
+ const button=$("loginButton");
+ const message=$("loginMessage");
 
-  const email = $("loginEmail").value.trim();
-  const password = $("loginPassword").value;
-  const button = $("loginButton");
-  const message = $("loginMessage");
+ button.disabled=true;
+ message.textContent="Нэвтэрч байна...";
 
-  button.disabled = true;
-  message.textContent = "Нэвтэрч байна...";
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-
-    message.textContent = "Амжилттай нэвтэрлээ!";
-    $("loginForm").reset();
-
-  } catch (error) {
-    message.textContent = showError(error);
-
-  } finally {
-    button.disabled = false;
-  }
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  message.textContent="Амжилттай нэвтэрлээ!";
+  $("loginForm").reset();
+ }catch(error){
+  message.textContent=showError(error);
+ }finally{
+  button.disabled=false;
+ }
 });
 
 /* НЭВТРЭЛТИЙН ТӨЛӨВ */
-onAuthStateChanged(auth, user => {
-  if (user) {
-    $("accountPanel").style.display = "block";
-    $("userEmail").textContent = user.email || "";
-  } else {
-    $("accountPanel").style.display = "none";
-    $("userEmail").textContent = "";
-  }
+onAuthStateChanged(auth,user=>{
+ if(user){
+  $("accountPanel").style.display="block";
+  $("userEmail").textContent=user.email||"";
+ }else{
+  $("accountPanel").style.display="none";
+  $("userEmail").textContent="";
+ }
 });
 
 /* КИНО ҮЗЭХ */
-$("watchButton").addEventListener("click", () => {
-  if (!auth.currentUser) {
-    alert("Эхлээд нэвтэрнэ үү.");
-    $("login").scrollIntoView({ behavior: "smooth" });
-    return;
-  }
-
-  $("videoMessage").textContent =
-    "Киноны видео файл одоогоор холбогдоогүй байна.";
-
-  alert("Киноны видео одоогоор холбогдоогүй байна.");
+$("watchButton").addEventListener("click",()=>{
+ if(!auth.currentUser){
+  alert("Эхлээд нэвтэрнэ үү.");
+  $("login").scrollIntoView({behavior:"smooth"});
+  return;
+ }
+ $("videoMessage").textContent="Киноны видео файл одоогоор холбогдоогүй байна.";
+ alert("Киноны видео одоогоор холбогдоогүй байна.");
 });
 
 /* ТӨЛБӨРИЙН DEMO */
-document.querySelectorAll("[data-plan]").forEach(button => {
-  button.addEventListener("click", () => {
-    if (!auth.currentUser) {
-      alert("Эхлээд бүртгүүлж эсвэл нэвтэрнэ үү.");
-      $("login").scrollIntoView({ behavior: "smooth" });
-      return;
-    }
-
-    alert("Туршилтын хувилбар. Бодит төлбөрийн систем холбогдоогүй байна.");
-  });
+document.querySelectorAll("[data-plan]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  if(!auth.currentUser){
+   alert("Эхлээд бүртгүүлж эсвэл нэвтэрнэ үү.");
+   $("login").scrollIntoView({behavior:"smooth"});
+   return;
+  }
+  alert("Туршилтын хувилбар. Бодит төлбөрийн систем холбогдоогүй байна.");
+ });
 });
 
 /* ГАРАХ */
-$("logoutButton").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    alert("Та системээс гарлаа.");
-  } catch (error) {
-    alert(showError(error));
-  }
+$("logoutButton").addEventListener("click",async()=>{
+ try{
+  await signOut(auth);
+  alert("Та системээс гарлаа.");
+ }catch(error){
+  alert(showError(error));
+ }
 });
-
 </script>
-
 </body>
 </html>
