@@ -48,7 +48,7 @@ section{padding:60px 7%}
 .auth-box input,.admin-input{width:100%;padding:14px;margin-bottom:14px;background:#080808;border:1px solid #444;color:white;border-radius:4px;font-size:15px}
 .auth-box button{width:100%;padding:14px;background:#d4af37;color:#080808;border:0;font-weight:bold;cursor:pointer;border-radius:4px}
 .auth-message{margin-top:15px;color:#d4af37;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-#accountPanel{display:none;max-width:430px;margin:auto;padding:25px;background:#181818;border:1px solid #d4af37;text-align:center}
+#accountPanel{display:none;max-width:500px;margin:auto;padding:25px;background:#181818;border:1px solid #d4af37;text-align:center}
 #accountPanel p{color:#ccc;margin:12px 0;overflow-wrap:anywhere}
 footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;font-size:13px}
 .notice{color:#999;font-size:13px;text-align:center;line-height:1.7;margin-top:20px}
@@ -63,6 +63,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 .admin-form button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:4px;background:#d4af37;color:#080808;font-weight:bold;cursor:pointer}
 #adminPanel{display:none;background:#101010}
 .admin-status{color:#d4af37;margin-bottom:20px}
+.diagnostic{background:#202020;padding:14px;border:1px solid #d4af37;border-radius:6px;margin-top:15px;overflow-wrap:anywhere;color:#ddd;font-size:13px;line-height:1.7}
 @media(max-width:650px){
  header{flex-direction:column}
  nav{justify-content:center}
@@ -104,7 +105,6 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <h2 class="section-title">ОНЦЛОХ КИНО</h2>
 <p id="loadingMessage">Киноны мэдээлэл ачаалж байна...</p>
 <div class="film-grid">
-
 <div class="film-card" id="mainFilmCard" style="display:none">
 <div class="poster"><img id="catalogPoster" alt="Киноны постер"></div>
 <div class="film-info">
@@ -123,7 +123,6 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <span class="tag">COMING SOON</span>
 </div>
 </div>
-
 </div>
 </section>
 
@@ -222,6 +221,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <h2 class="section-title">DUK FILMS ГИШҮҮН</h2>
 <p id="userEmail"></p>
 <p id="adminCheckMessage" style="color:#d4af37;margin:12px"></p>
+<div id="adminDiagnostic" class="diagnostic" style="display:none"></div>
 <p>Та системд амжилттай нэвтэрлээ.</p>
 <p id="membershipStatus">Үзэх эрх: Одоогоор идэвхгүй</p>
 <button class="action-button" id="logoutButton" type="button">ГАРАХ</button>
@@ -234,7 +234,6 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 
 <div class="admin-form">
 <h3 style="color:#d4af37;margin-bottom:20px">КИНО НЭМЭХ / ЗАСАХ</h3>
-
 <form id="movieAdminForm">
 <input class="admin-input" id="adminTitle" placeholder="Киноны нэр" required>
 <input class="admin-input" id="adminGenre" placeholder="Киноны төрөл" required>
@@ -242,16 +241,13 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;fo
 <input class="admin-input" id="adminDays" type="number" min="1" placeholder="Үзэх хоног" required>
 <input class="admin-input" id="adminPoster" placeholder="Постерын нэр эсвэл URL" required>
 <textarea id="adminDescription" placeholder="Киноны тайлбар"></textarea>
-
 <label>
 <input id="adminActive" type="checkbox" checked>
- Кино идэвхтэй
+Кино идэвхтэй
 </label>
-
 <button type="submit" id="adminSaveButton">КИНО ХАДГАЛАХ</button>
 <button type="button" id="adminCancelButton" style="background:#555;color:white">ЦЭВЭРЛЭХ</button>
 </form>
-
 <p class="auth-message" id="adminMessage"></p>
 </div>
 
@@ -278,7 +274,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyDYHxtgs8ODVw0mgmc1CRi5f7eS2g676g0",
+ apiKey:"AIzaSyDYHxtgs8ODVw0mgmc1CR5i7f5eS2g676g0",
  authDomain:"duk-films.firebaseapp.com",
  projectId:"duk-films",
  storageBucket:"duk-films.firebasestorage.app",
@@ -289,7 +285,7 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
-const db=getFirestore(app);
+const db=getFirestore(app,"(default)");
 
 const $=id=>document.getElementById(id);
 
@@ -437,7 +433,6 @@ async function loadMovie(){
   const movieDoc=moviesSnap.docs.find(item=>{
    const data=item.data();
    const title=getField(data,"Title");
-
    return String(title||"").trim().toLowerCase()==="сүүлчийн дохио";
   });
 
@@ -503,16 +498,18 @@ $("loginForm").addEventListener("submit",async event=>{
  }
 });
 
-/* ADMIN ЭРХ ШАЛГАХ — ЗАСВАРЛАСАН */
+/* ADMIN ЭРХ ШАЛГАХ */
 
 async function checkAdmin(user){
  const panel=$("adminPanel");
  const nav=$("adminNav");
  const message=$("adminCheckMessage");
+ const diagnostic=$("adminDiagnostic");
 
  isAdminUser=false;
  panel.style.display="none";
  nav.style.display="none";
+ diagnostic.style.display="none";
 
  if(!user){
   message.textContent="Та нэвтрээгүй байна.";
@@ -521,22 +518,42 @@ async function checkAdmin(user){
 
  message.textContent="Админы эрх шалгаж байна...";
 
+ const uid=user.uid;
+ const expectedPath="admins/"+uid;
+
+ diagnostic.style.display="block";
+ diagnostic.textContent=
+  "Firebase төсөл: "+app.options.projectId+
+  "\nDatabase: (default)"+
+  "\nНэвтэрсэн UID: "+uid+
+  "\nХайж буй баримтын зам: "+expectedPath;
+
  try{
-  const adminRef=doc(db,"admins",user.uid);
+  const adminRef=doc(db,"admins",uid);
   const adminSnap=await getDoc(adminRef);
 
-  console.log("ADMIN UID:",user.uid);
+  console.log("FIREBASE PROJECT:",app.options.projectId);
+  console.log("FIRESTORE DATABASE: (default)");
+  console.log("SIGNED IN UID:",uid);
   console.log("ADMIN DOCUMENT PATH:",adminRef.path);
   console.log("ADMIN DOCUMENT EXISTS:",adminSnap.exists());
 
   if(!adminSnap.exists()){
-   message.textContent="DOCUMENT ОЛДСОНГҮЙ: "+adminRef.path;
+   message.textContent="АДМИН БАРИМТ ОЛДСОНГҮЙ.";
+
+   diagnostic.textContent=
+    "Firebase төсөл: "+app.options.projectId+
+    "\nDatabase: (default)"+
+    "\nНэвтэрсэн UID: "+uid+
+    "\nХайсан зам: "+adminRef.path+
+    "\nҮр дүн: DOCUMENT EXISTS = FALSE"+
+    "\n\nFirestore Console дээрх төсөл, database, collection болон Document ID-г шалгана уу.";
+
    return;
   }
 
   const adminData=adminSnap.data();
 
-  // Firestore дээрх жижиг role болон том Role-г хоёуланг нь уншина.
   const role=String(getField(adminData,"role","Role")||"")
     .trim()
     .toLowerCase();
@@ -545,7 +562,12 @@ async function checkAdmin(user){
   console.log("ADMIN ROLE:",role);
 
   if(role!=="admin"){
-   message.textContent="ROLE БУРУУ. Одоогийн утга: "+(role||"хоосон");
+   message.textContent="ROLE БУРУУ. Утга: "+(role||"хоосон");
+   diagnostic.textContent=
+    "Баримт олдсон: ТИЙМ"+
+    "\nDocument зам: "+adminRef.path+
+    "\nRole утга: "+(role||"хоосон")+
+    "\nШаардлагатай утга: admin";
    return;
   }
 
@@ -554,12 +576,28 @@ async function checkAdmin(user){
   nav.style.display="inline";
 
   message.textContent="АДМИНЫ ЭРХ АМЖИЛТТАЙ БАТАЛГААЖЛАА.";
+  diagnostic.textContent=
+   "АДМИН ЭРХ БАТАЛГААЖЛАА"+
+   "\nFirebase төсөл: "+app.options.projectId+
+   "\nDatabase: (default)"+
+   "\nUID: "+uid+
+   "\nDocument: "+adminRef.path+
+   "\nRole: "+role;
 
   await loadAdminMovies();
 
  }catch(error){
   console.error("ADMIN CHECK ERROR:",error);
-  message.textContent="ADMIN ERROR: "+error.code+" | "+error.message;
+
+  message.textContent="ADMIN ERROR: "+error.code;
+
+  diagnostic.textContent=
+   "Firebase төсөл: "+app.options.projectId+
+   "\nDatabase: (default)"+
+   "\nUID: "+uid+
+   "\nХайсан зам: "+expectedPath+
+   "\nАлдааны код: "+error.code+
+   "\nАлдааны мэдээлэл: "+error.message;
  }
 }
 
@@ -580,7 +618,6 @@ async function loadAdminMovies(){
 
   snap.forEach(item=>{
    const data=item.data();
-
    const title=getField(data,"Title")||item.id;
    const active=isMovieActive(getField(data,"Active"));
 
@@ -637,10 +674,8 @@ function editMovie(id,data){
 
 $("adminCancelButton").addEventListener("click",()=>{
  editingMovieId=null;
-
  $("movieAdminForm").reset();
  $("adminActive").checked=true;
-
  $("adminSaveButton").textContent="КИНО ХАДГАЛАХ";
  $("adminMessage").textContent="";
 });
@@ -689,7 +724,6 @@ $("movieAdminForm").addEventListener("submit",async event=>{
   }
 
   editingMovieId=null;
-
   $("movieAdminForm").reset();
   $("adminActive").checked=true;
   $("adminSaveButton").textContent="КИНО ХАДГАЛАХ";
@@ -721,12 +755,9 @@ async function removeMovie(id){
 
  try{
   await deleteDoc(doc(db,"Movies",id));
-
   $("adminMessage").textContent="Кино устгагдлаа.";
-
   await loadAdminMovies();
   await loadMovie();
-
  }catch(error){
   $("adminMessage").textContent=showError(error);
  }
