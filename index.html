@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -504,7 +503,7 @@ $("loginForm").addEventListener("submit",async event=>{
  }
 });
 
-/* ADMIN ЭРХ ШАЛГАХ */
+/* ADMIN ЭРХ ШАЛГАХ — ЗАСВАРЛАСАН */
 
 async function checkAdmin(user){
  const panel=$("adminPanel");
@@ -536,12 +535,17 @@ async function checkAdmin(user){
   }
 
   const adminData=adminSnap.data();
-  const role=String(adminData.Role||"").trim().toLowerCase();
 
+  // Firestore дээрх жижиг role болон том Role-г хоёуланг нь уншина.
+  const role=String(getField(adminData,"role","Role")||"")
+    .trim()
+    .toLowerCase();
+
+  console.log("ADMIN DOCUMENT DATA:",adminData);
   console.log("ADMIN ROLE:",role);
 
   if(role!=="admin"){
-   message.textContent="ROLE БУРУУ. Одоогийн утга: "+role;
+   message.textContent="ROLE БУРУУ. Одоогийн утга: "+(role||"хоосон");
    return;
   }
 
