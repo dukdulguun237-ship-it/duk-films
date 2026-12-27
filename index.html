@@ -296,7 +296,7 @@ async function loadMovie() {
   loadingMessage.textContent = "Киноны мэдээлэл ачаалж байна...";
 
   try {
-    const movieRef = doc(db, "movies", "last_signal");
+   const movieRef = doc(db, "Movies", "Last_signal");
     const movieSnap = await getDoc(movieRef);
 
     /* БАРИМТ ОЛДООГҮЙ ҮЕД ОНОШИЛГОО ХАРУУЛНА */
