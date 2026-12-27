@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -241,6 +240,8 @@ import {
 
 import {
   getFirestore,
+  doc,
+  getDoc,
   collection,
   getDocs
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
@@ -286,6 +287,20 @@ function showError(error) {
     "Алдаа: " + (error.message || error.code || "Тодорхойгүй алдаа");
 }
 
+/* ТАЛБАРЫН НЭР ТОМ, ЖИЖИГ ҮСЭГТЭЙ БАЙСАН Ч УНШИНА */
+function getField(data, ...names) {
+  for (const name of names) {
+    if (
+      Object.prototype.hasOwnProperty.call(data, name) &&
+      data[name] !== undefined &&
+      data[name] !== null
+    ) {
+      return data[name];
+    }
+  }
+  return null;
+}
+
 /* ПОСТЕРЫН URL */
 function getPosterUrl(value) {
   const fallback =
@@ -318,6 +333,56 @@ function setPoster(id, url) {
   img.src = url;
 }
 
+/* КИНОНЫ МЭДЭЭЛЭЛ ДЭЛГЭЦЭНД ХАРУУЛАХ */
+function displayMovie(movie) {
+  const title = getField(movie, "Title", "title") || "СҮҮЛЧИЙН ДОХИО";
+  const description = getField(movie, "Description", "description") || "Киноны тайлбар удахгүй.";
+  const genre = getField(movie, "Genre", "genre") || "КИНО";
+  const price = Number(getField(movie, "Price", "price") ?? 3500);
+  const accessDays = Number(
+    getField(movie, "Accessday", "accessDays", "accessday") ?? 7
+  );
+  const active = getField(movie, "Active", "active");
+  const posterValue = getField(movie, "Poster", "poster");
+  const poster = getPosterUrl(posterValue);
+
+  if (active !== true) {
+    $("loadingMessage").textContent =
+      "Кино идэвхгүй байна. Firebase дээр Active = true эсэхийг шалгана уу.";
+    return;
+  }
+
+  currentMovie = movie;
+
+  $("catalogTitle").textContent = title;
+  $("catalogDescription").textContent = description;
+  $("catalogGenre").textContent = genre;
+  setPoster("catalogPoster", poster);
+
+  $("detailTitle").textContent = title;
+  $("detailDescription").textContent = description;
+  $("detailGenre").textContent = genre;
+  setPoster("detailPoster", poster);
+
+  $("detailPrice").textContent =
+    price.toLocaleString("en-US") + "₮";
+
+  $("detailAccess").textContent =
+    "Худалдан авсны дараа " + accessDays + " хоног үзэх эрхтэй.";
+
+  $("singlePrice").textContent =
+    price.toLocaleString("en-US") + "₮";
+
+  setPoster("galleryPoster", poster);
+  setPoster("myMoviesPoster", poster);
+
+  $("myMoviesTitle").textContent = title;
+
+  $("mainFilmCard").style.display = "block";
+  $("movieDetailBox").style.display = "block";
+  $("loadingMessage").style.display = "none";
+}
+
 /* КИНО АЧААЛАХ */
 async function loadMovie() {
   const loading = $("loadingMessage");
@@ -326,6 +391,19 @@ async function loadMovie() {
   loading.textContent = "Киноны мэдээлэл ачаалж байна...";
 
   try {
+    /* ЭХЛЭЭД DOCUMENT ID-ГААР ШУУД ХАЙНА */
+    const movieRef = doc(db, "Movies", "Last_signal");
+    const movieSnap = await getDoc(movieRef);
+
+    if (movieSnap.exists()) {
+      console.log("КИНО ОЛДЛОО:", movieSnap.id, movieSnap.data());
+      displayMovie(movieSnap.data());
+      return;
+    }
+
+    /* ШУУД ХАЙЛТ ОЛДОХГҮЙ БОЛ COLLECTION-ООС ХАЙНА */
+    console.log("Last_signal олдсонгүй. Collection шалгаж байна...");
+
     const moviesRef = collection(db, "Movies");
     const moviesSnap = await getDocs(moviesRef);
 
@@ -336,77 +414,26 @@ async function loadMovie() {
       console.log("DOCUMENT DATA:", item.data());
     });
 
-    let movieDoc = moviesSnap.docs.find(
-      item => item.id === "Last_signal"
-    );
+    const movieDoc = moviesSnap.docs.find(item => {
+      const data = item.data();
+      const title = getField(data, "Title", "title");
 
-    if (!movieDoc) {
-      movieDoc = moviesSnap.docs.find(item => {
-        const data = item.data();
+      return String(title || "")
+        .trim()
+        .toLowerCase() === "сүүлчийн дохио";
+    });
 
-        return String(data.title || "")
-          .trim()
-          .toLowerCase() === "сүүлчийн дохио";
-      });
-    }
-
-    if (!movieDoc) {
-      const ids = moviesSnap.docs.map(item => item.id).join(", ");
-
-      loading.textContent =
-        "КИНО ОЛДСОНГҮЙ. Movies collection доторх ID: " +
-        (ids || "ХООСОН") +
-        ". Firebase Console-оо шалгана уу.";
-
+    if (movieDoc) {
+      displayMovie(movieDoc.data());
       return;
     }
 
-    const movie = movieDoc.data();
+    const ids = moviesSnap.docs.map(item => item.id).join(", ");
 
-    console.log("FOUND MOVIE:", movieDoc.id, movie);
-
-    if (movie.active !== true) {
-      loading.textContent =
-        "Кино идэвхгүй байна. active = true болгоно уу.";
-      return;
-    }
-
-    currentMovie = movie;
-
-    const title = movie.title || "СҮҮЛЧИЙН ДОХИО";
-    const description = movie.description || "Киноны тайлбар удахгүй.";
-    const genre = movie.genre || "КИНО";
-    const price = Number(movie.price ?? 3500);
-    const accessDays = Number(movie.accessDays ?? 7);
-    const poster = getPosterUrl(movie.poster);
-
-    $("catalogTitle").textContent = title;
-    $("catalogDescription").textContent = description;
-    $("catalogGenre").textContent = genre;
-    setPoster("catalogPoster", poster);
-
-    $("detailTitle").textContent = title;
-    $("detailDescription").textContent = description;
-    $("detailGenre").textContent = genre;
-    setPoster("detailPoster", poster);
-
-    $("detailPrice").textContent =
-      price.toLocaleString("en-US") + "₮";
-
-    $("detailAccess").textContent =
-      "Худалдан авсны дараа " + accessDays + " хоног үзэх эрхтэй.";
-
-    $("singlePrice").textContent =
-      price.toLocaleString("en-US") + "₮";
-
-    setPoster("galleryPoster", poster);
-    setPoster("myMoviesPoster", poster);
-
-    $("myMoviesTitle").textContent = title;
-
-    $("mainFilmCard").style.display = "block";
-    $("movieDetailBox").style.display = "block";
-    loading.style.display = "none";
+    loading.textContent =
+      "КИНО ОЛДСОНГҮЙ. Movies collection доторх ID: " +
+      (ids || "ХООСОН") +
+      ". Document зам болон Firebase төслөө шалгана уу.";
 
   } catch (error) {
     console.error("MOVIE ERROR:", error);
