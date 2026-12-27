@@ -9,30 +9,13 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{
-  background:#100C17;color:#fff;font-family:Arial,sans-serif;
-  min-height:100vh;overflow-x:hidden
-}
-body:before{
-  content:"";position:fixed;inset:0;z-index:-1;
-  background:
-  radial-gradient(circle at 15% 20%,#5b21b655,transparent 35%),
-  radial-gradient(circle at 85% 75%,#9333ea33,transparent 35%),
-  #100C17
-}
-header{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:18px 6%;background:#100c17dd;
-  border-bottom:1px solid #ffffff15;
-  position:sticky;top:0;z-index:10
-}
+body{background:#100C17;color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,#5b21b655,transparent 35%),radial-gradient(circle at 85% 75%,#9333ea33,transparent 35%),#100C17}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:#100c17dd;border-bottom:1px solid #ffffff15;position:sticky;top:0;z-index:10}
 .logo{font-size:25px;font-weight:900;color:#c084fc}
 nav{display:flex;gap:18px;align-items:center}
 nav a{color:#ddd;text-decoration:none;font-size:14px}
-button{
-  border:0;border-radius:9px;padding:11px 17px;
-  background:#9333ea;color:white;font-weight:bold;cursor:pointer
-}
+button{border:0;border-radius:9px;padding:11px 17px;background:#9333ea;color:white;font-weight:bold;cursor:pointer}
 button:hover{background:#a855f7}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.secondary{background:#292035}
@@ -43,19 +26,9 @@ button.secondary{background:#292035}
 .hero p{color:#aaa;line-height:1.7}
 .section{padding:35px 0}
 .section h2{margin-bottom:22px}
-.search{
-  width:100%;padding:14px;border-radius:10px;
-  border:1px solid #49345d;background:#1b1425;
-  color:white;margin-bottom:15px;font-size:16px
-}
-.movies{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
-  gap:20px
-}
-.movie{
-  background:#1b1425;border:1px solid #ffffff12;
-  border-radius:14px;overflow:hidden;transition:.2s
-}
+.search{width:100%;padding:14px;border-radius:10px;border:1px solid #49345d;background:#1b1425;color:white;margin-bottom:15px;font-size:16px}
+.movies{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px}
+.movie{background:#1b1425;border:1px solid #ffffff12;border-radius:14px;overflow:hidden;transition:.2s}
 .movie:hover{transform:translateY(-5px);border-color:#9333ea}
 .movie img{width:100%;height:260px;object-fit:cover;background:#292035}
 .movie-info{padding:15px}
@@ -63,30 +36,13 @@ button.secondary{background:#292035}
 .movie-info p{color:#aaa;font-size:13px;margin-bottom:10px}
 .price{color:#c084fc;font-weight:bold;margin-bottom:12px}
 .movie-info button{width:100%;margin-top:5px}
-.panel{
-  display:none;background:#1b1425;border:1px solid #49345d;
-  padding:20px;border-radius:14px;margin:20px 0
-}
-.panel input,.panel textarea{
-  display:block;width:100%;padding:12px;margin:9px 0;
-  border:1px solid #49345d;border-radius:8px;
-  background:#100c17;color:white
-}
-.modal{
-  display:none;position:fixed;inset:0;background:#000c;
-  z-index:30;align-items:center;justify-content:center;padding:15px
-}
-.modal-content{
-  width:100%;max-width:470px;background:#1b1425;
-  border:1px solid #7540a0;border-radius:17px;padding:23px;
-  max-height:90vh;overflow:auto
-}
+.panel{display:none;background:#1b1425;border:1px solid #49345d;padding:20px;border-radius:14px;margin:20px 0}
+.panel input,.panel textarea{display:block;width:100%;padding:12px;margin:9px 0;border:1px solid #49345d;border-radius:8px;background:#100c17;color:white}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal-content{width:100%;max-width:470px;background:#1b1425;border:1px solid #7540a0;border-radius:17px;padding:23px;max-height:90vh;overflow:auto}
 .modal-content h2{color:#c084fc;margin-bottom:15px}
 .modal-content p{margin:12px 0;color:#ddd;overflow-wrap:anywhere}
-.bank{
-  background:#100c17;padding:15px;border-radius:10px;
-  margin:12px 0;border:1px solid #49345d
-}
+.bank{background:#100c17;padding:15px;border-radius:10px;margin:12px 0;border:1px solid #49345d}
 .bank strong{color:#c084fc}
 .copy-row{display:flex;gap:8px;align-items:center}
 .copy-row span{flex:1;overflow-wrap:anywhere;font-size:14px}
@@ -96,19 +52,22 @@ button.secondary{background:#292035}
 footer{text-align:center;padding:35px;color:#777;border-top:1px solid #ffffff15}
 #accountInfo{color:#c084fc;font-size:13px;overflow-wrap:anywhere}
 .admin-only{display:none}
-.auth-input{
-  width:100%;padding:14px;border-radius:10px;
-  border:1px solid #49345d;background:#100c17;
-  color:white;margin:8px 0;font-size:16px
-}
-#recaptcha-container{margin:12px 0;min-height:65px}
-#verifyArea{display:none}
-#authMessage{margin-top:12px;overflow-wrap:anywhere}
+.auth-input{width:100%;padding:14px;border-radius:10px;border:1px solid #49345d;background:#100c17;color:white;margin:8px 0;font-size:16px}
+.auth-tabs{display:flex;gap:8px;margin:18px 0}
+.auth-tabs button{flex:1;background:#292035;color:#ccc}
+.auth-tabs button.active{background:#9333ea;color:white}
+.social-button{width:100%;margin-top:10px;background:#292035;border:1px solid #51415f;padding:13px}
+.social-button:hover{background:#382744}
+.auth-divider{display:flex;align-items:center;gap:12px;color:#888;font-size:12px;margin:17px 0}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#49345d;flex:1}
+.auth-link{background:none;color:#c084fc;padding:8px;text-decoration:underline}
+#authMessage{margin-top:12px;overflow-wrap:anywhere;min-height:18px}
+.auth-description{color:#aaa;font-size:13px;line-height:1.6}
 @media(max-width:650px){
- nav{gap:9px}nav a{font-size:12px}
- header{padding:14px 4%}
- .hero{padding:55px 0 35px}
- .logo{font-size:20px}
+nav{gap:9px}nav a{font-size:12px}
+header{padding:14px 4%}
+.hero{padding:55px 0 35px}
+.logo{font-size:20px}
 }
 </style>
 </head>
@@ -121,7 +80,7 @@ footer{text-align:center;padding:35px;color:#777;border-top:1px solid #ffffff15}
     <a href="#home">Нүүр</a>
     <a href="#movies">Кино</a>
     <a href="#account">Миний булан</a>
-    <button id="loginButton" onclick="openAuth()">Нэвтрэх</button>
+    <button id="loginButton" onclick="handleLoginButton()">Нэвтрэх</button>
   </nav>
 </header>
 
@@ -136,8 +95,7 @@ footer{text-align:center;padding:35px;color:#777;border-top:1px solid #ffffff15}
 
 <section class="section" id="movies">
   <h2>🎬 Кино сан</h2>
-  <input class="search" id="searchInput"
-    placeholder="Кино хайх..." oninput="renderMovies()">
+  <input class="search" id="searchInput" placeholder="Кино хайх..." oninput="renderMovies()">
   <div class="movies" id="movieList"></div>
 </section>
 
@@ -146,8 +104,7 @@ footer{text-align:center;padding:35px;color:#777;border-top:1px solid #ffffff15}
   <div class="panel" id="userPanel" style="display:block">
     <p id="accountInfo">Та нэвтрээгүй байна.</p>
     <div id="myMovies"></div>
-    <button class="secondary" id="logoutButton"
-      onclick="logout()" style="display:none">Гарах</button>
+    <button class="secondary" id="logoutButton" onclick="logout()" style="display:none">Гарах</button>
   </div>
 </section>
 
@@ -156,7 +113,7 @@ footer{text-align:center;padding:35px;color:#777;border-top:1px solid #ffffff15}
 
   <div class="panel" style="display:block">
     <h3>Кино нэмэх / засах</h3>
-    <input id="movieId" placeholder="Киноны ID (жишээ: Last_signal)">
+    <input id="movieId" placeholder="Киноны ID">
     <input id="movieTitle" placeholder="Киноны нэр">
     <input id="movieGenre" placeholder="Төрөл">
     <input id="moviePrice" type="number" placeholder="Үнэ">
@@ -179,50 +136,51 @@ footer{text-align:center;padding:35px;color:#777;border-top:1px solid #ffffff15}
 
 </main>
 
-<footer>
-  © 2026 DUK FILMS. All rights reserved.
-</footer>
+<footer>© 2026 DUK FILMS. All rights reserved.</footer>
 
-<!-- УТАСНЫ ДУГААРААР НЭВТРЭХ / БҮРТГҮҮЛЭХ -->
+<!-- НЭВТРЭХ / БҮРТГҮҮЛЭХ -->
 <div class="modal" id="authModal">
   <div class="modal-content">
     <button class="close" onclick="closeAuth()">✕</button>
-    <h2>DUK FILMS</h2>
 
-    <p class="small">
-      Утасны дугаараа оруулаад SMS-ээр ирсэн 6 оронтой кодоор баталгаажуулна.
-    </p>
+    <div style="text-align:center;margin-top:10px">
+      <h2 style="font-size:27px">DUK FILMS</h2>
+      <p class="auth-description">Киноны ертөнцөд тавтай морил.</p>
+    </div>
 
-    <input id="authName" class="auth-input"
-      placeholder="Таны нэр">
+    <div class="auth-tabs">
+      <button id="loginTab" class="active" onclick="switchAuthTab('login')">Нэвтрэх</button>
+      <button id="registerTab" onclick="switchAuthTab('register')">Бүртгүүлэх</button>
+    </div>
 
-    <input id="authPhone" class="auth-input"
-      type="tel" inputmode="tel"
-      placeholder="Утасны дугаар (жишээ: 99112233)">
+    <div id="registerNameArea" style="display:none">
+      <input id="authName" class="auth-input" placeholder="Таны нэр">
+    </div>
 
-    <div id="recaptcha-container"></div>
+    <input id="authEmail" class="auth-input" type="email" autocomplete="email" placeholder="Gmail хаяг">
+    <input id="authPassword" class="auth-input" type="password" autocomplete="current-password" placeholder="Нууц үг">
 
-    <button id="sendCodeButton"
-      style="width:100%" onclick="sendSMS()">
-      SMS код илгээх
+    <div id="confirmPasswordArea" style="display:none">
+      <input id="authPasswordConfirm" class="auth-input" type="password" autocomplete="new-password" placeholder="Нууц үг давтах">
+    </div>
+
+    <button id="emailAuthButton" style="width:100%;margin-top:8px" onclick="emailAuth()">Нэвтрэх</button>
+
+    <div id="forgotArea" style="text-align:center">
+      <button class="auth-link" onclick="resetPassword()">Нууц үгээ мартсан уу?</button>
+    </div>
+
+    <div class="auth-divider">эсвэл</div>
+
+    <button class="social-button" onclick="googleLogin()">
+      <span style="font-size:17px;margin-right:8px">G</span>
+      Google-ээр үргэлжлүүлэх
     </button>
 
-    <div id="verifyArea">
-      <input id="smsCode" class="auth-input"
-        type="text" inputmode="numeric" maxlength="6"
-        placeholder="SMS-ээр ирсэн 6 оронтой код">
-
-      <button id="verifyButton"
-        style="width:100%" onclick="verifySMS()">
-        Код баталгаажуулах
-      </button>
-
-      <button class="secondary"
-        style="width:100%;margin-top:8px"
-        onclick="resetPhoneForm()">
-        Дугаар солих
-      </button>
-    </div>
+    <button class="social-button" onclick="facebookLogin()">
+      <span style="font-size:17px;margin-right:8px">f</span>
+      Facebook-ээр үргэлжлүүлэх
+    </button>
 
     <p class="small" id="authMessage"></p>
   </div>
@@ -259,12 +217,8 @@ footer{text-align:center;padding:35px;color:#777;border-top:1px solid #ffffff15}
       <p class="small">Гүйлгээ хийхдээ дээрх утгыг өөрчлөлгүй бичнэ үү.</p>
     </div>
 
-    <p class="small">
-      Төлбөр шилжүүлсний дараа админ гүйлгээг шалгаж,
-      таны кино үзэх эрхийг нээнэ.
-    </p>
-    <button style="width:100%;margin-top:12px"
-      onclick="closeModal('paymentModal')">Ойлголоо</button>
+    <p class="small">Төлбөр шилжүүлсний дараа админ гүйлгээг шалгаж, таны кино үзэх эрхийг нээнэ.</p>
+    <button style="width:100%;margin-top:12px" onclick="closeModal('paymentModal')">Ойлголоо</button>
   </div>
 </div>
 
@@ -301,17 +255,23 @@ let currentUser = null;
 let isAdmin = false;
 let movies = [];
 let selectedMovie = null;
-let confirmationResult = null;
-let recaptchaVerifier = null;
-let recaptchaRendered = false;
-let sendingSMS = false;
+let authMode = "login";
 
-function openAuth(){
+function openAuth(mode="login"){
+  switchAuthTab(mode);
   document.getElementById("authModal").style.display="flex";
 }
 
 function closeAuth(){
   document.getElementById("authModal").style.display="none";
+}
+
+function handleLoginButton(){
+  if(currentUser){
+    document.getElementById("account").scrollIntoView({behavior:"smooth"});
+  }else{
+    openAuth("login");
+  }
 }
 
 function closeModal(id){
@@ -322,6 +282,207 @@ function message(text){
   alert(text);
 }
 
+function setAuthMessage(text){
+  document.getElementById("authMessage").textContent=text;
+}
+
+function switchAuthTab(mode){
+  authMode=mode;
+
+  document.getElementById("loginTab").classList.toggle("active",mode==="login");
+  document.getElementById("registerTab").classList.toggle("active",mode==="register");
+
+  document.getElementById("registerNameArea").style.display=mode==="register"?"block":"none";
+  document.getElementById("confirmPasswordArea").style.display=mode==="register"?"block":"none";
+  document.getElementById("forgotArea").style.display=mode==="login"?"block":"none";
+
+  document.getElementById("emailAuthButton").textContent=
+    mode==="login"?"Нэвтрэх":"Бүртгүүлэх";
+
+  document.getElementById("authPassword").autocomplete=
+    mode==="login"?"current-password":"new-password";
+
+  setAuthMessage("");
+}
+
+/* ХЭРЭГЛЭГЧИЙН ПРОФАЙЛ */
+async function ensureUserProfile(user){
+  if(!user || !user.email)return;
+
+  const ref=db.collection("users").doc(user.uid);
+  const snap=await ref.get();
+
+  if(!snap.exists){
+    await ref.set({
+      email:user.email,
+      displayName:user.displayName||"Хэрэглэгч",
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }
+}
+
+/* EMAIL-ЭЭР НЭВТРЭХ / БҮРТГҮҮЛЭХ */
+async function emailAuth(){
+  const email=document.getElementById("authEmail").value.trim();
+  const password=document.getElementById("authPassword").value;
+  const name=document.getElementById("authName").value.trim();
+  const confirmPassword=document.getElementById("authPasswordConfirm").value;
+  const button=document.getElementById("emailAuthButton");
+
+  if(!email || !password){
+    return setAuthMessage("Gmail болон нууц үгээ оруулна уу.");
+  }
+
+  if(authMode==="register"){
+    if(!name){
+      return setAuthMessage("Нэрээ оруулна уу.");
+    }
+
+    if(password.length<6){
+      return setAuthMessage("Нууц үг хамгийн багадаа 6 тэмдэгт байна.");
+    }
+
+    if(password!==confirmPassword){
+      return setAuthMessage("Нууц үг хоорондоо таарахгүй байна.");
+    }
+  }
+
+  try{
+    button.disabled=true;
+    setAuthMessage("Түр хүлээнэ үү...");
+
+    if(authMode==="register"){
+      const result=await auth.createUserWithEmailAndPassword(email,password);
+
+      await result.user.updateProfile({displayName:name});
+
+      await db.collection("users").doc(result.user.uid).set({
+        email:result.user.email,
+        displayName:name,
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      setAuthMessage("Бүртгэл амжилттай үүслээ.");
+    }else{
+      const result=await auth.signInWithEmailAndPassword(email,password);
+
+      try{
+        await ensureUserProfile(result.user);
+      }catch(profileError){
+        console.error("Профайл хадгалах алдаа:",profileError);
+      }
+
+      setAuthMessage("Амжилттай нэвтэрлээ.");
+    }
+
+    closeAuth();
+  }catch(e){
+    console.error(e);
+
+    const errors={
+      "auth/email-already-in-use":"Энэ Gmail өмнө нь бүртгэгдсэн байна.",
+      "auth/invalid-email":"Gmail хаягаа зөв оруулна уу.",
+      "auth/weak-password":"Нууц үг хэт богино байна.",
+      "auth/user-not-found":"Ийм бүртгэл олдсонгүй.",
+      "auth/wrong-password":"Нууц үг буруу байна.",
+      "auth/invalid-credential":"Gmail эсвэл нууц үг буруу байна.",
+      "auth/too-many-requests":"Олон удаа оролдсон байна. Түр хүлээгээд дахин оролдоно уу."
+    };
+
+    setAuthMessage(errors[e.code]||"Алдаа: "+e.message);
+  }finally{
+    button.disabled=false;
+  }
+}
+
+/* НУУЦ ҮГ СЭРГЭЭХ */
+async function resetPassword(){
+  const email=document.getElementById("authEmail").value.trim();
+
+  if(!email){
+    return setAuthMessage("Нууц үг сэргээх Gmail хаягаа оруулна уу.");
+  }
+
+  try{
+    await auth.sendPasswordResetEmail(email);
+    setAuthMessage("Нууц үг сэргээх холбоос таны Gmail рүү илгээгдлээ.");
+  }catch(e){
+    console.error(e);
+    setAuthMessage("Алдаа: "+e.message);
+  }
+}
+
+/* GOOGLE НЭВТРЭЛТ */
+async function googleLogin(){
+  try{
+    const provider=new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account"});
+
+    const result=await auth.signInWithPopup(provider);
+
+    try{
+      await ensureUserProfile(result.user);
+    }catch(e){
+      console.error("Google профайл хадгалах алдаа:",e);
+    }
+
+    closeAuth();
+  }catch(e){
+    console.error(e);
+
+    if(e.code==="auth/popup-closed-by-user"){
+      return setAuthMessage("Нэвтрэх цонх хаагдсан байна.");
+    }
+
+    if(e.code==="auth/account-exists-with-different-credential"){
+      return setAuthMessage("Энэ Gmail өөр нэвтрэх аргаар бүртгэгдсэн байна. Эхлээд Gmail нууц үгээрээ нэвтэрнэ үү.");
+    }
+
+    setAuthMessage("Google нэвтрэхэд алдаа гарлаа: "+e.message);
+  }
+}
+
+/* FACEBOOK НЭВТРЭЛТ */
+async function facebookLogin(){
+  try{
+    const provider=new firebase.auth.FacebookAuthProvider();
+    provider.addScope("email");
+
+    const result=await auth.signInWithPopup(provider);
+
+    try{
+      await ensureUserProfile(result.user);
+    }catch(e){
+      console.error("Facebook профайл хадгалах алдаа:",e);
+    }
+
+    closeAuth();
+  }catch(e){
+    console.error(e);
+
+    if(e.code==="auth/popup-closed-by-user"){
+      return setAuthMessage("Нэвтрэх цонх хаагдсан байна.");
+    }
+
+    if(e.code==="auth/account-exists-with-different-credential"){
+      return setAuthMessage("Энэ Gmail өөр нэвтрэх аргаар бүртгэгдсэн байна. Эхлээд өмнөх аргаар нэвтэрнэ үү.");
+    }
+
+    setAuthMessage("Facebook нэвтрэхэд алдаа гарлаа: "+e.message);
+  }
+}
+
+/* ГАРАХ */
+async function logout(){
+  try{
+    await auth.signOut();
+    message("Та системээс гарлаа.");
+  }catch(e){
+    message("Гарахад алдаа гарлаа: "+e.message);
+  }
+}
+
+/* ХУУЛАХ */
 async function copyText(value){
   try{
     await navigator.clipboard.writeText(value);
@@ -333,173 +494,6 @@ async function copyText(value){
 
 function copyNote(){
   copyText(document.getElementById("transferNote").textContent);
-}
-
-/* УТАСНЫ ДУГААРЫГ +976 ФОРМАТАД ОРУУЛАХ */
-function normalizePhone(value){
-  let phone=value.replace(/[\s()-]/g,"");
-
-  if(/^8\d{7}$/.test(phone) || /^9\d{7}$/.test(phone)){
-    phone="+976"+phone;
-  }
-
-  return phone;
-}
-
-/* RECAPTCHA БЭЛТГЭХ */
-async function setupRecaptcha(){
-  if(recaptchaVerifier && recaptchaRendered){
-    return;
-  }
-
-  if(recaptchaVerifier){
-    try{recaptchaVerifier.clear();}catch(e){}
-    recaptchaVerifier=null;
-    recaptchaRendered=false;
-  }
-
-  recaptchaVerifier=new firebase.auth.RecaptchaVerifier(
-    "recaptcha-container",
-    {size:"normal"}
-  );
-
-  await recaptchaVerifier.render();
-  recaptchaRendered=true;
-}
-
-/* SMS КОД ИЛГЭЭХ */
-async function sendSMS(){
-  if(sendingSMS)return;
-
-  const phoneInput=document.getElementById("authPhone").value.trim();
-  const name=document.getElementById("authName").value.trim();
-  const msg=document.getElementById("authMessage");
-  const sendButton=document.getElementById("sendCodeButton");
-
-  const phone=normalizePhone(phoneInput);
-
-  if(!name){
-    msg.textContent="Нэрээ оруулна уу.";
-    return;
-  }
-
-  if(!/^\+976\d{8}$/.test(phone)){
-    msg.textContent="Монголын 8 оронтой утасны дугаараа зөв оруулна уу.";
-    return;
-  }
-
-  try{
-    sendingSMS=true;
-    sendButton.disabled=true;
-    msg.textContent="Баталгаажуулалт бэлдэж байна...";
-
-    await setupRecaptcha();
-
-    confirmationResult=await auth.signInWithPhoneNumber(
-      phone,
-      recaptchaVerifier
-    );
-
-    document.getElementById("verifyArea").style.display="block";
-    document.getElementById("authPhone").disabled=true;
-    document.getElementById("authName").disabled=true;
-
-    msg.textContent="SMS код илгээгдлээ. 6 оронтой кодоо оруулна уу.";
-  }catch(e){
-    console.error(e);
-    msg.textContent="SMS илгээхэд алдаа гарлаа: "+e.message;
-
-    if(recaptchaVerifier){
-      try{recaptchaVerifier.clear();}catch(err){}
-      recaptchaVerifier=null;
-      recaptchaRendered=false;
-    }
-
-    sendButton.disabled=false;
-  }finally{
-    sendingSMS=false;
-  }
-}
-
-/* SMS КОД БАТАЛГААЖУУЛАХ */
-async function verifySMS(){
-  const code=document.getElementById("smsCode").value.trim();
-  const name=document.getElementById("authName").value.trim();
-  const msg=document.getElementById("authMessage");
-  const verifyButton=document.getElementById("verifyButton");
-
-  if(!confirmationResult){
-    msg.textContent="Эхлээд SMS код авна уу.";
-    return;
-  }
-
-  if(!/^\d{6}$/.test(code)){
-    msg.textContent="6 оронтой кодоо зөв оруулна уу.";
-    return;
-  }
-
-  try{
-    verifyButton.disabled=true;
-    msg.textContent="Кодыг шалгаж байна...";
-
-    const result=await confirmationResult.confirm(code);
-    const user=result.user;
-
-    const userRef=db.collection("users").doc(user.uid);
-    const userDoc=await userRef.get();
-
-    if(!userDoc.exists){
-      await userRef.set({
-        phoneNumber:user.phoneNumber,
-        displayName:name,
-        createdAt:firebase.firestore.FieldValue.serverTimestamp()
-      });
-    }
-
-    msg.textContent="Амжилттай нэвтэрлээ.";
-    confirmationResult=null;
-
-    document.getElementById("smsCode").value="";
-    closeAuth();
-
-    resetPhoneForm();
-  }catch(e){
-    console.error(e);
-    msg.textContent="Код баталгаажуулахад алдаа гарлаа: "+e.message;
-  }finally{
-    verifyButton.disabled=false;
-  }
-}
-
-/* ДУГААР СОЛИХ / ДАХИН ЭХЛҮҮЛЭХ */
-function resetPhoneForm(){
-  confirmationResult=null;
-
-  document.getElementById("authPhone").disabled=false;
-  document.getElementById("authName").disabled=false;
-  document.getElementById("authPhone").value="";
-  document.getElementById("authName").value="";
-  document.getElementById("smsCode").value="";
-  document.getElementById("verifyArea").style.display="none";
-  document.getElementById("sendCodeButton").disabled=false;
-  document.getElementById("authMessage").textContent="";
-
-  if(recaptchaVerifier){
-    try{recaptchaVerifier.clear();}catch(e){}
-    recaptchaVerifier=null;
-    recaptchaRendered=false;
-  }
-
-  document.getElementById("recaptcha-container").innerHTML="";
-}
-
-async function logout(){
-  try{
-    await auth.signOut();
-    message("Та системээс гарлаа.");
-  }catch(e){
-    message("Гарахад алдаа гарлаа: "+e.message);
-  }
 }
 
 /* НЭВТРЭЛТ ШАЛГАХ */
@@ -517,7 +511,7 @@ auth.onAuthStateChanged(async user=>{
 
     document.getElementById("accountInfo").textContent=
       "Нэвтэрсэн хэрэглэгч: "+
-      (user.phoneNumber || user.email || "Хэрэглэгч")+
+      (user.email||user.displayName||"Хэрэглэгч")+
       " | UID: "+user.uid;
 
     try{
@@ -550,8 +544,8 @@ async function loadMovies(){
     }
   }catch(e){
     console.error(e);
-    document.getElementById("movieList").innerHTML=
-      "<p>Кино ачаалахад алдаа гарлаа: "+e.message+"</p>";
+    document.getElementById("movieList").textContent=
+      "Кино ачаалахад алдаа гарлаа: "+e.message;
   }
 }
 
@@ -612,8 +606,8 @@ async function requestMovie(movieId){
   if(!selectedMovie)return;
 
   if(!currentUser){
-    message("Кино үзэхийн тулд эхлээд утасны дугаараараа нэвтэрнэ үү.");
-    openAuth();
+    message("Кино үзэхийн тулд эхлээд нэвтэрнэ үү.");
+    openAuth("login");
     return;
   }
 
@@ -688,7 +682,7 @@ function getYouTubeEmbedUrl(url){
 async function playMovie(movieId){
   if(!currentUser){
     message("Эхлээд нэвтэрнэ үү.");
-    openAuth();
+    openAuth("login");
     return;
   }
 
@@ -828,13 +822,8 @@ async function saveMovie(){
     }
 
     await db.collection("Movies").doc(id).set({
-      Title:title,
-      Genre:genre,
-      Price:price,
-      Accessday:days,
-      Poster:poster,
-      Description:description,
-      Active:true
+      Title:title,Genre:genre,Price:price,Accessday:days,
+      Poster:poster,Description:description,Active:true
     },{merge:true});
 
     await db.collection("MovieVideos").doc(id).set({
