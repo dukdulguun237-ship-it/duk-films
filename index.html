@@ -527,8 +527,17 @@ async function checkAdmin(user){
   "\nХайж буй баримтын зам: "+expectedPath;
 
  try{
-  const adminRef=doc(db,"admins",uid);
-  const adminSnap=await getDoc(adminRef);
+  console.log("PROJECT:", firebaseConfig.projectId);
+console.log("DATABASE:", "(default)");
+console.log("UID:", uid);
+
+const adminRef = doc(db, "admins", uid);
+console.log("DOCUMENT PATH:", adminRef.path);
+
+const adminSnap = await getDoc(adminRef);
+
+console.log("DOCUMENT EXISTS:", adminSnap.exists());
+console.log("DOCUMENT DATA:", adminSnap.exists() ? adminSnap.data() : "NOT FOUND");
 
   console.log("FIREBASE PROJECT:",app.options.projectId);
   console.log("FIRESTORE DATABASE: (default)");
